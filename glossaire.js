@@ -1374,3 +1374,177 @@ const HOTSPOTS = {
     { label: "Canal C", term: "a-canaux-intercom" }
   ]
 };
+
+/* --------- Numérisation : figures dédiées --------- */
+
+Object.assign(DIAGRAMS, {
+
+  "num-son": {
+    caption: "Numérisation : la pression acoustique est mesurée (échantillonnage) puis arrondie en nombres (quantification)",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <path d="M 40 100 Q 80 40 120 100 T 200 100 T 280 100 T 360 100 T 440 100 T 520 100 T 600 100" fill="none" stroke="#9aa2b5" stroke-width="2"/>
+  <g fill="#f59e0b">
+    <circle cx="40" cy="100" r="4"/><circle cx="80" cy="70" r="4"/><circle cx="120" cy="100" r="4"/><circle cx="160" cy="70" r="4"/>
+    <circle cx="200" cy="100" r="4"/><circle cx="240" cy="70" r="4"/><circle cx="280" cy="100" r="4"/><circle cx="320" cy="70" r="4"/>
+  </g>
+  <text x="320" y="30" text-anchor="middle" font-size="13" fill="#e8eaf0">1. Échantillonnage : une mesure toutes les 1/48 000 s</text>
+  <text x="320" y="55" text-anchor="middle" font-size="12" fill="#9aa2b5">Bande passante conservée = fréquence / 2 (24 kHz à 48 kHz)</text>
+  <path d="M 40 240 L 60 240 L 60 210 L 100 210 L 100 240 L 140 240 L 140 210 L 180 210 L 180 240 L 220 240 L 220 210 L 260 210 L 260 240 L 300 240 L 300 210 L 340 210 L 340 240" fill="none" stroke="#22c55e" stroke-width="3"/>
+  <path d="M 40 245 Q 80 200 120 245 T 200 245 T 280 245 T 360 245" fill="none" stroke="#2a3040" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="320" y="160" text-anchor="middle" font-size="13" fill="#e8eaf0">2. Quantification : chaque mesure arrondie sur 65 536 niveaux (16 bits)</text>
+  <text x="320" y="185" text-anchor="middle" font-size="12" fill="#9aa2b5">24 bits = 16,7 millions de niveaux — chaque bit ≈ +6 dB de dynamique</text>
+  <text x="320" y="290" text-anchor="middle" font-size="12" fill="#9aa2b5">Résultat : une suite de nombres binaires — 48 000 × 24 bits ≈ 1,15 Mbit/s par canal</text>
+</svg>`
+  },
+
+  "num-aliasing": {
+    caption: "Repliement de spectre : échantillonné trop lentement, un signal rapide apparaît comme une fréquence fantôme plus basse",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <path d="M 40 130 Q 55 70 70 130 T 100 130 T 130 130 T 160 130 T 190 130 T 220 130 T 250 130 T 280 130 T 310 130 T 340 130 T 370 130 T 400 130" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M 40 130 Q 130 40 220 130 T 400 130" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <g stroke="#9aa2b5" stroke-width="1">
+    <line x1="40" y1="60" x2="40" y2="200"/><line x1="80" y1="60" x2="80" y2="200"/><line x1="120" y1="60" x2="120" y2="200"/>
+    <line x1="160" y1="60" x2="160" y2="200"/><line x1="200" y1="60" x2="200" y2="200"/><line x1="240" y1="60" x2="240" y2="200"/>
+    <line x1="280" y1="60" x2="280" y2="200"/><line x1="320" y1="60" x2="320" y2="200"/><line x1="360" y1="60" x2="360" y2="200"/><line x1="400" y1="60" x2="400" y2="200"/>
+  </g>
+  <text x="220" y="40" text-anchor="middle" font-size="12" fill="#38bdf8">— Signal réel (trop rapide pour l'échantillonnage)</text>
+  <text x="220" y="230" text-anchor="middle" font-size="12" fill="#ef4444">— Fréquence « fantôme » reconstruite (alias)</text>
+  <rect x="440" y="60" width="170" height="140" rx="8" fill="#181c26" stroke="#f59e0b" stroke-width="2"/>
+  <text x="525" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#f59e0b">Shannon</text>
+  <text x="525" y="115" text-anchor="middle" font-size="12" fill="#e8eaf0">fs &gt; 2 × f max</text>
+  <text x="525" y="140" text-anchor="middle" font-size="11" fill="#9aa2b5">48 kHz → 24 kHz max</text>
+  <text x="525" y="165" text-anchor="middle" font-size="11" fill="#9aa2b5">Filtre anti-repliement</text>
+  <text x="525" y="182" text-anchor="middle" font-size="11" fill="#9aa2b5">obligatoire en entrée</text>
+  <text x="320" y="290" text-anchor="middle" font-size="12" fill="#9aa2b5">Une fréquence au-dessus de fs/2 se « replie » en dessous : artefacts impossibles à retirer après coup</text>
+</svg>`
+  },
+
+  "num-bits": {
+    caption: "Quantification : plus la profondeur de bits est grande, plus l'erreur d'arrondi (bruit) est faible",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <path d="M 60 200 Q 110 120 160 200 T 260 200 T 360 200 T 460 200" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+  <path d="M 60 200 L 110 200 L 110 170 L 160 170 L 160 200 L 210 200 L 210 170 L 260 170 L 260 200 L 310 200 L 310 170 L 360 170 L 360 200 L 410 200 L 410 170 L 460 170" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  <g stroke="#ef4444" stroke-width="1.5">
+    <line x1="110" y1="172" x2="110" y2="190"/><line x1="160" y1="198" x2="160" y2="185"/><line x1="260" y1="198" x2="260" y2="185"/><line x1="360" y1="198" x2="360" y2="185"/>
+  </g>
+  <text x="60" y="60" text-anchor="start" font-size="13" fill="#e8eaf0">8 bits = 256 niveaux · 16 bits = 65 536 · 24 bits = 16,7 millions</text>
+  <text x="60" y="85" text-anchor="start" font-size="12" fill="#9aa2b5">Chaque bit supplémentaire ≈ +6 dB de dynamique</text>
+  <text x="260" y="235" text-anchor="middle" font-size="11" fill="#ef4444">erreur d'arrondi = bruit de quantification</text>
+  <text x="320" y="285" text-anchor="middle" font-size="12" fill="#9aa2b5">Le dither (bruit très léger ajouté) masque ce bruit et rend l'arrondi inaudible</text>
+</svg>`
+  },
+
+  "num-pwm": {
+    caption: "PWM : la LED s'allume et s'éteint très vite — le rapport allumé/éteint donne l'intensité perçue",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <g stroke="#f59e0b" stroke-width="2.5" fill="none">
+    <path d="M 40 80 H 80 V 110 H 120 V 80 H 160 V 110 H 200 V 80 H 240"/>
+    <path d="M 40 160 H 120 V 190 H 200 V 160 H 280 V 190 H 360 V 160 H 440"/>
+    <path d="M 40 240 H 160 V 270 H 280 V 240 H 400 V 270 H 520 V 240 H 620"/>
+  </g>
+  <g font-size="12" fill="#e8eaf0">
+    <text x="300" y="72">25 % allumé → faible</text>
+    <text x="460" y="152">50 % → moyen</text>
+    <text x="540" y="232">75 % → fort</text>
+  </g>
+  <text x="320" y="40" text-anchor="middle" font-size="13" fill="#e8eaf0">Rapport cyclique = intensité perçue (l'œil moyenne)</text>
+  <text x="320" y="300" text-anchor="middle" font-size="12" fill="#9aa2b5">Fréquence PWM basse = bandes visibles à la caméra — mode haute fréquence face aux caméras</text>
+</svg>`
+  }
+
+});
+
+/* --------- Numérisation : entrées du glossaire --------- */
+
+GLOSSAIRE.push(
+  {
+    id: "num-echantillonnage", label: "échantillonnage", scope: ["son"], title: "L'échantillonnage", figure: "num-son",
+    definition: [
+      "<b>Échantillonner</b>, c'est mesurer la valeur du signal à intervalles réguliers et ne garder que ces mesures : le signal continu devient une suite de nombres.",
+      "Scientifiquement, c'est la discrétisation du temps : entre deux mesures, on ne sait rien — mais si les mesures sont assez rapprochées (théorème de Shannon), le signal d'origine se reconstruit parfaitement. C'est ainsi qu'un convertisseur A/N transforme la tension du micro en données numériques."
+    ]
+  },
+  {
+    id: "num-frequence", label: "fréquence d'échantillonnage", scope: ["son"], title: "Fréquence d'échantillonnage (44,1 / 48 / 96 kHz)", figure: "num-son",
+    definition: [
+      "La <b>fréquence d'échantillonnage</b> est le nombre de mesures par seconde : 44 100 (CD), 48 000 (vidéo, Dante), 96 000 (haute résolution).",
+      "Elle fixe la <b>bande passante</b> conservée : la moitié de sa valeur (24 kHz à 48 kHz). Plus elle est haute, plus le fichier est lourd et le réseau chargé : doubler la fréquence double le débit — c'est pour cela que Dante impose une fréquence unique et privilégie 48 kHz."
+    ]
+  },
+  {
+    id: "num-shannon", label: "Shannon", scope: ["son"], title: "Théorème de Shannon (Nyquist)", figure: "num-aliasing",
+    definition: [
+      "Le <b>théorème de Shannon</b> : pour reconstruire parfaitement un signal, il faut l'échantillonner à une fréquence strictement supérieure au <b>double</b> de la plus haute fréquence qu'il contient (fs > 2 × fmax).",
+      "L'audition s'arrêtant vers 20 kHz, 44,1 ou 48 kHz suffisent donc à la couvrir entièrement. Ce n'est pas un choix marketing : c'est une limite mathématique — en dessous, l'information est perdue et irrécupérable."
+    ]
+  },
+  {
+    id: "num-aliasing", label: "repliement de spectre", scope: ["son"], title: "Repliement de spectre (aliasing)", figure: "num-aliasing",
+    definition: [
+      "Si une fréquence dépasse la moitié de la fréquence d'échantillonnage, elle se « replie » : elle réapparaît comme une <b>fréquence fantôme plus basse</b>, dans l'audible.",
+      "Physiquement, les échantillons d'un signal trop rapide sont indiscernables de ceux d'un signal lent — le système ne peut pas savoir lequel était réel. Parade : un <b>filtre anti-repliement</b> (passe-bas très raide) coupe tout ce qui dépasse fs/2 <b>avant</b> la conversion. Après coup, il est trop tard : l'artefact est mélangé au signal."
+    ]
+  },
+  {
+    id: "num-quantification", label: "quantification", scope: ["son"], title: "La quantification", figure: "num-bits",
+    definition: [
+      "La <b>quantification</b> est la discrétisation de l'amplitude : chaque mesure est arrondie au niveau le plus proche parmi ceux que le codage peut représenter.",
+      "16 bits offrent 65 536 niveaux, 24 bits en offrent 16,7 millions. L'écart entre la valeur réelle et la valeur arrondie est une petite erreur systématique : le <b>bruit de quantification</b>, qui plafonne la dynamique du système à environ 6 dB par bit."
+    ]
+  },
+  {
+    id: "num-bruit", label: "bruit de quantification", scope: ["son"], title: "Bruit de quantification et dither", figure: "num-bits",
+    definition: [
+      "Le <b>bruit de quantification</b> est l'erreur d'arrondi entre le signal réel et sa valeur codée : inévitable, il forme un plancher de bruit sous le signal.",
+      "Le <b>dither</b> est un bruit très faible ajouté volontairement avant l'arrondi : il transforme l'erreur corrélée (distorsion audible sur les signaux faibles) en bruit blanc aléatoire, bien moins gênant — on échange un artefact contre un souffle imperceptible. En 24 bits, ce plancher est sous le bruit électronique du matériel : inaudible."
+    ]
+  },
+  {
+    id: "num-bits", label: "bits", scope: ["son", "lumiere"], title: "Le bit et la profondeur de codage", figure: "num-bits",
+    definition: [
+      "Un <b>bit</b> est une information à deux états (0 ou 1). Avec <b>n</b> bits, on code 2<sup>n</sup> valeurs : 8 bits = 256 niveaux, 16 bits = 65 536, 24 bits = 16,7 millions.",
+      "Conséquences pratiques : chaque bit ajoute ≈ 6 dB de dynamique (en audio) ou divise par deux l'écart visible entre paliers (en lumière). Codage 8 bits d'un canal DMX : 256 intensités, dont les paliers deviennent perceptibles dans les bas niveaux — d'où les modes 16 bits des appareils modernes."
+    ]
+  },
+  {
+    id: "num-debit", label: "débit binaire", scope: ["son"], title: "Débit binaire et taille des fichiers", figure: "num-son",
+    definition: [
+      "Le <b>débit binaire</b> se calcule simplement : fréquence d'échantillonnage × profondeur de bits × nombre de canaux. Exemple : 48 000 × 24 × 1 ≈ 1,15 Mbit/s par canal.",
+      "Une piste stéréo de 1 minute en 48 kHz/24 bits : 48 000 × 24 × 2 × 60 / 8 ≈ <b>17 Mo</b>. C'est ce calcul qui dimensionne les réseaux Dante (1,5 Mbit/s par canal, flux de 4 à 8 canaux) et les disques d'enregistrement multi-pistes : 64 canaux ≈ 74 Mbit/s ≈ 33 Go par heure."
+    ]
+  },
+  {
+    id: "num-pwm", label: "PWM", scope: ["lumiere"], title: "La modulation PWM", figure: "num-pwm",
+    definition: [
+      "La <b>PWM</b> (modulation de largeur d'impulsion) pilote une LED en l'allumant et l'éteignant très rapidement : l'intensité perçue dépend du <b>rapport cyclique</b> (proportion du temps allumé).",
+      "L'œil intègre ces fluctuations (persistance) et perçoit une lumière continue : 25 % de temps allumé = un quart de la luminosité. Piège en spectacle : une fréquence PWM basse est « photographiée » par les caméras en bandes sombres (battement avec la cadence). Face aux caméras : régler l'appareil en mode haute fréquence ou courant continu."
+    ]
+  }
+);
+
+Object.assign(HOTSPOTS, {
+  "num-son": [
+    { label: "Échantillonnage", term: "num-echantillonnage" },
+    { label: "Quantification", term: "num-quantification" },
+    { label: "Bande passante", term: "num-frequence" },
+    { label: "65 536 niveaux", term: "num-bits" },
+    { label: "1,15 Mbit/s", term: "num-debit" }
+  ],
+  "num-aliasing": [
+    { label: "Signal réel", term: "num-shannon" },
+    { label: "fréquence « fantôme »", term: "num-aliasing" },
+    { label: "Filtre anti-repliement", term: "num-aliasing" },
+    { label: "Shannon", term: "num-shannon" }
+  ],
+  "num-bits": [
+    { label: "8 bits = 256", term: "num-bits" },
+    { label: "erreur d'arrondi", term: "num-bruit" },
+    { label: "dither", term: "num-bruit" },
+    { label: "+6 dB", term: "num-quantification" }
+  ],
+  "num-pwm": [
+    { label: "Rapport cyclique", term: "num-pwm" },
+    { label: "l'œil moyenne", term: "num-pwm" },
+    { label: "bandes visibles", term: "num-pwm" }
+  ]
+});
