@@ -681,5 +681,199 @@ const MODULES = [
         answer: 1
       }
     ]
+  },
+  {
+    id: "securite",
+    icon: "🦺",
+    title: "Sécurité & organisation",
+    subtitle: "Prévention, réglementation et conduite d'événement",
+    color: "#ef4444",
+    lessons: [
+      {
+        title: "Cadre réglementaire et responsabilités",
+        figure: "sec-cadre",
+        body: [
+          "Un spectacle qui accueille du public est un <b>ERP</b> (Établissement Recevant du Public) : capacité maximale affichée, issues et dégagements, éclairage de secours, consignes d'évacuation. Avant l'ouverture, la <b>commission de sécurité</b> visite l'installation : tout ce qui touche au public est réglementé, pas seulement la scène.",
+          "L'<b>employeur</b> (organisateur, entreprise) porte une <b>obligation de sécurité</b> envers tous ceux qu'il fait travailler, y compris intermittents et freelances : évaluer les risques, les réduire, former. Déléguer une tâche ne délègue pas la responsabilité.",
+          "Côté travailleur : respecter les consignes, ne pas mettre autrui en danger, signaler tout danger constaté. Le <b>droit de retrait</b> permet de cesser le travail en cas de <b>danger grave et imminent</b>, sans sanction : le signaler au chef d'équipe et au référent sécurité.",
+          "Sur les montages impliquant plusieurs entreprises (structure, lumière, son…), un <b>coordinateur SPS</b> harmonise les plannings et les zones de travail : on ne démonte pas une toiture au-dessus d'une équipe qui câble.",
+          "Les autorisations viennent de la <b>mairie ou de la préfecture</b> (déclaration de manifestation, arrêtés) ; l'<b>inspection du travail</b> contrôle les conditions de travail. Sur le terrain : un référent sécurité identifiable, une main courante, et des contacts d'urgence affichés à la régie."
+        ]
+      },
+      {
+        title: "Évaluation des risques et DUERP",
+        figure: "sec-duerp",
+        body: [
+          "Le <b>DUERP</b> (Document Unique d'Évaluation des Risques Professionnels) est <b>obligatoire pour tout employeur</b>, même un seul salarié. Il recense les risques par poste et les mesures de prévention, et se met à jour <b>au moins une fois par an</b> et à chaque changement notable.",
+          "La démarche : <b>identifier</b> les dangers poste par poste (régie, perche, plateau, chargement), <b>évaluer</b> chaque risque en croisant <b>gravité × probabilité</b>, puis prioriser. On ne cherche pas le zéro risque, mais les réductions les plus efficaces d'abord.",
+          "La hiérarchie de prévention s'impose dans l'ordre : <b>supprimer</b> le risque (down-filling plutôt que grimper), <b>réduire à la source</b> (protections collectives : garde-corps, filets, capots), <b>organiser</b> (rotation, signalisation), et seulement en dernier les <b>EPI</b> (harnais, casque, gants).",
+          "Quand des entreprises extérieures interviennent, un <b>plan de prévention</b> est rédigé conjointement : qui fait quoi, avec quels risques croisés (électricité + travail en hauteur), quelles interdictions.",
+          "Risques typiques d'un événement : électrique, chute de hauteur et d'objets, circulation d'engins, bruit, public, fatigue et horaires décalés. Documenter chaque incident, même sans blessure : c'est la matière première de la prévention."
+        ]
+      },
+      {
+        title: "Travail en hauteur et manutention",
+        figure: "sec-hauteur",
+        body: [
+          "Au-delà de 3 m (règle courante du spectacle), le <b>travail en hauteur</b> exige une plateforme sécurisée (échafaudage avec <b>garde-corps</b>) ou un <b>harnais</b> + <b>longe</b> reliés à un <b>point d'ancrage</b> sérieux (poutre, <b>ligne de vie</b>) — jamais un rail de scène ni une canalette.",
+          "Avant chaque montée : EPI <b>vérifiés</b> (date de contrôle du harnais), compétence validée (formation port du harnais, CACES nacelle), météo (vent sur les toits de scène). Une longe trop longue transforme une chute de 2 m en chute de 4 m : se lier court.",
+          "<b>Manutention</b> : au-delà d'environ 25 kg, aide mécanique ou binôme. Dos droit, charge près du corps, ne pas pivoter le buste en portant. Les fly-cases se poussent plus qu'ils ne se soulèvent : utiliser rampes et roulettes.",
+          "Tout objet suspendu (projecteur, ligne son, drap) reçoit une <b>surette</b> (safety). Colliers serrés, élingues contrôlées, marquage CMU (charge maximale d'utilisation) lisible. Ne jamais rester sous une charge en mouvement : la zone se balise.",
+          "Coordination : une seule consigne pour lever/baisser, radio claire (qui parle à qui), un opérateur et un guetteur pour les ponts et moteurs, périmètre matérialisé autour de toute zone de charge suspendue."
+        ]
+      },
+      {
+        title: "Public, jauge et gestion des foules",
+        figure: "sec-public",
+        body: [
+          "La <b>jauge</b> est le nombre maximal de personnes admises : elle découle de l'arrêté ERP (surface, issues) et se respecte sans négociation à l'entrée. Le dispositif de sécurité (stewards, agents) est dimensionné sur cette jauge, pas sur les billets vendus.",
+          "Devant une scène : la <b>fosse</b> (safety pit) surélevée + <b>barrièrage</b> à T-bar permet aux stewards d'extraire un spectateur en difficulté sans fouler le public. Placement des stewards : face au public, espacés, en contact radio.",
+          "Les <b>issues de secours</b> restent dégagées et signalées en permanence (jamais « juste pendant le show »), <b>éclairage de secours</b> testé, sens d'évacuation fléché. Le comptage entrées/sorties suit la jauge en temps réel.",
+          "<b>Effets de foule</b> : repérer les signaux d'alerte (compression de la première ligne, spectateurs soulevés, cris de détresse confondus avec l'ambiance). Une consigne simple passée au micro, calmée par l'artiste (« reculez de 3 pas »), sauve plus de vies qu'un mouvement de foule subi.",
+          "Le <b>show stop</b> (arrêt du spectacle) est une décision préparée : qui la prend, qui l'annonce, message type prêt. Mieux vaut 10 minutes d'attente qu'une catastrophe : les grands événements s'arrêtent régulièrement pour des raisons de sécurité."
+        ]
+      },
+      {
+        title: "Plan d'urgence et secours",
+        figure: "sec-urgence",
+        body: [
+          "Le <b>plan d'urgence</b> est un document court et écrit : qui décide, qui alerte les secours, qui accueille les pompiers, qui fait évacuer, qui s'occupe des artistes. Chaque chef de poste connaît sa ligne. Il se répète (exercice verbal) <b>avant l'ouverture</b>.",
+          "Le réflexe de base : <b>protéger</b> (couper la tension, baliser, empêcher l'accès), <b>alerter</b> (SST présent, puis 15 / 18 / 112 avec l'adresse exacte du site et la voie engin), <b>secourir</b> dans les limites de sa formation.",
+          "Des <b>SST</b> (sauveteurs secouristes du travail) formés sont présents sur chaque événement, visibles et joignables par radio. Une trousse de premiers soins et un <b>DAE</b> (défibrillateur) identifiés : tout le monde doit savoir où ils sont sans réfléchir.",
+          "La <b>voie engin</b> (accès pompiers) reste dégagée en permanence, le <b>point de rassemblement</b> est défini et connu : on y compte le personnel et les artistes. Ne jamais bloquer une issue « 2 minutes » pour un casse : c'est là que les pompiers viendront.",
+          "Après chaque incident : soigner, puis <b>écrire</b> (main courante, déclaration d'accident du travail si applicable, photos). Un incident sans blessure qui est documenté évite souvent l'accident suivant."
+        ]
+      },
+      {
+        title: "Effets spéciaux : flamme, pyrotechnie, fumées",
+        figure: "sec-pyro",
+        body: [
+          "Tout ce qui peut brûler doit être classé : décors, tentures, toiles = <b>traitement flamme</b> avec classement <b>M1/M2</b> (respectivement incombustible / difficilement inflammable). Le classement se prouve (certificat du fournisseur ou attestation de traitement) et se contrôle en commission.",
+          "<b>Pyrotechnie</b> : tir réservé à un <b>artificier habilité</b> (certification, déclaration, plan de tir). Zones de <b>distance de sécurité</b> calculées, stockage réglementé, essais répétés <b>sans public</b> avant la répétition générale.",
+          "Pendant le tir : un <b>cerbère</b> surveille chaque zone pyro (personne n'y entre), les <b>extincteurs</b> adaptés sont en place, et la procédure de <b>show stop</b> pyro (coupure générale) est répétée avec la régie lumière.",
+          "<b>Fumées et machines</b> : fluides autorisés (fiche technique), ventilation suffisante, information du public et du personnel (asthme, allergies). La détection incendie de l'établissement se gère par procédure écrite avec l'exploitant — jamais en « bidouillant ».",
+          "Machines à flamme et faisceaux intenses : distances avec le décor et le public, personne dans le faisceau, coupure feu testée. Règle d'or : un effet spécial qui n'a pas été répété dans les conditions réelles ne passe pas devant le public."
+        ]
+      },
+      {
+        title: "Organisation, feuille de route et communication",
+        figure: "sec-orga",
+        body: [
+          "La <b>feuille de route</b> centralise horaires, adresses, contacts (technique, sécurité, artistes), repères d'accès et plans. Chaque intervenant doit pouvoir répondre à « qui j'appelle pour ça ? » sans chercher.",
+          "<b>Briefing sécurité</b> chaque matin au montage : risques du jour (hauteur, électricité, engins), zone de premiers soins, canal radio, point de rassemblement. 5 minutes qui évitent l'essentiel des incidents de montage.",
+          "<b>Handrail</b> (réunion de fin de journée) : ce qui a été fait, ce qui reste, les incidents, les décisions. Les informations qui ne sont pas partagées à voix haute se perdent au changement d'équipe.",
+          "<b>Communication radio</b> : un canal par domaine (électricité, son, lumière, sécurité), discipline d'appel (« Lumière pour régie »). Le <b>référent sécurité</b> reste joignable en permanence, y compris pendant le show.",
+          "<b>Planning réaliste</b> : pauses réelles, rotations sur les postes durs (perche, chargement), temps de repos entre deux journées. Un montage qui finit à 4 h du matin prépare un accident à 9 h : l'organisation EST de la sécurité."
+        ]
+      },
+      {
+        title: "Santé au travail : fatigue, TMS, audition",
+        figure: "sec-sante",
+        body: [
+          "La <b>fatigue</b> est le premier facteur d'accident du technicien : vigilance réduite, jugement altéré, gestes moins précis. Règle : <b>11 h de repos minimum</b> entre deux prises de poste, rotations et jours off protégés en festival.",
+          "Les <b>TMS</b> (troubles musculo-squelettiques) — dos, épaules, poignets — viennent des gestes répétés et des postures : fly-cases, perche, roulage de câbles. Réponses : <b>gestes et postures</b>, <b>aides mécaniques</b>, rotation des tâches, réglage des postes de régie.",
+          "L'<b>audition</b> s'use irréversiblement : port de protection devant la façade, en retours et pendant les balances longues. Rappeler la réglementation bruit (limites et obligations de l'exploitant) et l'usage des limiteurs.",
+          "<b>Alcool et stupéfiants</b> : interdits pendant le travail, y compris « juste une » avant le show. L'entreprise a un devoir de protection ; les équipeurs ont le droit (et le devoir) d'écarter du travail une personne en insécurité.",
+          "Conditions de vie en événement : hydratation, repas chauds à horaires décalés, sanitaires et douches, hébergement digne. Prévention du <b>harcèlement</b> : un référent désigné, une procédure connue, un climat où l'on peut dire les choses."
+        ]
+      }
+    ],
+    quiz: [
+      {
+        q: "Que permet le droit de retrait ?",
+        choices: [
+          "Quitter son poste à la pause",
+          "Cesser le travail en cas de danger grave et imminent",
+          "Refuser une tâche désagréable",
+          "Partir plus tôt si la journée est finie"
+        ],
+        answer: 1
+      },
+      {
+        q: "Le DUERP doit être…",
+        choices: [
+          "Optionnel pour moins de 10 salariés",
+          "Mis à jour au moins une fois par an",
+          "Réservé au BTP",
+          "Rédigé uniquement pour les grands festivals"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quel est l'ordre correct du réflexe de secours ?",
+        choices: [
+          "Alerter, Protéger, Secourir",
+          "Secourir, Alerter, Protéger",
+          "Protéger, Alerter, Secourir",
+          "Protéger, Secourir, Alerter"
+        ],
+        answer: 2
+      },
+      {
+        q: "Quel est le dernier recours dans la hiérarchie de prévention ?",
+        choices: [
+          "Supprimer le risque",
+          "La protection collective (garde-corps, filets)",
+          "L'organisation du travail",
+          "Les EPI (harnais, casque…)"
+        ],
+        answer: 3
+      },
+      {
+        q: "Quelle est la durée de repos minimum entre deux prises de poste ?",
+        choices: ["6 h", "8 h", "11 h", "14 h"],
+        answer: 2
+      },
+      {
+        q: "Qui peut tirer les effets pyrotechniques devant le public ?",
+        choices: [
+          "Tout technicien expérimenté",
+          "Le régisseur général",
+          "Un artificier habilité",
+          "Le responsable du lieu"
+        ],
+        answer: 2
+      },
+      {
+        q: "Le classement M1 / M2 concerne :",
+        choices: [
+          "Les câbles électriques",
+          "La réaction au feu des décors et tentures",
+          "Les indices de protection IP des projecteurs",
+          "La puissance sonore maximale"
+        ],
+        answer: 1
+      },
+      {
+        q: "À quoi sert la fosse (safety pit) devant la scène ?",
+        choices: [
+          "Améliorer le son côté public",
+          "Permettre aux stewards d'intervenir et d'évacuer un spectateur",
+          "Ranger les câbles de façade",
+          "Isoler les vibrations de la scène"
+        ],
+        answer: 1
+      },
+      {
+        q: "Que contient la feuille de route ?",
+        choices: [
+          "Uniquement le setlist",
+          "Horaires, contacts, adresses et repères de la journée",
+          "Le plan de feu uniquement",
+          "Les fiches de paie de l'équipe"
+        ],
+        answer: 1
+      },
+      {
+        q: "Face à des signaux d'effet de foule (compression de la première ligne), on :",
+        choices: [
+          "Monte le son pour couvrir la panique",
+          "Attend la fin du morceau",
+          "Applique la procédure préparée (consigne publique, show stop si besoin)",
+          "Demande au public de faire attention"
+        ],
+        answer: 2
+      }
+    ]
   }
 ];

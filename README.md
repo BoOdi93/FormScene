@@ -1,6 +1,6 @@
 # Formascène 🎭
 
-Application web de formation pour **techniciens de scène** — électricité, son, lumière, vidéo et audiovisuel.
+Application web de formation pour **techniciens de scène** — électricité, son, lumière, vidéo, audiovisuel, sécurité et organisation d'événement.
 
 > 🎧 **DantePrep** — un deuxième site, frère de Formascène, est inclus dans [`dante/`](dante/) :
 > préparation à la **certification Dante (Audinate)** — voir [la section DantePrep](#danteprep--certification-dante) plus bas.
@@ -13,14 +13,15 @@ Application web de formation pour **techniciens de scène** — électricité, s
 | 🎚️ Son | Chaîne audio, microphonie et directivités, retours et façade, niveaux (dBu/dBFS/headroom), systèmes HF, EQ et compression, câblage (XLR, jack, Dante) |
 | 💡 Lumière | Projecteurs (PAR, PC, découpe…), DMX512, gradateurs, préheat et tungstène, couleur et gels, LED et courbes de gradation, conduite et plan de feu, accroche et sécurité mécanique |
 | 🎥 Vidéo & Audiovisuel | Chaîne de captation, exposition (ouverture/obturation/ISO), switch et diffusion, étalonnage, écrans et projection, enregistrement et streaming, sécurité plateau |
+| 🦺 Sécurité & organisation | Cadre réglementaire et responsabilités, DUERP et évaluation des risques, travail en hauteur et manutention, jauge et gestion des foules, plan d'urgence et secours, flamme et pyrotechnie, feuille de route et communication radio, santé au travail (fatigue, TMS, audition) |
 
 Chaque module contient des **fiches de cours illustrées** (schémas techniques vectoriels intégrés, consultables hors ligne) et un **quiz de validation noté** (seuil conseillé : 75 %).
 
 ## Fonctionnalités
 
 - Navigation par fiches avec suivi de complétion
-- **Sous-fiches de glossaire** : les notions clés de chaque fiche sont cliquables (soulignées) et ouvrent une fenêtre dédiée avec définition claire et schéma explicatif (150 sous-fiches au total, bouton retour)
-- **Schémas interactifs** : dans chaque fiche, les éléments du schéma sont cliquables (227 points d'explication) — chaque élément ouvre une sous-fiche avec définition et explication scientifique
+- **Sous-fiches de glossaire** : les notions clés de chaque fiche sont cliquables (soulignées) et ouvrent une fenêtre dédiée avec définition claire et schéma explicatif (163 sous-fiches au total, bouton retour)
+- **Schémas interactifs** : dans chaque fiche, les éléments du schéma sont cliquables (272 points d'explication) — chaque élément ouvre une sous-fiche avec définition et explication scientifique
 - Quiz à choix multiples avec corrigé détaillé
 - Progression sauvegardée localement (localStorage) — aucun compte, aucun serveur
 - Interface responsive (ordinateur, tablette, mobile)
