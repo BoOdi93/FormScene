@@ -239,11 +239,11 @@ function renderHome() {
       </div>
     </section>
     <section class="module-grid">${cards}</section>
-    <a class="cross-link" href="../" style="--cross-accent:#f59e0b">
-      <span class="cross-link-icon">🎭</span>
+    <a class="cross-link" href="../#son" style="--cross-accent:#f59e0b">
+      <span class="cross-link-icon">🎧</span>
       <span class="cross-link-body">
-        <b>Formascène</b>
-        <span class="cross-link-sub">Formation des techniciens de scène — électricité, son, lumière, vidéo &amp; audiovisuel</span>
+        <b>Formascène — module Son</b>
+        <span class="cross-link-sub">Retour aux fiches Son : HF, fréquences, Dante &amp; Wireless Workbench</span>
       </span>
       <span class="cross-link-arrow">→</span>
     </a>
