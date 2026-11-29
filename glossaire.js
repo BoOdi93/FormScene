@@ -239,6 +239,64 @@ Object.assign(DIAGRAMS, {
 </svg>`
   },
 
+  "a-num-video": {
+    caption: "La vidéo numérique sépare chaque image en luminance (Y) et chrominance (Cb/Cr), puis sous-échantillonne la couleur",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="70" y="60" width="260" height="44" rx="6" fill="#3f4655" stroke="#2a3040"/>
+  <text x="200" y="87" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Y — Luminance : le détail, N&amp;B</text>
+  <rect x="70" y="120" width="260" height="44" rx="6" fill="#1e4fa3" stroke="#2a3040"/>
+  <text x="200" y="147" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Cb — Chrominance bleue</text>
+  <rect x="70" y="180" width="260" height="44" rx="6" fill="#a32020" stroke="#2a3040"/>
+  <text x="200" y="207" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Cr — Chrominance rouge</text>
+  <text x="200" y="255" text-anchor="middle" font-size="11" fill="#9aa2b5">échantillonnage puis quantification</text>
+  <text x="200" y="280" text-anchor="middle" font-size="11" fill="#9aa2b5">4:2:2 broadcast • 4:2:0 web • 4:4:4 étalonnage</text>
+  <rect x="360" y="50" width="240" height="200" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <g font-size="12" fill="#9aa2b5">
+    <text x="375" y="75" font-weight="bold" fill="#e8eaf0">Pourquoi Y / Cb / Cr ?</text>
+    <text x="375" y="100">• Y : la lumière (le détail)</text>
+    <text x="375" y="122">• Cb / Cr : la couleur</text>
+    <text x="375" y="144">• 8 ou 10 bits par composante</text>
+    <text x="375" y="166">• L'œil voit mieux la lumière</text>
+    <text x="375" y="184">  que la couleur : chroma réduite</text>
+    <text x="375" y="222" fill="#fca5a5">1080p 10 bits 4:2:2 brut :</text>
+    <text x="375" y="240" fill="#fca5a5">plus de 1 Gbps → codec requis</text>
+  </g>
+</svg>`
+  },
+
+  "a-codec": {
+    caption: "Un codec ne code que ce qui change : images I (clés), P (différences) et B (interpolées), organisées en GOP",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <g font-size="14" font-weight="bold" text-anchor="middle">
+    <rect x="70" y="70" width="40" height="40" rx="6" fill="#14532d" stroke="#2a3040"/>
+    <text x="90" y="96" fill="#e8eaf0">I</text>
+    <rect x="120" y="70" width="40" height="40" rx="6" fill="#3a3560" stroke="#2a3040"/>
+    <text x="140" y="96" fill="#e8eaf0">B</text>
+    <rect x="170" y="70" width="40" height="40" rx="6" fill="#3a3560" stroke="#2a3040"/>
+    <text x="190" y="96" fill="#e8eaf0">B</text>
+    <rect x="220" y="70" width="40" height="40" rx="6" fill="#0c2d3d" stroke="#2a3040"/>
+    <text x="240" y="96" fill="#e8eaf0">P</text>
+    <rect x="270" y="70" width="40" height="40" rx="6" fill="#14532d" stroke="#2a3040"/>
+    <text x="290" y="96" fill="#e8eaf0">I</text>
+  </g>
+  <text x="190" y="140" text-anchor="middle" font-size="11" fill="#9aa2b5">un GOP = le cycle entre deux images I</text>
+  <text x="190" y="170" text-anchor="middle" font-size="11" fill="#e8eaf0">I : codée en entier (image clé)</text>
+  <text x="190" y="190" text-anchor="middle" font-size="11" fill="#e8eaf0">P : différences avec la précédente</text>
+  <text x="190" y="210" text-anchor="middle" font-size="11" fill="#e8eaf0">B : interpolée entre deux images</text>
+  <text x="190" y="245" text-anchor="middle" font-size="11" fill="#9aa2b5">Intra (ProRes) = tout en I • long-GOP (H.264) = très léger</text>
+  <rect x="360" y="50" width="240" height="200" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <g font-size="12" fill="#9aa2b5">
+    <text x="375" y="75" font-weight="bold" fill="#e8eaf0">Le choix du codec</text>
+    <text x="375" y="100">• ProRes / DNxHD : montage</text>
+    <text x="375" y="122">• H.264 / H.265 : diffusion</text>
+    <text x="375" y="144">• Long-GOP : débit faible,</text>
+    <text x="375" y="162">  décodage plus exigeant</text>
+    <text x="375" y="222" fill="#fca5a5">Trop compressé = blocages</text>
+    <text x="375" y="240" fill="#fca5a5">et artefacts dans les mouvements</text>
+  </g>
+</svg>`
+  },
+
   "g-preheat": {
     caption: "Le préheat : une tension réduite appliquée aux lampes tungstène en veille pour prolonger leur vie",
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
@@ -1232,10 +1290,20 @@ GLOSSAIRE.push(
     ]
   },
   {
-    id: "a-codec", label: "codec", scope: [], title: "Codecs vidéo", figure: "video-workflow",
+    id: "a-num-video", label: "numérisation", aliases: ["luminance", "chrominance"], scope: ["video"], title: "Numérisation vidéo : Y, Cb, Cr", figure: "a-num-video",
+    definition: [
+      "Numériser une image : chaque pixel est mesuré puis codé en nombres. La vidéo sépare le signal en <b>luminance</b> (Y : la lumière, le détail en noir et blanc) et en <b>chrominance</b> (Cb et Cr : l'information couleur).",
+      "Physique de la vision : l'œil distingue beaucoup mieux les variations de luminosité que de teinte. On peut donc réduire la résolution de la couleur sans que cela se voie — c'est le sous-échantillonnage <b>4:2:2</b> (une valeur de couleur pour deux pixels, standard broadcast) ou <b>4:2:0</b> (une pour quatre pixels, web). Le <b>4:4:4</b> garde tout (infographie, étalonnage pointu).",
+      "Profondeur : chaque composante est codée sur <b>8 bits</b> (256 niveaux) ou <b>10 bits</b> (1024 niveaux) — plus de bits = dégradés plus doux, précieux en étalonnage.",
+      "Une fois échantillonnée et quantifiée, l'image devient un flux énorme (une 1080p 10 bits 4:2:2 non compressée dépasse 1 Gbps) : c'est là qu'intervient le <b>codec</b>."
+    ]
+  },
+  {
+    id: "a-codec", label: "codec", scope: ["video"], title: "Comment fonctionne un codec", figure: "a-codec",
     definition: [
       "Un <b>codec</b> (coder-decoder) compresse la vidéo : <b>ProRes / DNxHD</b> sont des codecs « légers » (compression modérée, montage fluide), <b>H.264 / H.265</b> des codecs de diffusion (très compressés, débits faibles).",
-      "Physique de la compression : les codecs modernes suppriment les redondances temporelles (frames entre images qui ne changent pas) et spatiales (zones uniformes). Plus la compression est forte, plus la complexité de décodage et les artefacts (blocages) augmentent — d'où le choix : tout encoder en ProRes pour monter, puis exporter en H.264 pour diffuser."
+      "Comment ça marche : la vidéo ne code presque que ce qui change. Images <b>I</b> (clés, codées en entier), images <b>P</b> (différences avec la précédente), images <b>B</b> (interpolées entre deux) : l'ensemble forme un <b>GOP</b> (cycle entre deux images I). Le codec supprime aussi les redondances spatiales (zones uniformes d'une même image).",
+      "En captation : codecs <b>intra</b> (ProRes, DNxHD — chaque image complète, robuste au montage) ou <b>long-GOP</b> (H.264/H.265, XAVC — flux très léger). Plus la compression est forte, plus les artefacts (blocages) apparaissent dans les mouvements — d'où la règle : encoder en ProRes pour monter, exporter en H.264 pour diffuser."
     ]
   },
   {
@@ -1354,6 +1422,10 @@ const HOTSPOTS = {
   "g-gate": [
     { label: "seuil", term: "g-compresseur" },
     { label: "compression", term: "g-compresseur" }
+  ],
+  "a-num-video": [
+    { label: "bits", term: "a-8-16-bits" },
+    { label: "échantillonnage", term: "num-echantillonnage" }
   ],
   "son-eq": [
     { label: "EQ : creuser", term: "g-eq" },

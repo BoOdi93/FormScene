@@ -655,6 +655,7 @@ const MODULES = [
         body: [
           "<b>Enregistrement iso</b> : chaque caméra enregistrée séparément en plus du programme, pour un remontage en post-production.",
           "<b>ProRes / DNxHD</b> : codecs de montage de qualité ; <b>H.264/H.265</b> : codecs de diffusion et de web. Débit et espace disque à dimensionner avant le tournage.",
+          "La <b>numérisation</b> vidéo sépare chaque image en <b>luminance</b> (Y, le détail) et <b>chrominance</b> (Cb/Cr, la couleur), avec sous-échantillonnage de la chroma (4:2:2 broadcast, 4:2:0 web). Chaque <b>codec</b> compresse ensuite ce flux en ne gardant que ce qui change.",
           "<b>Streaming</b> : encodage temps réel (OBS, matériel dédié), connexion Internet dédiée et filaire, débit montant suffisant (ex. : 6–10 Mbps pour du 1080p).",
           "Le <b>son de la captation</b> se prend idéalement en double : mix console (propre) + micros d'ambiance (room). Toujours synchroniser via timecode ou claquement (clap).",
           "Sauvegardes : règle du <b>3-2-1</b> — 3 copies, 2 supports différents, 1 hors site. Vérifier la lecture des fichiers avant de démonter."

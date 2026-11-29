@@ -34,8 +34,8 @@ Chaque module contient des **fiches de cours illustrées** (schémas techniques 
 ## Fonctionnalités
 
 - Navigation par fiches avec suivi de complétion
-- **Sous-fiches de glossaire** : les notions clés de chaque fiche sont cliquables (soulignées) et ouvrent une fenêtre dédiée avec définition claire et schéma explicatif (279 sous-fiches au total, bouton retour)
-- **Schémas interactifs** : dans chaque fiche, les éléments du schéma sont cliquables (526 points d'explication) — chaque élément ouvre une sous-fiche avec définition et explication scientifique
+- **Sous-fiches de glossaire** : les notions clés de chaque fiche sont cliquables (soulignées) et ouvrent une fenêtre dédiée avec définition claire et schéma explicatif (280 sous-fiches au total, bouton retour)
+- **Schémas interactifs** : dans chaque fiche, les éléments du schéma sont cliquables (528 points d'explication) — chaque élément ouvre une sous-fiche avec définition et explication scientifique
 - Quiz à choix multiples : aucune indication pendant le quiz — au récapitulatif final, chaque réponse (✔ verte ou ✘ rouge) est un lien cliquable qui ouvre une fenêtre « Corrigé » rappelant la bonne réponse et l'expliquant (93 questions expliquées sur les 9 modules)
 - **Liens croisés** : DantePrep et FormaWorkbench (Wireless Workbench) s'ouvrent depuis le module Son, FormaElec et FormaHab (B0/B0V/BS) depuis le module Électricité, FormaCaces et FormaHab (ATEX/AIPR) depuis le module Sécurité (et les cinq renvoient vers Formascène)
 - Progression sauvegardée localement (localStorage) — aucun compte, aucun serveur
