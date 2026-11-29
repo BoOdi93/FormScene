@@ -11,7 +11,8 @@ let state = {
   quizIndex: 0,
   quizScore: 0,
   quizAnswers: [],
-  lastResult: null
+  lastResult: null,
+  term: null
 };
 
 /* ------------------------- Progression ------------------------- */
@@ -63,6 +64,7 @@ function globalProgress() {
 function go(view, moduleId, index) {
   state.view = view;
   state.moduleId = moduleId || null;
+  state.term = null;
   if (view === "lesson") state.lessonIndex = index || 0;
   if (view === "quiz") {
     state.quizIndex = 0;
@@ -78,16 +80,81 @@ function go(view, moduleId, index) {
 
 function render() {
   const app = document.getElementById("app");
-  if (state.view === "home") app.innerHTML = renderHome();
-  else if (state.view === "module") app.innerHTML = renderModule(getModule());
-  else if (state.view === "lesson") app.innerHTML = renderLesson(getModule());
-  else if (state.view === "quiz") app.innerHTML = renderQuiz(getModule());
-  else if (state.view === "result") app.innerHTML = renderResult(getModule());
+  let html = "";
+  if (state.view === "home") html = renderHome();
+  else if (state.view === "module") html = renderModule(getModule());
+  else if (state.view === "lesson") html = renderLesson(getModule());
+  else if (state.view === "quiz") html = renderQuiz(getModule());
+  else if (state.view === "result") html = renderResult(getModule());
+  if (state.term) html += renderTermModal();
+  app.innerHTML = html;
   bindEvents();
 }
 
 function getModule() {
   return MODULES.find(m => m.id === state.moduleId);
+}
+
+function isWordChar(c) {
+  return /[a-zà-öø-ÿ0-9]/i.test(c);
+}
+
+function renderTerms(text, moduleId) {
+  if (typeof GLOSSAIRE === "undefined" || !text) return text;
+  const terms = GLOSSAIRE
+    .filter(t => t.scope.includes(moduleId))
+    .sort((a, b) => b.label.length - a.label.length);
+  if (!terms.length) return text;
+
+  const used = [];
+  let out = "";
+  let i = 0;
+  while (i < text.length) {
+    let matched = null;
+    for (const t of terms) {
+      if (used.some(u => i < u.end && i + t.label.length > u.start)) continue;
+      if (text.slice(i, i + t.label.length).toLowerCase() !== t.label.toLowerCase()) continue;
+      const before = i > 0 ? text[i - 1] : "";
+      const after = text[i + t.label.length] || "";
+      if (isWordChar(before) || isWordChar(after)) continue;
+      matched = t;
+      break;
+    }
+    if (matched) {
+      used.push({ start: i, end: i + matched.label.length });
+      out += `<button class="term-link" data-action="open-term" data-term="${matched.id}">${matched.label}</button>`;
+      i += matched.label.length;
+    } else {
+      out += text[i];
+      i++;
+    }
+  }
+  return out;
+}
+
+function renderTermModal() {
+  const t = GLOSSAIRE.find(g => g.id === state.term);
+  if (!t) return "";
+  const mod = getModule();
+  const accent = mod ? mod.color : "#f59e0b";
+  return `
+    <div class="term-overlay">
+      <div class="term-modal" role="dialog" aria-modal="true" style="--accent:${accent}">
+        <button class="back-btn" data-action="close-term">← Retour à la fiche</button>
+        <header class="lesson-header" style="--accent:${accent}">
+          <span class="lesson-counter">Sous-fiche</span>
+          <h2>${t.title}</h2>
+        </header>
+        <div class="lesson-figure" style="--accent:${accent}">
+          ${renderFigure(t.figure)}
+        </div>
+        <div class="lesson-body">
+          ${t.definition.map(p => `<p>${p}</p>`).join("")}
+        </div>
+        <button class="btn primary" data-action="close-term">← Retour à la fiche</button>
+      </div>
+    </div>
+  `;
 }
 
 function renderFigure(figureId) {
@@ -191,7 +258,7 @@ function renderLesson(mod) {
       ${renderFigure(lesson.figure)}
     </div>
     <div class="lesson-body">
-      ${lesson.body.map(p => `<p>${p}</p>`).join("")}
+      ${lesson.body.map(p => `<p>${renderTerms(p, mod.id)}</p>`).join("")}
     </div>
     <div class="lesson-nav">
       ${i > 0 ? `<button class="btn" data-action="prev-lesson">← Fiche précédente</button>` : "<span></span>"}
@@ -268,14 +335,18 @@ function bindEvents() {
     el.addEventListener("click", e => {
       const action = el.dataset.action;
 
+      if (action === "open-term") { state.term = el.dataset.term; render(); return; }
+      if (action === "close-term") { state.term = null; render(); return; }
+
       if (action === "home") { go("home"); return; }
       if (action === "open-module") { go("module", el.dataset.module || state.moduleId); return; }
 
       const mod = getModule();
 
       if (action === "open-lesson") go("lesson", el.dataset.module, parseInt(el.dataset.index, 10));
-      else if (action === "prev-lesson") { state.lessonIndex--; render(); window.scrollTo({ top: 0 }); }
+      else if (action === "prev-lesson") { state.term = null; state.lessonIndex--; render(); window.scrollTo({ top: 0 }); }
       else if (action === "next-lesson") {
+        state.term = null;
         markLessonDone();
         state.lessonIndex++;
         render();
@@ -286,11 +357,13 @@ function bindEvents() {
         go("quiz", state.moduleId);
       }
       else if (action === "answer") {
+        state.term = null;
         state.quizAnswers[state.quizIndex] = parseInt(el.dataset.choice, 10);
         render();
       }
       else if (action === "next-question") {
         const correct = mod.quiz[state.quizIndex].answer;
+        state.term = null;
         if (state.quizAnswers[state.quizIndex] === correct) state.quizScore++;
         if (state.quizIndex === mod.quiz.length - 1) finishQuiz(mod);
         else { state.quizIndex++; render(); window.scrollTo({ top: 0 }); }
