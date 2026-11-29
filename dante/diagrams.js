@@ -62,7 +62,7 @@ Object.assign(DIAGRAMS, {
   </g>
   <text x="60" y="34" font-size="13" font-weight="bold" fill="#e8eaf0">Échantillonnage</text>
   <g font-size="12" fill="#9aa2b5">
-    <text x="60" y="200">• Fréquence d'échantillonnage : 44,1 / 48 / 96 kHz</text>
+    <text x="60" y="200">• Fréquence : 44,1 / 48 / 96 kHz</text>
     <text x="60" y="220">  → fixe la bande passante audio maximale</text>
     <text x="60" y="244" fill="#f59e0b">Standard Dante : 48 kHz (tout le réseau</text>
     <text x="60" y="264" fill="#f59e0b">doit être à la même fréquence)</text>
@@ -185,7 +185,8 @@ Object.assign(DIAGRAMS, {
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
   <rect x="240" y="40" width="160" height="56" rx="8" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="2"/>
   <text x="320" y="64" text-anchor="middle" font-size="13" font-weight="bold" fill="#f59e0b">⏱ Clock Leader</text>
-  <text x="320" y="84" text-anchor="middle" font-size="11" fill="#9aa2b5">élu par élection (ou Preferred Master)</text>
+  <text x="320" y="78" text-anchor="middle" font-size="10.5" fill="#9aa2b5">élu par élection</text>
+  <text x="320" y="92" text-anchor="middle" font-size="10.5" fill="#9aa2b5">(ou Preferred Master)</text>
   <g stroke="#38bdf8" stroke-width="2">
     <line x1="250" y1="96" x2="110" y2="170"/>
     <line x1="320" y1="96" x2="320" y2="170"/>
@@ -294,8 +295,8 @@ Object.assign(DIAGRAMS, {
   "d2-ip": {
     caption: "Adressage : DHCP, statique ou Auto-IP — un sous-réseau par VLAN Dante",
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
-  <rect x="60" y="40" width="200" height="80" rx="8" fill="#1f2432" stroke="#2a3040"/>
-  <text x="80" y="66" font-size="13" font-weight="bold" fill="#e8eaf0">192.168.10.20/24</text>
+  <rect x="60" y="40" width="220" height="80" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="80" y="66" font-size="13" font-weight="bold" fill="#e8eaf0">192.168.10.20</text>
   <g font-size="11" fill="#9aa2b5">
     <text x="80" y="88">192.168.10 = réseau</text>
     <text x="80" y="104">20 = hôte</text>
