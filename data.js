@@ -241,6 +241,18 @@ const MODULES = [
         ]
       },
       {
+        title: "La boîte de direct (DI)",
+        figure: "son-di",
+        body: [
+          "La <b>DI (Direct Injection)</b> est un boîtier de direct : il convertit le signal d'instrument — <b>haute impédance</b> et asymétrique (guitare, basse, clavier) — en signal <b>basse impédance</b> et <b>symétrique</b>, compatible avec une entrée micro de console.",
+          "Pourquoi c'est indispensable : un signal instrument est faible et fragile. Branché directement au bout d'un long câble, il perd des aigus et capte des parasites. La DI adapte l'impédance et symétrise la liaison : le signal voyage sur 20–30 m de XLR sans dégradation.",
+          "<b>DI passive</b> : transformateur seul, aucune alimentation, très robuste — parfaite pour les sources puissantes (guitare électrique, sorties ligne). <b>DI active</b> : électronique alimentée (phantom 48 V ou pile), plus adaptée aux sources faibles (capteurs piézo, instruments passifs).",
+          "<b>Sortie link (ou thru)</b> : elle restitue le signal instrument d'origine tel quel. On branche la guitare dans la DI, la <b>link part vers l'ampli du guitariste</b> sur scène, tandis que la sortie XLR symétrique part vers la console : le musicien garde son ampli, la régie reçoit un signal propre.",
+          "La <b>ground lift</b> (coupe-masse) isole la masse entre entrée et sortie : indispensable pour supprimer les ronflettes dues aux boucles de masse entre ampli, scène et régie.",
+          "Usages typiques : guitares et basses électro-acoustiques, claviers et pianos numériques, lecteurs audio, ordinateurs — toute source ligne à envoyer loin sans perte."
+        ]
+      },
+      {
         title: "Diffusion et retours",
         figure: "son-diffusion",
         body: [
