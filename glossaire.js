@@ -810,9 +810,9 @@ GLOSSAIRE.push(
     ]
   },
   {
-    id: "a-fafo", label: "FA/FO", scope: [], title: "FA/FO — diffusion façade", figure: "son-diffusion",
+    id: "a-foh", label: "FOH", scope: [], title: "FOH — front of house, diffusion façade", figure: "son-diffusion",
     definition: [
-      "<b>FA/FO</b> (Front of House) désigne la diffusion principale, face au public, et par extension la position de mixage. Le système est conçu pour couvrir uniformément la salle : niveau et tonalité similaires partout.",
+      "<b>FOH</b> (front of house) désigne la diffusion principale, face au public, et par extension la position de mixage. Le système est conçu pour couvrir uniformément la salle : niveau et tonalité similaires partout.",
       "Physiquement, l'énergie acoustique décroît de 6 dB par doublement de distance en champ libre ; les systèmes linéaires (line arrays) compensent en modulant le couplage des éléments pour contrôler la directivité verticale et limiter l'énergie perdue au plafond."
     ]
   },
@@ -1233,7 +1233,7 @@ const HOTSPOTS = {
     { label: "EQ + Comp", term: "g-eq" },
     { label: "Ampli", term: "a-ampli-puissance" },
     { label: "Enceintes", term: "a-enceinte" },
-    { label: "FA/FO + retours", term: "a-fafo" },
+    { label: "FOH + retours", term: "a-foh" },
     { label: "Niveaux de signal", term: "g-dbu" },
     { label: "+4 dBu", term: "g-dbu" },
     { label: "Gain staging", term: "g-gain" }
@@ -1248,7 +1248,7 @@ const HOTSPOTS = {
   ],
   "son-diffusion": [
     { label: "retours", term: "a-retour-scene" },
-    { label: "diffusion principale", term: "a-fafo" },
+    { label: "diffusion principale", term: "a-foh" },
     { label: "anti-larsen", term: "a-larsen" },
     { label: "Micro jamais face", term: "a-micro" },
     { label: "In-ear", term: "a-in-ear" }
