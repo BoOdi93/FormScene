@@ -387,6 +387,20 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 0.92rem;
 }
 
+button.result-line {
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button.result-line:hover { background: #2a3143; }
+button.result-line:hover .result-mark { text-decoration: underline; }
+
+.result-details .expl-hint { margin: 0.9rem 0 0; }
+
 .result-line.ok { border-left: 3px solid var(--ok); }
 .result-line.ko { border-left: 3px solid var(--ko); color: var(--text-dim); }
 
@@ -450,17 +464,12 @@ svg text.hotspot:hover { opacity: 0.6; }
   margin-top: 8px;
 }
 
-.choice.correct {
-  border-color: #22c55e;
-  color: #22c55e;
-}
-
-.expl-answer {
-  color: #22c55e;
-  font-size: 1.05rem;
-}
-
 .expl-hint {
   font-size: 0.85rem;
   color: #9aa2b5;
+}
+
+.choice.correct {
+  border-color: #22c55e;
+  color: #22c55e;
 }
