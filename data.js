@@ -11,13 +11,22 @@ const MODULES = [
     title: "Électricité",
     subtitle: "Sécurité, réseaux et distributions de scène",
     color: "#f59e0b",
-    cross: {
-      href: "formaelec/",
-      icon: "🔌",
-      title: "FormaElec — Habilitation électrique",
-      sub: "Préparation à la formation NF C 18-510 : dangers, zones, indices, consignation",
-      color: "#f59e0b"
-    },
+    crosses: [
+      {
+        href: "formaelec/",
+        icon: "🔌",
+        title: "FormaElec — Habilitation électrique",
+        sub: "Préparation à la formation NF C 18-510 : dangers, zones, indices, consignation",
+        color: "#f59e0b"
+      },
+      {
+        href: "formahab/",
+        icon: "🦺",
+        title: "FormaHab — B0, B0V, BS",
+        sub: "Exécutant non électricien et interventions à proximité des lignes aériennes",
+        color: "#f59e0b"
+      }
+    ],
     lessons: [
       {
         title: "Grandeurs électriques fondamentales",
@@ -743,13 +752,22 @@ const MODULES = [
     title: "Sécurité & organisation",
     subtitle: "Prévention, réglementation et conduite d'événement",
     color: "#ef4444",
-    cross: {
-      href: "formacaces/",
-      icon: "🏗️",
-      title: "FormaCaces — Engins & levage",
-      sub: "Préparation aux CACES : nacelles R486, chariots R489, grues R483/R490",
-      color: "#f59e0b"
-    },
+    crosses: [
+      {
+        href: "formacaces/",
+        icon: "🏗️",
+        title: "FormaCaces — Engins & levage",
+        sub: "Préparation aux CACES : nacelles R486, chariots R489, grues R483/R490",
+        color: "#f59e0b"
+      },
+      {
+        href: "formahab/",
+        icon: "💥",
+        title: "FormaHab — ATEX & AIPR",
+        sub: "Zones à atmosphère explosive et interventions à proximité des réseaux",
+        color: "#f59e0b"
+      }
+    ],
     lessons: [
       {
         title: "Cadre réglementaire et responsabilités",

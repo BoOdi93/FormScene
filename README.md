@@ -10,6 +10,10 @@ Application web de formation pour **techniciens de scène** — électricité, s
 >
 > 🏗️ **FormaCaces** — un quatrième site, inclus dans [`formacaces/`](formacaces/) :
 > préparation aux **CACES engins et levage (R486, R489, R483/R490)** — accessible depuis le module **Sécurité & organisation**.
+>
+> 🦺 **FormaHab** — un cinquième site, inclus dans [`formahab/`](formahab/) :
+> préparation aux **habilitations B0 / B0V / BS (NF C 18-510)** — accessible depuis le module **Électricité** —
+> et aux **autorisations ATEX et AIPR** — accessibles depuis le module **Sécurité & organisation**.
 
 ## Contenu
 
@@ -29,7 +33,7 @@ Chaque module contient des **fiches de cours illustrées** (schémas techniques 
 - **Sous-fiches de glossaire** : les notions clés de chaque fiche sont cliquables (soulignées) et ouvrent une fenêtre dédiée avec définition claire et schéma explicatif (163 sous-fiches au total, bouton retour)
 - **Schémas interactifs** : dans chaque fiche, les éléments du schéma sont cliquables (272 points d'explication) — chaque élément ouvre une sous-fiche avec définition et explication scientifique
 - Quiz à choix multiples : aucune indication pendant le quiz — au récapitulatif final, chaque réponse (✔ verte ou ✘ rouge) est un lien cliquable qui ouvre une fenêtre « Corrigé » rappelant la bonne réponse et l'expliquant (93 questions expliquées sur les 9 modules)
-- **Liens croisés** : DantePrep s'ouvre depuis le module Son, FormaElec depuis le module Électricité, FormaCaces depuis le module Sécurité (et les trois renvoient vers Formascène)
+- **Liens croisés** : DantePrep s'ouvre depuis le module Son, FormaElec et FormaHab (B0/B0V/BS) depuis le module Électricité, FormaCaces et FormaHab (ATEX/AIPR) depuis le module Sécurité (et les quatre renvoient vers Formascène)
 - Progression sauvegardée localement (localStorage) — aucun compte, aucun serveur
 - Interface responsive (ordinateur, tablette, mobile)
 - 100 % hors ligne : aucun framework, aucune dépendance
@@ -158,3 +162,28 @@ Ouvrir [`formacaces/index.html`](formacaces/index.html) dans un navigateur (ou e
 > de préparation — il ne remplace ni la formation, ni le test.
 
 La progression FormaCaces est sauvegardée séparément (clé `formacaces-progress-v1` du localStorage).
+
+# FormaHab 🦺 — Habilitations & autorisations de travail
+
+Un cinquième site, même modèle, pour préparer les **habilitations et autorisations** du technicien de scène :
+**B0 / B0V** (exécutant non électricien), **BS** (proximité des lignes aériennes), **ATEX** (atmosphères
+explosives) et **AIPR** (intervention à proximité des réseaux).
+
+Ouvrir [`formahab/index.html`](formahab/index.html) dans un navigateur (ou en GitHub Pages : `…/FormScene/formahab/`).
+
+## Contenu FormaHab
+
+| Module | Sujets couverts |
+|---|---|
+| 🔌 B0 / B0V — Exécutant non électricien | Tâches élémentaires (brancher, alimenter), interdits (tableaux, armoires), consignation et VAT, travail au voisinage et ZVR (0,50 m) |
+| ⚡ BS — Proximité des lignes aériennes | Limite de proximité et distance de sécurité, amorçage à distance, écran rigide protecteur / filets, guidage et signaleur, conduite en cas de contact |
+| 💥 ATEX — Zones explosives | Atmosphère explosive et triangle du feu, zonage 0/1/2 (gaz) et 20/21/22 (poussières), marquage Ex et catégories, DRPCE et comportement en zone |
+| 🚧 AIPR — Réseaux enterrés et aériens | Catégories A/B/C, DT-DICT et guichet unique, détection et dégagements mécaniques (0,50 m), conduite en cas d'endommagement |
+
+**16 fiches illustrées**, **40 questions de quiz** (toutes expliquées) et **27 sous-fiches de glossaire** en français.
+
+> ⚠️ **Important :** contrairement au CACES (certificat du Cnam), l'**habilitation est délivrée par
+> l'employeur** (NF C 18-510), tout comme les autorisations **ATEX** et **AIPR**. FormaHab prépare
+> à la partie théorique : la formation ne vaut pas habilitation.
+
+La progression FormaHab est sauvegardée séparément (clé `formahab-progress-v1` du localStorage).
