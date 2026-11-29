@@ -22,7 +22,7 @@ Chaque module contient des **fiches de cours illustrées** (schémas techniques 
 - Navigation par fiches avec suivi de complétion
 - **Sous-fiches de glossaire** : les notions clés de chaque fiche sont cliquables (soulignées) et ouvrent une fenêtre dédiée avec définition claire et schéma explicatif (163 sous-fiches au total, bouton retour)
 - **Schémas interactifs** : dans chaque fiche, les éléments du schéma sont cliquables (272 points d'explication) — chaque élément ouvre une sous-fiche avec définition et explication scientifique
-- Quiz à choix multiples avec corrigé détaillé
+- Quiz à choix multiples avec corrigé détaillé : cliquer sur une mauvaise réponse ouvre une fenêtre « Corrigé » qui rappelle la bonne réponse et l'explique (93 questions expliquées sur les 9 modules)
 - Progression sauvegardée localement (localStorage) — aucun compte, aucun serveur
 - Interface responsive (ordinateur, tablette, mobile)
 - 100 % hors ligne : aucun framework, aucune dépendance
