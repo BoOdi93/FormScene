@@ -2,6 +2,9 @@
 
 Application web de formation pour **techniciens de scène** — électricité, son, lumière, vidéo et audiovisuel.
 
+> 🎧 **DantePrep** — un deuxième site, frère de Formascène, est inclus dans [`dante/`](dante/) :
+> préparation à la **certification Dante (Audinate)** — voir [la section DantePrep](#danteprep--certification-dante) plus bas.
+
 ## Contenu
 
 | Module | Sujets couverts |
@@ -53,3 +56,42 @@ un objet au tableau `quiz` (`q`, `choices`, `answer` = index de la bonne répons
 
 Support pédagogique : ne remplace pas les habilitations électriques, la réglementation
 en vigueur ni les consignes de sécurité de l'établissement.
+
+---
+
+# DantePrep 🎧🎓 — Certification Dante
+
+Un site indépendant, modelé sur Formascène, pour préparer la **certification Dante délivrée par Audinate**
+(inscription gratuite en ligne sur [audinate.com/certify](https://www.audinate.com/certify) — informations
+publiiques issues de [getdante.com](https://www.getdante.com)).
+
+Ouvrir [`dante/index.html`](dante/index.html) dans un navigateur (ou en GitHub Pages : `…/FormScene/dante/`).
+
+## Contenu DantePrep
+
+| Module | Sujets couverts |
+|---|---|
+| 🔵 Niveau 1 | Qu'est-ce que Dante, audio numérique (48 kHz / 24 bits, ~1,5 Mbit/s par canal), réseaux IP de base (DHCP / Auto-IP, mDNS), Dante Controller, horloge PTP (élection, Preferred Master), latence (1 ms par défaut, Latency Monitor), flux et bande passante (unicast 4 canaux ≈ 6 Mbit/s, multicast 8 canaux, fan-out 5 récepteurs) |
+| 🟣 Niveau 2 | Adressage IP (DHCP → statique → Auto-IP 169.254.x.x), switchs gérés / VLAN / STP / EEE à désactiver, QoS et valeurs DSCP (PTP 56, audio 46, réservé 34, autre 0), multicast et IGMP (snooping + querier), redondance primaire/secondaire (réseaux séparés, jamais reliés), outils avancés (DVS 64×64, Via, Latency Monitor), dimensionnement de bande passante |
+| 🟠 Niveau 3 | PTP avancé (v1 Brooklyn / v2 Ultimo & Brooklyn3), multi-sous-réseaux et routage unicast, Dante Domain Manager (domaines, rôles, journalisation), Dante Director (cloud) et Managed API (automatisation), AES67 et SMPTE ST 2110, sécurité réseau (VLAN, ports mDNS 5353 / PTP 319–320 / audio 14336–14591) |
+| 🎓 Examen | Le parcours officiel : inscription gratuite, ordre des niveaux (L1 → L2 → L3 → DDM Administrator), examen QCM en ligne, crédits RU AVIXA / CEU CEDIA (L1 ≈ 5,5 RU, L2 ≈ 8 RU, L3 ≈ 6,25 RU, DDM ≈ 2,75 RU) + **quiz blanc de 12 questions** |
+
+**21 fiches illustrées** (schémas SVG intégrés) et **40 questions de quiz** en français.
+
+## Structure DantePrep
+
+```
+dante/
+├── index.html      # Page principale DantePrep
+├── styles.css      # Styles (même thème sombre, responsive)
+├── app.js          # Logique SPA : navigation, quiz, progression
+├── diagrams.js     # Illustrations SVG : Niveaux 1 + 2
+├── diagrams2.js    # Illustrations SVG : Niveau 3 + examen
+└── data.js         # Contenu pédagogique : fiches + quiz (modifiable)
+```
+
+La progression DantePrep est sauvegardée séparément de Formascène (clé `danteprep-progress-v1` du localStorage).
+
+> ℹ️ Le contenu est un support de préparation indépendant, basé sur des informations publiques
+> (getdante.com, audinate.com). Les valeurs de crédits RU/CEU sont indicatives — vérifiez les
+> montants à jour sur le portail officiel de certification Audinate.
