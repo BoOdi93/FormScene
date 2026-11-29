@@ -743,6 +743,13 @@ const MODULES = [
     title: "Sécurité & organisation",
     subtitle: "Prévention, réglementation et conduite d'événement",
     color: "#ef4444",
+    cross: {
+      href: "formacaces/",
+      icon: "🏗️",
+      title: "FormaCaces — Engins & levage",
+      sub: "Préparation aux CACES : nacelles R486, chariots R489, grues R483/R490",
+      color: "#f59e0b"
+    },
     lessons: [
       {
         title: "Cadre réglementaire et responsabilités",
