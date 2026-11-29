@@ -207,6 +207,38 @@ Object.assign(DIAGRAMS, {
 </svg>`
   },
 
+  "g-gate": {
+    caption: "Le gate coupe tout ce qui passe sous le seuil : le bruit de fond disparaît dès que la source s'arrête",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <text x="195" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Entrée : signal + bruit de fond</text>
+  <path d="M95 150 Q115 66 135 150" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M175 150 Q195 66 215 150" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M255 150 Q275 66 295 150" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="60" y1="100" x2="330" y2="100" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="63" y="92" font-size="11" font-weight="bold" fill="#f59e0b">seuil</text>
+  <line x1="60" y1="150" x2="330" y2="150" stroke="#9aa2b5" stroke-width="1.5"/>
+  <text x="195" y="168" text-anchor="middle" font-size="10" fill="#9aa2b5">bruit de fond</text>
+  <text x="195" y="186" text-anchor="middle" font-size="11" fill="#e8eaf0">après le gate ↓</text>
+  <text x="195" y="212" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Sortie : le bruit est coupé</text>
+  <path d="M95 270 Q115 186 135 270" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M175 270 Q195 186 215 270" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M255 270 Q275 186 295 270" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="60" y1="270" x2="330" y2="270" stroke="#2a3040" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="195" y="290" text-anchor="middle" font-size="10" fill="#9aa2b5">silence : le bruit ne passe plus</text>
+  <rect x="360" y="50" width="240" height="200" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <g font-size="12" fill="#9aa2b5">
+    <text x="375" y="75" font-weight="bold" fill="#e8eaf0">Le gate en pratique</text>
+    <text x="375" y="100">• Seuil : en dessous, on coupe</text>
+    <text x="375" y="122">• Attack / Release : vitesse</text>
+    <text x="375" y="144">• Range : atténuation (pas zéro)</text>
+    <text x="375" y="170">• Usages : toms, souffle HF,</text>
+    <text x="375" y="188">  plateau entre deux répliques</text>
+    <text x="375" y="222" fill="#fca5a5">Le gate coupe le bruit ; la</text>
+    <text x="375" y="240" fill="#fca5a5">compression réduit la dynamique</text>
+  </g>
+</svg>`
+  },
+
   "g-preheat": {
     caption: "Le préheat : une tension réduite appliquée aux lampes tungstène en veille pour prolonger leur vie",
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
@@ -448,6 +480,15 @@ const GLOSSAIRE = [
       "Paramètres : <b>seuil</b> (déclenchement), <b>ratio</b> (réduction appliquée, ex. 4:1), <b>attack/release</b> (rapidité de réaction), <b>make-up gain</b> (rattraper le niveau perdu).",
       "Utilisations live : maintenir une voix régulière dans le mix, contrôler les pointes d'une caisse claire, protéger un système (limiteur en sortie).",
       "Excès typique : compression trop forte = son « écrasé », perte de punch, respiration audible (pumping). On y va doucement et à l'oreille."
+    ]
+  },
+  {
+    id: "g-gate", label: "gate", aliases: ["porte de bruit"], scope: ["son"], title: "Gate (porte de bruit)", figure: "g-gate",
+    definition: [
+      "Le <b>gate</b> (porte de bruit) coupe ou atténue fortement le signal <b>sous un seuil</b> : dès que la source s'arrête, le bruit de fond disparaît.",
+      "Paramètres : <b>seuil</b> (niveau de coupure), <b>attack / release</b> (vitesse d'ouverture et de fermeture), <b>range</b> (niveau d'atténuation appliqué).",
+      "Usages live : isoler la caisse claire, couper le souffle des micros HF entre deux répliques, rendre un plateau silencieux dès qu'on ne parle plus.",
+      "Réglage : fermeture trop rapide = claquement sec ; trop lente = la fin des mots est mangée. Le gate coupe le bruit sous le seuil, la compression réduit ce qui dépasse : deux outils complémentaires."
     ]
   },
   {
@@ -1309,6 +1350,10 @@ const HOTSPOTS = {
   ],
   "a-ratio": [
     { label: "seuil", term: "g-compresseur" }
+  ],
+  "g-gate": [
+    { label: "seuil", term: "g-compresseur" },
+    { label: "compression", term: "g-compresseur" }
   ],
   "son-eq": [
     { label: "EQ : creuser", term: "g-eq" },
