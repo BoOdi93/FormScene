@@ -106,6 +106,7 @@ function renderTerms(text, moduleId) {
   if (typeof GLOSSAIRE === "undefined" || !text) return text;
   const terms = GLOSSAIRE
     .filter(t => t.scope.includes(moduleId))
+    .flatMap(t => [t.label, ...(t.aliases || [])].map(label => ({ id: t.id, label })))
     .sort((a, b) => b.label.length - a.label.length);
   if (!terms.length) return text;
 
@@ -152,7 +153,7 @@ function renderTermModal() {
           ${renderFigure(t.figure)}
         </div>
         <div class="lesson-body">
-          ${t.definition.map(p => `<p>${p}</p>`).join("")}
+          ${t.body.map(p => `<p>${p}</p>`).join("")}
         </div>
         <button class="btn primary" data-action="close-term">← Retour à la fiche</button>
       </div>
