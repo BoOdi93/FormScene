@@ -226,7 +226,7 @@ button { font-family: inherit; cursor: pointer; }
 
 .lesson-item:hover { border-color: var(--accent); }
 
-.lesson-item.done .lesson-title { color: var(--text-dim); text-decoration: line-through; }
+.lesson-item.done .lesson-title { color: var(--text-dim); }
 
 .lesson-check {
   flex: 0 0 32px;
