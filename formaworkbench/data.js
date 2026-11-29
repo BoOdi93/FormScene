@@ -136,5 +136,71 @@ const MODULES = [
       { q: "Le walk test consiste à…", choices: ["Tester les câbles XLR un par un", "Circuler dans toute la salle avec un émetteur pour valider la couverture", "Marcher sur scène pendant le show", "Réarmer le squelch"], answer: 1, expl: "Le walk test : on parcourt scène, coulisses, loges avec un émetteur allumé pendant que le Monitor enregistre le niveau RF. On valide qu'aucune zone de jeu ne descend vers le seuil de squelch ni ne subit d'interférence." },
       { q: "Quand déploie-t-on les fréquences ?", choices: ["Pendant le show, canal par canal", "Après le show", "Avant le show, après coordination et vérification", "Jamais, les appareils se synchronisent seuls"], answer: 2, expl: "Le déploiement se fait avant le show : coordonner, déployer, vérifier les niveaux RF, walk test — le tout terminé avant l'arrivée du public. Une fréquence changée en pleine représentation coupe le canal le temps de la synchro." }
     ]
+  },
+
+  {
+    id: "materiel",
+    icon: "📻",
+    title: "Parc HF : gammes et antennes",
+    subtitle: "Gammes Shure, antennes, coupleurs et rack",
+    color: "#f59e0b",
+    lessons: [
+      {
+        title: "Les gammes Shure, du SLX-D \u00e0 l'Axient",
+        figure: "ww-gammes",
+        body: [
+          "Shure propose plusieurs gammes HF num\u00e9riques : <b>SLX-D</b> (entr\u00e9e de gamme, id\u00e9ale jusqu'\u00e0 une trentaine de canaux par bande), <b>QLX-D</b>, <b>ULX-D</b> (r\u00e9cepteurs dual et quad, haute densit\u00e9) et <b>Axient</b> Digital (haut de gamme).",
+          "<b>Axient</b> Digital apporte la redondance : frequency diversity (deux porteuses simultan\u00e9es, bascule sans coupure) et Spectrum Manager (scanner d\u00e9di\u00e9). Pour les grandes productions \u00e0 30\u2013100 canaux, c'est la r\u00e9f\u00e9rence.",
+          "C\u00f4t\u00e9 retours, les syst\u00e8mes <b>in-ear</b> PSM1000+ (\u00e9metteur P10T+, r\u00e9cepteurs P10R+) se coordonnent dans WWB comme les micros : leurs canaux comptent au m\u00eame titre.",
+          "Le choix de gamme d\u00e9pend du nombre de canaux, du budget et du niveau de s\u00e9curit\u00e9 requis : un plateau TV, un festival et un th\u00e9\u00e2tre n'exigent pas la m\u00eame redondance.",
+          "Toutes ces gammes se pilotent dans WWB : m\u00eame m\u00e9thode de pr\u00e9paration, m\u00eame inventaire, m\u00eame coordination."
+        ]
+      },
+      {
+        title: "Les antennes : types et placement",
+        figure: "ww-antennes",
+        body: [
+          "Trois types d'antennes dominent : la <b>antenne directionnelle</b> (log-p\u00e9riodique, qui vise la zone de jeu et rejette les c\u00f4t\u00e9s), l'<b>antenne h\u00e9lice</b> (polarisation circulaire, haut gain, rejette les r\u00e9flexions) et l'omnidirectionnelle (couvre tout autour, port\u00e9e r\u00e9duite).",
+          "Le placement fait plus que le mat\u00e9riel : vue directe vers les artistes, en hauteur, \u00e0 3\u201310 m du plateau, jamais dans le rack m\u00e9tallique ni derri\u00e8re un d\u00e9cor m\u00e9tallique.",
+          "Deux antennes suffisent \u00e0 un r\u00e9cepteur diversity (A et B) : on les espace et on les oriente pour couvrir toute la zone de jeu.",
+          "Pr\u00e8s des \u00e9crans LED, des variateurs et des alimentations de puissance, le bruit RF augmente : on \u00e9loigne les antennes de ces sources.",
+          "Apr\u00e8s implantation : v\u00e9rification des niveaux RF dans le Monitor, puis walk test pour valider toute la zone de jeu."
+        ]
+      },
+      {
+        title: "Coupleurs et distribution RF",
+        figure: "ww-coupleurs",
+        body: [
+          "Un <b>coupleur</b> d'antennes partage deux antennes entre tous les r\u00e9cepteurs d'un rack : chaque r\u00e9cepteur re\u00e7oit A et B sans antennes propres.",
+          "Avantages : moins de c\u00e2bles, niveau RF homog\u00e8ne, alimentation centralis\u00e9e \u2014 et surtout un spectre d'entr\u00e9e propre pour tous les r\u00e9cepteurs.",
+          "Le coupleur est <b>actif</b> (amplificateur-distributeur) : un simple r\u00e9partiteur passif divise le niveau et d\u00e9grade le bruit.",
+          "Avec des coupleurs, deux antennes bien plac\u00e9es alimentent 8, 16 r\u00e9cepteurs et plus : c'est l'architecture standard des r\u00e9gies HF en rack.",
+          "Attention aux c\u00e2bles d'antennes : courts, de qualit\u00e9 (perte minimale en UHF), jamais enroul\u00e9s derri\u00e8re le rack."
+        ]
+      },
+      {
+        title: "Organiser le rack HF",
+        figure: "ww-rack",
+        body: [
+          "Un rack HF se lit de haut en bas : <b>distribution secteur</b> (prot\u00e9g\u00e9e par onduleur), <b>switch PoE</b> (r\u00e9seau vers WWB), <b>coupleur</b> en t\u00eate, puis les r\u00e9cepteurs.",
+          "Le switch PoE connecte tous les r\u00e9cepteurs \u00e0 WWB et alimente les antennes actives : un seul c\u00e2ble par appareil.",
+          "Les antennes restent <b>hors du rack</b>, mont\u00e9es en hauteur et orient\u00e9es : le m\u00e9tal du rack masque le signal UHF.",
+          "Tout est <b>rep\u00e9r\u00e9</b> : c\u00e2bles num\u00e9rot\u00e9s, r\u00e9cepteurs \u00e9tiquet\u00e9s (canal, artiste, emplacement) \u2014 en pleine repr\u00e9sentation, on remplace un \u00e9metteur en quelques secondes.",
+          "Le rack se pr\u00e9pare \u00e0 chaud en salle : brancher, d\u00e9couvrir dans WWB, coordonner, d\u00e9ployer, walk test \u2014 dans cet ordre."
+        ]
+      }
+    ],
+    quiz: [
+      { q: "Quelle gamme Shure choisir pour 50 canaux avec redondance de fr\u00e9quence ?", choices: ["SLX-D", "QLX-D", "Axient Digital", "PSM1000+"], answer: 2, expl: "Axient Digital est la gamme haut de gamme : forte densit\u00e9 de canaux, frequency diversity (deux porteuses simultan\u00e9es, bascule sans coupure) et Spectrum Manager. Les grandes productions \u00e0 30\u2013100 canaux l'utilisent." },
+      { q: "La gamme SLX-D convient \u00e0…", choices: ["Uniquement \u00e0 l'ext\u00e9rieur", "Les configurations num\u00e9riques compactes (entr\u00e9e de gamme)", "Uniquement aux in-ear", "La diffusion TV"], answer: 1, expl: "SLX-D est la gamme num\u00e9rique d'entr\u00e9e de gamme de Shure : parfaite pour les configurations compactes (r\u00e9unions, petites sc\u00e8nes, \u00e9coles). Elle se pilote aussi dans WWB par le r\u00e9seau." },
+      { q: "Pour viser la sc\u00e8ne depuis la r\u00e9gie en rejetant les signaux des c\u00f4t\u00e9s, on utilise…", choices: ["Une antenne omnidirectionnelle", "Une antenne directionnelle (log-p\u00e9riodique)", "Une antenne h\u00e9lice", "L'antenne fouet du r\u00e9cepteur"], answer: 1, expl: "L'antenne directionnelle (log-p\u00e9riodique) concentre la r\u00e9ception vers la zone de jeu et rejette les c\u00f4t\u00e9s : moins de parasites capt\u00e9s dans la salle. L'omni couvre tout autour (port\u00e9e r\u00e9duite), l'h\u00e9lice est sp\u00e9cialis\u00e9e anti-r\u00e9flexions." },
+      { q: "La sp\u00e9cialit\u00e9 de l'antenne h\u00e9lice (polarisation circulaire) est…", choices: ["Couvrir 360\u00b0", "Rester insensible \u00e0 l'angle du bodypack et rejeter les r\u00e9flexions", "Alimenter les r\u00e9cepteurs", "Scanner le spectre"], answer: 1, expl: "En polarisation circulaire, l'antenne h\u00e9lice re\u00e7oit quelle que soit l'orientation du micro ou du bodypack, et rejette les ondes r\u00e9fl\u00e9chies (polarisation invers\u00e9e) : id\u00e9ale dans les salles tr\u00e8s r\u00e9verb\u00e9rantes." },
+      { q: "\u00c0 quoi sert un coupleur d'antennes en r\u00e9gie HF ?", choices: ["\u00c0 amplifier le signal audio", "\u00c0 partager deux antennes entre tous les r\u00e9cepteurs du rack", "\u00c0 changer les fr\u00e9quences automatiquement", "\u00c0 recharger les batteries"], answer: 1, expl: "Le coupleur (distributeur actif d'antennes) alimente tous les r\u00e9cepteurs du rack depuis deux antennes communes : moins de c\u00e2bles, niveau RF homog\u00e8ne, spectre propre. Un r\u00e9partiteur passif n'en est pas un : il divise le niveau et d\u00e9grade le bruit." },
+      { q: "O\u00f9 place-t-on les antennes de r\u00e9ception ?", choices: ["Dans le rack, au-dessus des r\u00e9cepteurs", "En hauteur, avec vue directe sur la zone de jeu, \u00e0 3\u201310 m du plateau", "Au sol derri\u00e8re la console", "Contre le mur m\u00e9tallique"], answer: 1, expl: "R\u00e8gles de placement : vue directe vers les artistes, en hauteur, \u00e0 3\u201310 m du plateau, loin des racks m\u00e9talliques et des d\u00e9cors m\u00e9talliques. Le m\u00e9tal masque le signal UHF." },
+      { q: "Pourquoi les antennes restent-elles hors du rack ?", choices: ["Pour l'esth\u00e9tique", "Parce que le m\u00e9tal du rack masque et att\u00e9nue le signal UHF", "Pour \u00e9conomiser les c\u00e2bles", "Parce que le PoE les chauffe"], answer: 1, expl: "Le rack est m\u00e9tallique : une antenne \u00e0 l'int\u00e9rieur re\u00e7oit un signal fortement att\u00e9nu\u00e9 et parasit\u00e9 par les convertisseurs et alimentations du rack. Les antennes se montent dehors, en hauteur, orient\u00e9es." },
+      { q: "Les syst\u00e8mes PSM1000+ sont…", choices: ["Des micros main", "Des syst\u00e8mes in-ear (\u00e9metteur P10T+, r\u00e9cepteurs P10R+)", "Des coupleurs d'antennes", "Des scanners de spectre"], answer: 1, expl: "PSM1000+ est la gamme de retours in-ear de Shure : \u00e9metteur P10T+ et r\u00e9cepteurs bodypack P10R+. Leurs canaux se coordonnent dans WWB comme ceux des micros." },
+      { q: "Dans un rack HF bien organis\u00e9, l'ordre du haut vers le bas est…", choices: ["R\u00e9cepteurs, coupleur, switch, distribution", "Distribution secteur, switch PoE, coupleur, r\u00e9cepteurs", "Coupleur, distribution, r\u00e9cepteurs, switch", "L'ordre n'a pas d'importance"], answer: 1, expl: "Ordre classique : distribution secteur (prot\u00e9g\u00e9e) en haut, switch PoE, coupleur en t\u00eate des r\u00e9cepteurs (c\u00e2bles courts), puis les r\u00e9cepteurs. Les antennes, elles, restent hors du rack." },
+      { q: "Dans quel ordre pr\u00e9pare-t-on le rack HF en salle ?", choices: ["Walk test, coordonner, brancher", "Brancher, d\u00e9couvrir dans WWB, coordonner, d\u00e9ployer, walk test", "D\u00e9ployer, brancher, scanner", "Coordonner pendant le show"], answer: 1, expl: "S\u00e9quence : brancher (r\u00e9seau, antennes), laisser WWB d\u00e9couvrir l'inventaire, scanner, coordonner (Calculate Compatibility), d\u00e9ployer, puis valider au walk test \u2014 le tout avant le show." }
+    ]
   }
 ];
