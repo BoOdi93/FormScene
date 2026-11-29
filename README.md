@@ -6,12 +6,12 @@ Application web de formation pour **techniciens de scène** — électricité, s
 
 | Module | Sujets couverts |
 |---|---|
-| ⚡ Électricité | Grandeurs fondamentales, mono/triphasé, sécurité (différentiels 30 mA, consignation), distributions de scène |
-| 🎚️ Son | Chaîne audio, microphonie, retours et façade, câblage (XLR, jack, Dante) |
-| 💡 Lumière | Projecteurs (PAR, PC, découpe…), DMX512, gradation, conduite et plan de feu |
-| 🎥 Vidéo & Audiovisuel | Chaîne de captation, switch et diffusion, enregistrement et streaming, sécurité plateau |
+| ⚡ Électricité | Grandeurs fondamentales, mono/triphasé, sécurité (différentiels 30 mA, consignation), distributions, disjoncteurs et fusibles, câbles et sections, connecteurs de puissance |
+| 🎚️ Son | Chaîne audio, microphonie et directivités, retours et façade, niveaux (dBu/dBFS/headroom), systèmes HF, EQ et compression, câblage (XLR, jack, Dante) |
+| 💡 Lumière | Projecteurs (PAR, PC, découpe…), DMX512, gradateurs, préheat et tungstène, couleur et gels, LED et courbes de gradation, conduite et plan de feu, accroche et sécurité mécanique |
+| 🎥 Vidéo & Audiovisuel | Chaîne de captation, exposition (ouverture/obturation/ISO), switch et diffusion, étalonnage, écrans et projection, enregistrement et streaming, sécurité plateau |
 
-Chaque module contient **4 fiches de cours** et un **quiz de validation noté** (seuil conseillé : 75 %).
+Chaque module contient des **fiches de cours illustrées** (schémas techniques vectoriels intégrés, consultables hors ligne) et un **quiz de validation noté** (seuil conseillé : 75 %).
 
 ## Fonctionnalités
 
@@ -35,10 +35,12 @@ python3 -m http.server 8000
 
 ```
 formascene/
-├── index.html    # Page principale
-├── styles.css    # Styles (thème sombre, responsive)
-├── app.js        # Logique SPA : navigation, quiz, progression
-└── data.js       # Contenu pédagogique : fiches + quiz (modifiable)
+├── index.html      # Page principale
+├── styles.css      # Styles (thème sombre, responsive)
+├── app.js          # Logique SPA : navigation, quiz, progression
+├── diagrams.js     # Illustrations SVG : électricité + son
+├── diagrams2.js    # Illustrations SVG : lumière + vidéo
+└── data.js         # Contenu pédagogique : fiches + quiz (modifiable)
 ```
 
 ## Personnaliser le contenu

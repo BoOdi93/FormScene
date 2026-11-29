@@ -259,6 +259,29 @@ button { font-family: inherit; cursor: pointer; }
 
 .lesson-body b { color: var(--accent); }
 
+.lesson-figure {
+  margin: 0 0 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.lesson-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lesson-figure figcaption {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  margin-top: 0.5rem;
+}
+
 .lesson-nav {
   display: flex;
   justify-content: space-between;
