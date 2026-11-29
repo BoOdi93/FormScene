@@ -614,6 +614,16 @@ const GLOSSAIRE = [
     ]
   },
   {
+    id: "g-madi", label: "MADI", scope: ["son"], title: "Le MADI (Multichannel Audio Digital Interface)", figure: "g-madi",
+    definition: [
+      "Le <b>MADI</b> (norme AES10) est une liaison numérique dédiée au transport de <b>64 canaux audio</b> (24 bits, 44,1 ou 48 kHz) dans un seul câble — entre un boîtier de scène et une console par exemple.",
+      "Fonctionnement : les 64 canaux sont <b>multiplexés</b> — leurs échantillons sont entrelacés dans une trame série transmise à haut débit (~100 Mbit/s). Le récepteur démultiplexe la trame et retrouve les 64 signaux indépendants.",
+      "Supports : <b>coaxial BNC 75 Ω</b> (jusqu'à ~100 m) ou <b>fibre optique</b> (plusieurs kilomètres, immunité totale aux parasites). En 96 kHz, le mode <b>S/MUX</b> double le débit utile mais réduit à 32 canaux par liaison.",
+      "La liaison est <b>unidirectionnelle</b> : un câble MADI transporte un seul sens. Pour renvoyer les bus et retours vers la scène, il faut un second MADI en sens inverse.",
+      "Comparaison : le MADI reste une liaison <b>point à point dédiée audio</b>, simple et ultra-fiable ; Dante/AES67 passent par un réseau IP — plus de flexibilité (routage, plusieurs récepteurs), mais un réseau à configurer."
+    ]
+  },
+  {
     id: "g-compresseur", label: "compression", aliases: ["compresseur"], scope: ["son"], title: "Compresseur / dynamique", figure: "g-compresseur",
     definition: [
       "Le <b>compresseur</b> réduit automatiquement le niveau d'un signal <b>au-dessus d'un seuil</b> : il diminue l'écart entre les passages faibles et forts (la <b>dynamique</b>).",
@@ -2496,6 +2506,41 @@ Object.assign(DIAGRAMS, {
   <text x="570" y="200" text-anchor="end" font-size="11" fill="#9aa2b5">fréquence →</text>
   <text x="320" y="262" text-anchor="middle" font-size="12.5" fill="#e8eaf0">Q = f₀ / Δf (fréquence centrale ÷ largeur de bande)</text>
   <text x="320" y="284" text-anchor="middle" font-size="11.5" fill="#9aa2b5">Même creux appliqué : seule la largeur de la bande change</text>
+</svg>`
+  }
+
+});
+
+/* ---------------- Sous-fiche : le MADI ---------------- */
+
+Object.assign(DIAGRAMS, {
+
+  "g-madi": {
+    caption: "MADI : 64 canaux audio transportés dans un seul câble entre la scène et la régie",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <g font-size="13" text-anchor="middle">
+    <rect x="40" y="60" width="140" height="80" rx="8" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="110" y="88" fill="#e8eaf0">Boîtier de scène</text>
+    <text x="110" y="108" font-size="11" fill="#9aa2b5">64 entrées micro/ligne</text>
+    <rect x="340" y="60" width="140" height="80" rx="8" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="410" y="88" fill="#e8eaf0">Console régie</text>
+    <text x="410" y="108" font-size="11" fill="#9aa2b5">64 canaux reçus</text>
+  </g>
+  <g stroke="#38bdf8" stroke-width="2" fill="#38bdf8">
+    <line x1="180" y1="92" x2="336" y2="92"/><polygon points="340,92 332,88 332,96"/>
+  </g>
+  <g stroke="#9aa2b5" stroke-width="1.5" fill="#9aa2b5">
+    <line x1="340" y1="112" x2="184" y2="112"/><polygon points="180,112 188,108 188,116"/>
+  </g>
+  <text x="258" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#38bdf8">MADI</text>
+  <text x="258" y="134" text-anchor="middle" font-size="10.5" fill="#9aa2b5">BNC 75 Ω ou fibre optique</text>
+  <rect x="30" y="160" width="580" height="118" rx="10" fill="#181c26" stroke="#2a3040"/>
+  <text x="50" y="186" font-size="13" font-weight="bold" fill="#e8eaf0">Comment ça marche (norme AES10)</text>
+  <text x="50" y="210" font-size="11.5" fill="#9aa2b5">• 64 canaux 24 bits / 44,1–48 kHz multiplexés dans une trame série (norme AES10)</text>
+  <text x="50" y="230" font-size="11.5" fill="#9aa2b5">• 96 kHz : mode S/MUX — la trame transporte alors 32 canaux</text>
+  <text x="50" y="250" font-size="11.5" fill="#9aa2b5">• Coaxial BNC 75 Ω (~100 m) ou fibre optique (plusieurs km) : 1 câble remplace 64 XLR</text>
+  <text x="50" y="270" font-size="11.5" fill="#9aa2b5">• Liaison unidirectionnelle : un MADI par sens (aller scène → régie, retour régie → scène)</text>
+  <text x="320" y="304" text-anchor="middle" font-size="12" fill="#38bdf8">Le MADI relie directement le boîtier de scène à la console, sans conversion réseau</text>
 </svg>`
   }
 
