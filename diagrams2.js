@@ -36,7 +36,7 @@ Object.assign(DIAGRAMS, {
   <path d="M415 140 q-30 80 -120 100" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.7"/>
   <rect x="40" y="230" width="560" height="60" rx="8" fill="#181c26" stroke="#2a3040"/>
   <text x="320" y="256" text-anchor="middle" font-size="13" fill="#e8eaf0">Température de couleur : tungstène ≈ 3200 K · lumière du jour ≈ 5600 K</text>
-  <text x="320" y="276" text-anchor="middle" font-size="12" fill="#9aa2b5">Cyclo : fond de scène · DEC : découpe elliptique · toujours une surette en hauteur</text>
+  <text x="320" y="276" text-anchor="middle" font-size="12" fill="#9aa2b5">Cyclo : fond de scène · DEC : découpe elliptique · toujours une élingue en hauteur</text>
 </svg>`
   },
 
@@ -183,7 +183,7 @@ Object.assign(DIAGRAMS, {
   },
 
   "lumi-truss": {
-    caption: "Accroche en hauteur : collier de fixation + surette de sécurité obligatoires",
+    caption: "Accroche en hauteur : collier de fixation + élingue de sécurité obligatoires",
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
   <rect x="40" y="50" width="560" height="26" rx="4" fill="#1f2432" stroke="#9aa2b5"/>
   <path d="M60 63 h520 M60 53 v20 M520 53 v20" stroke="#2a3040"/>
@@ -194,7 +194,7 @@ Object.assign(DIAGRAMS, {
   <path d="M235 120 l26 9 l-26 9 z" fill="#f59e0b"/>
   <path d="M170 106 q-20 -18 6 -30" fill="none" stroke="#ef4444" stroke-width="3"/>
   <circle cx="178" cy="74" r="5" fill="none" stroke="#ef4444" stroke-width="2"/>
-  <text x="120" y="66" font-size="12" font-weight="bold" fill="#ef4444">surette</text>
+  <text x="120" y="66" font-size="12" font-weight="bold" fill="#ef4444">élingue</text>
   <path d="M260 76 v20" stroke="#9aa2b5" stroke-width="3"/>
   <rect x="225" y="106" width="70" height="46" rx="6" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
   <path d="M295 120 l26 9 l-26 9 z" fill="#f59e0b"/>
@@ -202,7 +202,7 @@ Object.assign(DIAGRAMS, {
   <rect x="60" y="200" width="520" height="90" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
     <text x="80" y="228" font-weight="bold" fill="#e8eaf0">Pré-rig : checklist</text>
-    <text x="80" y="252">• Plan d'accroche respecté · surettes vérifiées · grilles de protection en place</text>
+    <text x="80" y="252">• Plan d'accroche respecté · élingues vérifiées · grilles de protection en place</text>
     <text x="80" y="272">• Gants pour les projecteurs chauds · circuits</text>
   <text x="80" y="288">et adresses testés avant la répétition</text>
   </g>

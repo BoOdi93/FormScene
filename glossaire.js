@@ -1211,7 +1211,7 @@ GLOSSAIRE.push(
     id: "a-truss", label: "truss", scope: [], title: "Le tube (truss)", figure: "lumi-truss",
     definition: [
       "Le <b>truss</b> est la structure aluminium (tubes de 30 cm à 52 cm de côté) qui porte projecteurs et câbles. Il se calcule en charge admissible, portée et flèche : les tableaux du fabricant font foi.",
-      "Physique : l'aluminium travaille en flexion — la charge au centre d'une portée crée un moment qui augmente avec le carré de la portée. D'où les règles : jamais de charge sur les connecteurs, surettes sur chaque appareil, grilles de protection sous les lampes chaudes."
+      "Physique : l'aluminium travaille en flexion — la charge au centre d'une portée crée un moment qui augmente avec le carré de la portée. D'où les règles : jamais de charge sur les connecteurs, élingues sur chaque appareil, grilles de protection sous les lampes chaudes."
     ]
   },
   {
@@ -1557,7 +1557,7 @@ const HOTSPOTS = {
   ],
   "lumi-truss": [
     { label: "truss", term: "a-truss" },
-    { label: "surette", term: "g-accroche" }
+    { label: "élingue", term: "g-accroche" }
   ],
   "video-captation": [
     { label: "Switch", term: "g-switch" },
