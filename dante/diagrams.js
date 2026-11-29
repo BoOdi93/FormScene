@@ -216,7 +216,7 @@ Object.assign(DIAGRAMS, {
 
   "d1-latency": {
     caption: "Latence : 1 ms par défaut, ajustable — surveiller la latence réelle avec le Latency Monitor",
-    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+    svg: `<svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img">
   <line x1="50" y1="150" x2="600" y2="150" stroke="#2a3040" stroke-width="2"/>
   <g text-anchor="middle" font-size="12">
     <circle cx="90" cy="150" r="8" fill="#38bdf8"/>
@@ -236,11 +236,12 @@ Object.assign(DIAGRAMS, {
   <line x1="90" y1="192" x2="90" y2="208" stroke="#f59e0b" stroke-width="2"/>
   <line x1="560" y1="192" x2="560" y2="208" stroke="#f59e0b" stroke-width="2"/>
   <text x="325" y="224" text-anchor="middle" font-size="12" fill="#f59e0b">latence totale ≈ 1 ms par défaut (0,5 ms possible sur la plupart des appareils)</text>
-  <rect x="40" y="250" width="560" height="56" rx="10" fill="#181c26" stroke="#2a3040"/>
+  <rect x="40" y="246" width="560" height="84" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
-    <text x="60" y="274" font-weight="bold" fill="#e8eaf0">Règle</text>
-    <text x="120" y="274">tampon trop petit = dropouts · tampon trop grand = décalage perceptible</text>
-    <text x="120" y="294">Mesurer la latence réelle : Latency Monitor de Dante Controller</text>
+    <text x="60" y="270" font-weight="bold" fill="#e8eaf0">Règle</text>
+    <text x="60" y="292">• tampon trop petit = dropouts</text>
+    <text x="60" y="310">• tampon trop grand = décalage perceptible</text>
+    <text x="60" y="326">Mesurer la latence réelle : Latency Monitor de Dante Controller</text>
   </g>
 </svg>`
   },
@@ -294,7 +295,7 @@ Object.assign(DIAGRAMS, {
 
   "d2-ip": {
     caption: "Adressage : DHCP, statique ou Auto-IP — un sous-réseau par VLAN Dante",
-    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+    svg: `<svg viewBox="0 0 640 344" xmlns="http://www.w3.org/2000/svg" role="img">
   <rect x="60" y="40" width="220" height="80" rx="8" fill="#1f2432" stroke="#2a3040"/>
   <text x="80" y="66" font-size="13" font-weight="bold" fill="#e8eaf0">192.168.10.20</text>
   <g font-size="11" fill="#9aa2b5">
@@ -318,18 +319,19 @@ Object.assign(DIAGRAMS, {
     <text x="575" y="86" font-size="11" fill="#9aa2b5">169.254.x.x</text>
     <text x="575" y="104" font-size="11" fill="#9aa2b5">autonome</text>
   </g>
-  <rect x="60" y="150" width="540" height="60" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <rect x="60" y="150" width="540" height="88" rx="8" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
-    <text x="80" y="176" font-weight="bold" fill="#e8eaf0">Bonnes pratiques</text>
-    <text x="80" y="196">• Un sous-réseau unique et dédié par VLAN Dante · plages</text>
-  <text x="80" y="212">documentées · jamais deux VLAN sur le même sous-réseau</text>
+    <text x="80" y="174" font-weight="bold" fill="#e8eaf0">Bonnes pratiques</text>
+    <text x="80" y="196">• Un sous-réseau unique et dédié par VLAN Dante</text>
+    <text x="80" y="214">• Plages d'adresses documentées</text>
+    <text x="80" y="232">• Jamais deux VLAN sur le même sous-réseau</text>
   </g>
-  <rect x="60" y="230" width="540" height="70" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <rect x="60" y="250" width="540" height="84" rx="8" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
-    <text x="80" y="256" font-weight="bold" fill="#e8eaf0">Pièges</text>
-    <text x="80" y="276">• Deux interfaces du même appareil dans le même sous-réseau = routage indéterminé</text>
-    <text x="80" y="294">• La découverte mDNS (niveau 1) ne traverse pas les</text>
-  <text x="80" y="310">sous-réseaux — voir Dante Domain Manager (niveau 3)</text>
+    <text x="80" y="274" font-weight="bold" fill="#e8eaf0">Pièges</text>
+    <text x="80" y="296">• Deux interfaces du même appareil dans le même sous-réseau = routage indéterminé</text>
+    <text x="80" y="314">• La découverte mDNS (niveau 1) ne traverse pas les sous-réseaux</text>
+  <text x="80" y="330">   — voir Dante Domain Manager (niveau 3)</text>
   </g>
 </svg>`
   },

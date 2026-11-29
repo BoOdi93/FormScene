@@ -249,7 +249,9 @@ Object.assign(DIAGRAMS, {
   <rect x="70" y="180" width="260" height="44" rx="6" fill="#a32020" stroke="#2a3040"/>
   <text x="200" y="207" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Cr — Chrominance rouge</text>
   <text x="200" y="255" text-anchor="middle" font-size="11" fill="#9aa2b5">échantillonnage puis quantification</text>
-  <text x="200" y="280" text-anchor="middle" font-size="11" fill="#9aa2b5">4:2:2 broadcast • 4:2:0 web • 4:4:4 étalonnage</text>
+  <text x="200" y="272" text-anchor="middle" font-size="11" fill="#9aa2b5">• 4:2:2 broadcast</text>
+  <text x="200" y="290" text-anchor="middle" font-size="11" fill="#9aa2b5">• 4:2:0 web</text>
+  <text x="200" y="308" text-anchor="middle" font-size="11" fill="#9aa2b5">• 4:4:4 étalonnage</text>
   <rect x="360" y="50" width="240" height="200" rx="8" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
     <text x="375" y="75" font-weight="bold" fill="#e8eaf0">Pourquoi Y / Cb / Cr ?</text>
@@ -1662,8 +1664,10 @@ Object.assign(DIAGRAMS, {
   <g stroke="#ef4444" stroke-width="1.5">
     <line x1="110" y1="172" x2="110" y2="190"/><line x1="160" y1="198" x2="160" y2="185"/><line x1="260" y1="198" x2="260" y2="185"/><line x1="360" y1="198" x2="360" y2="185"/>
   </g>
-  <text x="60" y="60" text-anchor="start" font-size="13" fill="#e8eaf0">8 bits = 256 niveaux · 16 bits = 65 536 · 24 bits = 16,7 millions</text>
-  <text x="60" y="85" text-anchor="start" font-size="12" fill="#9aa2b5">Chaque bit supplémentaire ≈ +6 dB de dynamique</text>
+  <text x="60" y="42" text-anchor="start" font-size="13" fill="#e8eaf0">8 bits = 256 niveaux</text>
+  <text x="60" y="62" text-anchor="start" font-size="13" fill="#e8eaf0">16 bits = 65 536 niveaux</text>
+  <text x="60" y="82" text-anchor="start" font-size="13" fill="#e8eaf0">24 bits = 16,7 millions de niveaux</text>
+  <text x="60" y="104" text-anchor="start" font-size="12" fill="#9aa2b5">Chaque bit supplémentaire ≈ +6 dB de dynamique</text>
   <text x="260" y="235" text-anchor="middle" font-size="11" fill="#ef4444">erreur d'arrondi = bruit de quantification</text>
   <text x="320" y="285" text-anchor="middle" font-size="12" fill="#9aa2b5">Le dither (bruit très léger ajouté) masque ce bruit et rend l'arrondi inaudible</text>
 </svg>`
