@@ -11,6 +11,13 @@ const MODULES = [
     title: "Électricité",
     subtitle: "Sécurité, réseaux et distributions de scène",
     color: "#f59e0b",
+    cross: {
+      href: "formaelec/",
+      icon: "🔌",
+      title: "FormaElec — Habilitation électrique",
+      sub: "Préparation à la formation NF C 18-510 : dangers, zones, indices, consignation",
+      color: "#f59e0b"
+    },
     lessons: [
       {
         title: "Grandeurs électriques fondamentales",
@@ -184,6 +191,13 @@ const MODULES = [
     title: "Son",
     subtitle: "Chaîne audio, microphonie et mixage live",
     color: "#22c55e",
+    cross: {
+      href: "dante/",
+      icon: "🎧",
+      title: "DantePrep — Certification Dante",
+      sub: "Préparation à la certification Audinate : Niveaux 1, 2, 3, DDM &amp; examen",
+      color: "#38bdf8"
+    },
     lessons: [
       {
         title: "La chaîne du son live",
