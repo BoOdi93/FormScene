@@ -13,7 +13,7 @@ let state = {
   quizAnswers: [],
   lastResult: null,
   term: null,
-  quizExpl: false
+  quizExplIndex: null
 };
 
 /* ------------------------- Progression ------------------------- */
@@ -66,7 +66,7 @@ function go(view, moduleId, index) {
   state.view = view;
   state.moduleId = moduleId || null;
   state.term = null;
-  state.quizExpl = false;
+  state.quizExplIndex = null;
   if (view === "lesson") state.lessonIndex = index || 0;
   if (view === "quiz") {
     state.quizIndex = 0;
@@ -89,7 +89,7 @@ function render() {
   else if (state.view === "quiz") html = renderQuiz(getModule());
   else if (state.view === "result") html = renderResult(getModule());
   if (state.term) html += renderTermModal();
-  if (state.quizExpl) html += renderExplModal();
+  if (state.quizExplIndex !== null) html += renderExplModal();
   app.innerHTML = html;
   bindEvents();
 }
@@ -163,12 +163,12 @@ function renderTermModal() {
 function renderExplModal() {
   const mod = getModule();
   if (!mod) return "";
-  const q = mod.quiz[state.quizIndex];
+  const q = mod.quiz[state.quizExplIndex];
   if (!q || !q.expl) return "";
   return `
     <div class="term-overlay">
       <div class="term-modal" role="dialog" aria-modal="true" style="--accent:${mod.color}">
-        <button class="back-btn" data-action="close-expl">← Retour au quiz</button>
+        <button class="back-btn" data-action="close-expl">← Retour au récapitulatif</button>
         <header class="lesson-header" style="--accent:${mod.color}">
           <span class="lesson-counter">Corrigé</span>
           <h2>${q.q}</h2>
@@ -176,9 +176,9 @@ function renderExplModal() {
         <div class="lesson-body">
           <p class="expl-answer">✅ Bonne réponse : <b>${q.choices[q.answer]}</b></p>
           <p>${q.expl}</p>
-          <p class="expl-hint">💡 Cliquez sur une mauvaise réponse pour rouvrir ce corrigé.</p>
+          <p class="expl-hint">💡 Fermez cette fenêtre puis cliquez une autre réponse ✘ du récapitulatif pour voir son corrigé.</p>
         </div>
-        <button class="btn primary" data-action="close-expl">← Retour au quiz</button>
+        <button class="btn primary" data-action="close-expl">← Retour au récapitulatif</button>
       </div>
     </div>
   `;
@@ -328,7 +328,7 @@ function renderQuiz(mod) {
       <h2>${q.q}</h2>
       <div class="quiz-choices">
         ${q.choices.map((c, ci) => {
-          const cls = chosen === ci ? "selected" : (chosen !== undefined && ci === q.answer ? "correct" : "");
+          const cls = chosen === ci ? "selected" : "";
           return `<button class="choice ${cls}" data-action="answer" data-choice="${ci}">${c}</button>`;
         }).join("")}
       </div>
@@ -358,13 +358,19 @@ function renderResult(mod) {
         ? "Vous maîtrisez les fondamentaux de ce module. Passez au suivant !"
         : "Relisez les fiches ci-dessous, puis retentez le quiz."}</p>
       <div class="result-details">
-        ${r.detail.map((d, i) => `
-          <div class="result-line ${d.ok ? "ok" : "ko"}">
-            <span class="result-mark">${d.ok ? "✔" : "✘"}</span>
+        ${r.detail.map((d, i) => d.ok ? `
+          <div class="result-line ok">
+            <span class="result-mark">✔</span>
             <span>${mod.quiz[i].q}</span>
           </div>
+        ` : `
+          <button class="result-line ko" data-action="open-expl" data-index="${i}">
+            <span class="result-mark">✘</span>
+            <span>${mod.quiz[i].q}</span>
+          </button>
         `).join("")}
       </div>
+      ${r.score < r.total ? `<p class="expl-hint">💡 Cliquez sur vos mauvaises réponses (✘) pour voir l'explication de la bonne réponse.</p>` : ""}
       <div class="lesson-nav">
         <button class="btn" data-action="open-module" data-module="${mod.id}">Revoir les fiches</button>
         <button class="btn primary" data-action="retry-quiz" data-module="${mod.id}">Refaire le quiz</button>
@@ -381,7 +387,8 @@ function bindEvents() {
       const action = el.dataset.action;
 
       if (action === "open-term") { state.term = el.dataset.term; render(); return; }
-      if (action === "close-expl") { state.quizExpl = false; render(); return; }
+      if (action === "close-expl") { state.quizExplIndex = null; render(); return; }
+      if (action === "open-expl") { state.quizExplIndex = parseInt(el.dataset.index, 10); render(); return; }
       if (action === "close-term") { state.term = null; render(); return; }
 
       if (action === "home") { go("home"); return; }
@@ -405,13 +412,12 @@ function bindEvents() {
       else if (action === "answer") {
         state.term = null;
         state.quizAnswers[state.quizIndex] = parseInt(el.dataset.choice, 10);
-        state.quizExpl = state.quizAnswers[state.quizIndex] !== mod.quiz[state.quizIndex].answer;
         render();
       }
       else if (action === "next-question") {
         const correct = mod.quiz[state.quizIndex].answer;
         state.term = null;
-        state.quizExpl = false;
+        state.quizExplIndex = null;
         if (state.quizAnswers[state.quizIndex] === correct) state.quizScore++;
         if (state.quizIndex === mod.quiz.length - 1) finishQuiz(mod);
         else { state.quizIndex++; render(); window.scrollTo({ top: 0 }); }
