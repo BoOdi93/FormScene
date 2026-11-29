@@ -3,7 +3,10 @@
 Application web de formation pour **techniciens de scène** — électricité, son, lumière, vidéo, audiovisuel, sécurité et organisation d'événement.
 
 > 🎧 **DantePrep** — un deuxième site, frère de Formascène, est inclus dans [`dante/`](dante/) :
-> préparation à la **certification Dante (Audinate)** — voir [la section DantePrep](#danteprep--certification-dante) plus bas.
+> préparation à la **certification Dante (Audinate)** — accessible depuis le module **Son**.
+>
+> ⚡ **FormaElec** — un troisième site, inclus dans [`formaelec/`](formaelec/) :
+> préparation à la **formation théorique aux habilitations électriques (NF C 18-510)** — accessible depuis le module **Électricité**.
 
 ## Contenu
 
@@ -23,6 +26,7 @@ Chaque module contient des **fiches de cours illustrées** (schémas techniques 
 - **Sous-fiches de glossaire** : les notions clés de chaque fiche sont cliquables (soulignées) et ouvrent une fenêtre dédiée avec définition claire et schéma explicatif (163 sous-fiches au total, bouton retour)
 - **Schémas interactifs** : dans chaque fiche, les éléments du schéma sont cliquables (272 points d'explication) — chaque élément ouvre une sous-fiche avec définition et explication scientifique
 - Quiz à choix multiples : aucune indication pendant le quiz — au récapitulatif final, chaque réponse (✔ verte ou ✘ rouge) est un lien cliquable qui ouvre une fenêtre « Corrigé » rappelant la bonne réponse et l'expliquant (93 questions expliquées sur les 9 modules)
+- **Liens croisés** : DantePrep s'ouvre depuis le module Son, FormaElec depuis le module Électricité (et les deux renvoient vers Formascène)
 - Progression sauvegardée localement (localStorage) — aucun compte, aucun serveur
 - Interface responsive (ordinateur, tablette, mobile)
 - 100 % hors ligne : aucun framework, aucune dépendance
@@ -98,3 +102,31 @@ La progression DantePrep est sauvegardée séparément de Formascène (clé `dan
 > ℹ️ Le contenu est un support de préparation indépendant, basé sur des informations publiques
 > (getdante.com, audinate.com). Les valeurs de crédits RU/CEU sont indicatives — vérifiez les
 > montants à jour sur le portail officiel de certification Audinate.
+
+---
+
+# FormaElec ⚡ — Habilitation électrique
+
+Un troisième site, même modèle, pour préparer la **formation théorique aux habilitations électriques**
+(norme **NF C 18-510**, art. R. 4544-9 et suivants du Code du travail) — le domaine qui mène aux
+habilitations B0, B1V, B2V, BR, BC, BE.
+
+Ouvrir [`formaelec/index.html`](formaelec/index.html) dans un navigateur (ou en GitHub Pages : `…/FormScene/formaelec/`).
+
+## Contenu FormaElec
+
+| Module | Sujets couverts |
+|---|---|
+| ⚡ Dangers de l'électricité | Courant et corps humain (seuils 10/30/75 mA), électrisation et électrocution, arc électrique, contact direct / indirect, incendie d'origine électrique |
+| 📜 Les habilitations | Cadre légal (Code du travail + NF C 18-510), zones d'environnement et ZVR, indices B0/H0/B1V/B2V/BR/BC/BE, titre d'habilitation et recyclage (MAC) |
+| 🔒 La consignation | Pourquoi consigner, les 5 étapes (séparation, condamnation, identification, VAT, MALT/CC), VAT homologuée et permis de consignation, déconsignation |
+| 🧤 EPI et bonnes pratiques | Gants isolants (classes 00 à 2) et EPI, outillage isolé 1000 V et mesure CAT III, distances de sécurité et balisage, conduite à tenir en cas d'accident |
+
+**16 fiches illustrées**, **40 questions de quiz** (toutes expliquées) et **36 sous-fiches de glossaire** en français.
+
+> ⚠️ **Important :** contrairement à la certification Dante (délivrée par Audinate), l'habilitation
+> électrique n'est **pas un certificat en ligne** : elle est délivrée par l'employeur après une
+> formation théorique **et pratique**. FormaElec prépare à la partie théorique — il ne remplace
+> ni la formation, ni le titre.
+
+La progression FormaElec est sauvegardée séparément (clé `formaelec-progress-v1` du localStorage).
