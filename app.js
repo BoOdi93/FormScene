@@ -444,4 +444,11 @@ function finishQuiz(mod) {
   window.scrollTo({ top: 0 });
 }
 
-document.addEventListener("DOMContentLoaded", render);
+function bootFromHash() {
+  const raw = (typeof location !== "undefined" && location.hash) ? location.hash : "";
+  const id = decodeURIComponent(raw.replace(/^#\/?/, ""));
+  if (id && MODULES.some(m => m.id === id)) go("module", id);
+  else render();
+}
+
+document.addEventListener("DOMContentLoaded", bootFromHash);
