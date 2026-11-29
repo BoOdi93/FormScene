@@ -137,6 +137,32 @@ button { font-family: inherit; cursor: pointer; }
   color: #fca5a5;
 }
 
+/* ------------------------- Lien croisé ------------------------- */
+
+.cross-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.15s ease;
+}
+
+.cross-link:hover { border-color: var(--cross-accent, var(--accent)); }
+
+.cross-link-icon { font-size: 1.6rem; }
+
+.cross-link-body { flex: 1; display: flex; flex-direction: column; }
+
+.cross-link-sub { color: var(--text-dim); font-size: 0.92rem; }
+
+.cross-link-arrow { color: var(--text-dim); font-size: 1.2rem; }
+
 /* ------------------------- Navigation / boutons ------------------------- */
 
 .back-btn {
@@ -259,6 +285,29 @@ button { font-family: inherit; cursor: pointer; }
 
 .lesson-body b { color: var(--accent); }
 
+.lesson-figure {
+  margin: 0 0 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.lesson-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lesson-figure figcaption {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  margin-top: 0.5rem;
+}
+
 .lesson-nav {
   display: flex;
   justify-content: space-between;
@@ -338,6 +387,20 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 0.92rem;
 }
 
+button.result-line {
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button.result-line:hover { background: #2a3143; }
+button.result-line:hover .result-mark { text-decoration: underline; }
+
+.result-details .expl-hint { margin: 0.9rem 0 0; }
+
 .result-line.ok { border-left: 3px solid var(--ok); }
 .result-line.ko { border-left: 3px solid var(--ko); color: var(--text-dim); }
 
@@ -353,4 +416,60 @@ button { font-family: inherit; cursor: pointer; }
   .lesson-nav { flex-direction: column; align-items: stretch; }
   .lesson-nav .btn { width: 100%; }
   .module-header { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------------- Sous-fiches de glossaire ---------------- */
+
+.term-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent, #f59e0b);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.term-link:hover { text-decoration-style: solid; filter: brightness(1.2); }
+
+.term-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 18, 0.75);
+  z-index: 50;
+  overflow-y: auto;
+  padding: 24px 16px;
+}
+
+.term-modal {
+  max-width: 760px;
+  margin: 0 auto;
+  background: #181c26;
+  border: 1px solid var(--accent, #f59e0b);
+  border-radius: 14px;
+  padding: 20px;
+}
+.term-modal .lesson-header { margin-top: 12px; }
+.term-modal .btn { margin-top: 16px; }
+
+/* ---------------- Points cliquables des schémas ---------------- */
+
+svg text.hotspot { cursor: pointer; text-decoration: underline dotted; }
+svg text.hotspot:hover { opacity: 0.6; }
+
+.figure-hint {
+  font-size: 0.8rem;
+  color: #9aa2b5;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.expl-hint {
+  font-size: 0.85rem;
+  color: #9aa2b5;
+}
+
+.choice.correct {
+  border-color: #22c55e;
+  color: #22c55e;
 }
