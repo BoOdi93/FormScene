@@ -359,19 +359,14 @@ function renderResult(mod) {
         ? "Vous maîtrisez les fondamentaux de ce module. Passez au suivant !"
         : "Relisez les fiches ci-dessous, puis retentez le quiz."}</p>
       <div class="result-details">
-        ${r.detail.map((d, i) => d.ok ? `
-          <div class="result-line ok">
-            <span class="result-mark">✔</span>
-            <span>${mod.quiz[i].q}</span>
-          </div>
-        ` : `
-          <button class="result-line ko" data-action="open-expl" data-index="${i}">
-            <span class="result-mark">✘</span>
+        ${r.detail.map((d, i) => `
+          <button class="result-line ${d.ok ? "ok" : "ko"}" data-action="open-expl" data-index="${i}">
+            <span class="result-mark">${d.ok ? "✔" : "✘"}</span>
             <span>${mod.quiz[i].q}</span>
           </button>
         `).join("")}
       </div>
-      ${r.score < r.total ? `<p class="expl-hint">💡 Cliquez sur vos mauvaises réponses (✘) pour voir l'explication de la bonne réponse.</p>` : ""}
+      <p class="expl-hint">💡 Cliquez sur une réponse pour voir son corrigé.</p>
       <div class="lesson-nav">
         <button class="btn" data-action="open-module" data-module="${mod.id}">Revoir les fiches</button>
         <button class="btn primary" data-action="retry-quiz" data-module="${mod.id}">Refaire le quiz</button>
