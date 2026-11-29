@@ -160,7 +160,25 @@ function renderTermModal() {
 function renderFigure(figureId) {
   const d = typeof DIAGRAMS !== "undefined" ? DIAGRAMS[figureId] : null;
   if (!d) return "";
-  return d.svg + `<figcaption>${d.caption}</figcaption>`;
+  let svg = d.svg;
+  let hits = 0;
+  if (typeof HOTSPOTS !== "undefined" && HOTSPOTS[figureId]) {
+    const spots = HOTSPOTS[figureId];
+    svg = svg.replace(/<text([^>]*)>([\s\S]*?)<\/text>/g, (m, attrs, content) => {
+      if (/data-action/.test(attrs)) return m;
+      const plain = content.replace(/<[^>]+>/g, "").trim().toLowerCase();
+      for (const s of spots) {
+        const l = s.label.toLowerCase();
+        if (plain === l || (l.length >= 4 && plain.includes(l))) {
+          hits++;
+          return `<text${attrs} class="hotspot" data-action="open-term" data-term="${s.term}">${content}</text>`;
+        }
+      }
+      return m;
+    });
+  }
+  const hint = hits ? `<div class="figure-hint">💡 Cliquez sur les éléments du schéma pour ouvrir une sous-fiche explicative</div>` : "";
+  return svg + `<figcaption>${d.caption}</figcaption>${hint}`;
 }
 
 function renderHome() {

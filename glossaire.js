@@ -550,3 +550,827 @@ const GLOSSAIRE = [
     ]
   }
 ];
+
+/* --------- Sous-fiches « schéma » : figures dédiées --------- */
+
+Object.assign(DIAGRAMS, {
+
+  "a-triac": {
+    caption: "Découpage de phase : le triac retarde l'allumage de chaque demi-alternance — moins d'énergie = moins d'intensité",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <line x1="40" y1="160" x2="600" y2="160" stroke="#2a3040" stroke-width="1"/>
+  <path d="M 40 160 Q 100 60 160 160 T 280 160 T 400 160 T 520 160" fill="none" stroke="#9aa2b5" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M 40 160 L 100 160 Q 120 85 160 160 L 160 160 Q 220 75 280 160 L 280 160 Q 340 85 400 160 L 400 160 Q 460 75 520 160" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <circle cx="100" cy="160" r="5" fill="#ef4444"/>
+  <circle cx="280" cy="160" r="5" fill="#ef4444"/>
+  <circle cx="400" cy="160" r="5" fill="#ef4444"/>
+  <text x="320" y="40" text-anchor="middle" font-size="13" fill="#e8eaf0">Onde secteur (grisé) vs onde graduée (orange)</text>
+  <text x="100" y="195" text-anchor="middle" font-size="11" fill="#ef4444">amorçage tardif</text>
+  <text x="320" y="250" text-anchor="middle" font-size="12" fill="#9aa2b5">Le triac bloque le début de chaque alternance, puis conduit</text>
+  <text x="320" y="270" text-anchor="middle" font-size="12" fill="#9aa2b5">Résultat : tension efficace réduite → filament moins chaud → lumière plus faible</text>
+</svg>`
+  },
+
+  "a-court-circuit": {
+    caption: "Court-circuit : le courant emprunte un chemin à résistance quasi nulle — l'intensité explose",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="60" y="120" width="80" height="80" rx="8" fill="#1f2432" stroke="#f59e0b" stroke-width="2"/>
+  <text x="100" y="165" text-anchor="middle" font-size="12" fill="#f59e0b">Source</text>
+  <line x1="140" y1="140" x2="420" y2="140" stroke="#e8eaf0" stroke-width="2"/>
+  <line x1="140" y1="180" x2="240" y2="180" stroke="#e8eaf0" stroke-width="2"/>
+  <rect x="440" y="115" width="110" height="50" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="495" y="145" text-anchor="middle" font-size="12" fill="#e8eaf0">Charge</text>
+  <line x1="420" y1="140" x2="440" y2="140" stroke="#e8eaf0" stroke-width="2"/>
+  <line x1="440" y1="165" x2="240" y2="165" stroke="none"/>
+  <path d="M 240 180 L 240 165" stroke="#ef4444" stroke-width="3"/>
+  <path d="M 240 165 Q 200 130 240 140" stroke="none"/>
+  <path d="M 240 180 C 200 200 200 120 240 140" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 3"/>
+  <text x="190" y="235" text-anchor="middle" font-size="12" fill="#ef4444">Contact accidentel Ph ↔ N</text>
+  <text x="320" y="55" text-anchor="middle" font-size="13" fill="#e8eaf0">I = U / R — si R → 0 alors I → des milliers d'ampères</text>
+  <text x="320" y="290" text-anchor="middle" font-size="12" fill="#9aa2b5">Le déclencheur magnétique du disjoncteur coupe en quelques millisecondes</text>
+</svg>`
+  },
+
+  "a-phantom": {
+    caption: "Alimentation fantôme 48 V : le même couple de conducteurs transporte le signal ET l'alimentation du micro",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="60" y="120" width="140" height="80" rx="8" fill="#1f2432" stroke="#38bdf8" stroke-width="2"/>
+  <text x="130" y="155" text-anchor="middle" font-size="12" fill="#38bdf8">Préampli console</text>
+  <text x="130" y="175" text-anchor="middle" font-size="11" fill="#9aa2b5">+48 V via résistances</text>
+  <rect x="440" y="120" width="140" height="80" rx="8" fill="#1f2432" stroke="#22c55e" stroke-width="2"/>
+  <text x="510" y="155" text-anchor="middle" font-size="12" fill="#22c55e">🎤 Micro statique</text>
+  <text x="510" y="175" text-anchor="middle" font-size="11" fill="#9aa2b5">capsule + électronique</text>
+  <line x1="200" y1="140" x2="440" y2="140" stroke="#e8eaf0" stroke-width="2"/>
+  <line x1="200" y1="180" x2="440" y2="180" stroke="#e8eaf0" stroke-width="2"/>
+  <text x="320" y="130" text-anchor="middle" font-size="11" fill="#e8eaf0">fil chaud</text>
+  <text x="320" y="200" text-anchor="middle" font-size="11" fill="#e8eaf0">fil froid</text>
+  <text x="320" y="80" text-anchor="middle" font-size="13" fill="#e8eaf0">48 V identiques sur chaud et froid → aucun courant dans le signal</text>
+  <text x="320" y="260" text-anchor="middle" font-size="12" fill="#9aa2b5">Le micro puise son alimentation entre chaud/froid et la masse (blindage)</text>
+  <text x="320" y="285" text-anchor="middle" font-size="11" fill="#fca5a5">⚠ inoffensif pour les micros dynamiques câblés symétriquement</text>
+</svg>`
+  },
+
+  "a-larsen": {
+    caption: "Larsen : boucle de réaction micro → ampli → enceinte → micro, le gain bouclé dépasse 1",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="50" y="120" width="120" height="70" rx="8" fill="#1f2432" stroke="#38bdf8" stroke-width="2"/>
+  <text x="110" y="160" text-anchor="middle" font-size="12" fill="#38bdf8">🎤 Micro</text>
+  <rect x="260" y="120" width="120" height="70" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="320" y="160" text-anchor="middle" font-size="12" fill="#e8eaf0">Ampli + EQ</text>
+  <rect x="470" y="120" width="120" height="70" rx="8" fill="#1f2432" stroke="#f59e0b" stroke-width="2"/>
+  <text x="530" y="160" text-anchor="middle" font-size="12" fill="#f59e0b">🔊 Enceinte</text>
+  <line x1="170" y1="155" x2="260" y2="155" stroke="#22c55e" stroke-width="2"/>
+  <line x1="380" y1="155" x2="470" y2="155" stroke="#22c55e" stroke-width="2"/>
+  <path d="M 530 190 C 530 280 110 280 110 190" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="7 4"/>
+  <path d="M 116 200 l -6 -10 l 12 0 z" fill="#ef4444"/>
+  <text x="320" y="295" text-anchor="middle" font-size="12" fill="#ef4444">le son de l'enceinte revient dans le micro : boucle fermée</text>
+  <text x="320" y="70" text-anchor="middle" font-size="13" fill="#e8eaf0">Si gain bouclé ≥ 1 à une fréquence : oscillation auto-entretenue</text>
+  <text x="320" y="95" text-anchor="middle" font-size="11" fill="#9aa2b5">Remèdes : réduire le gain, couper la fréquence fautive (EQ), micro jamais face au wedge</text>
+</svg>`
+  }
+
+});
+
+/* --------- Sous-fiches « schéma » : entrées du glossaire --------- */
+
+GLOSSAIRE.push(
+  {
+    id: "a-phase", label: "phase", scope: [], title: "Les phases (L1, L2, L3)", figure: "elec-triphase",
+    definition: [
+      "En triphasé, le réseau fournit <b>trois tensions alternatives</b> (L1, L2, L3) de même amplitude mais <b>décalées d'un tiers de période</b> (120°) les unes par rapport aux autres.",
+      "Pourquoi trois phases ? La somme des trois courants équilibrés est nulle : le transport est plus efficace (moins de cuivre, moins de pertes) et les moteurs tournent naturellement. Sur scène, on répartit lumières, son et vidéo sur les trois phases pour équilibrer l'appel de courant."
+    ]
+  },
+  {
+    id: "a-neutre", label: "neutre", scope: [], title: "Le conducteur neutre (N)", figure: "elec-differentiel",
+    definition: [
+      "Le <b>neutre</b> est le conducteur qui referme le circuit : il est relié à la terre au niveau du transformateur du distributeur. Sa tension est proche de 0 V, alors qu'une phase présente 230 V par rapport à lui.",
+      "Scientifiquement, le courant « part » de la phase, traverse la charge et revient par le neutre : le circuit bouclé est ce qui permet le transfert d'énergie. Un neutre coupé est dangereux : la tension peut apparaître sur celui-ci via les appareils en service."
+    ]
+  },
+  {
+    id: "a-courant-de-fuite", label: "courant de fuite", scope: [], title: "Courant de fuite et seuil 30 mA", figure: "elec-differentiel",
+    definition: [
+      "Un <b>courant de fuite</b> est un courant qui échappe au circuit normal (isolant dégradé, humidité, défaut d'un appareil) et s'échappe vers la terre — éventuellement à travers un corps humain.",
+      "Le seuil de <b>30 mA</b> vient de la physiologie : au-delà, le courant traverse le cœur et peut provoquer la fibrillation ventriculaire. Le différentiel compare le courant entrant et sortant : toute différence supérieure à 30 mA provoque la coupure en moins de 30 ms, avant que le cycle cardiaque ne soit perturbé."
+    ]
+  },
+  {
+    id: "a-vat", label: "VAT", scope: [], title: "VAT — Vérification d'Absence de Tension", figure: "elec-differentiel",
+    definition: [
+      "La <b>VAT</b> est l'étape obligatoire de la consignation : après séparation et condamnation de la source, on vérifie avec un <b>VAT contrôlé avant/après</b> (testé sur source connue, puis sur le circuit, puis re-testé) qu'aucune tension n'est présente.",
+      "Pourquoi c'est vital : une consignation mal faite ou un circuit mal identifié peuvent laisser un circuit sous tension. Scientifiquement, on ne « suppose » jamais l'absence de tension — on la mesure, car la tension n'est visible ni par la couleur du câble, ni par l'aspect de l'installation."
+    ]
+  },
+  {
+    id: "a-jeu-de-barres", label: "jeu de barres", scope: [], title: "Jeu de barres", figure: "elec-distribution",
+    definition: [
+      "Le <b>jeu de barres</b> est le bus cuivre (ou alu) qui répartit l'arrivée de puissance vers les différents départs protégés. C'est le « peigne » électrique du distributeur de scène.",
+      "Chaque départ part du jeu de barres via un disjoncteur : le courant disponible est le même partout, mais chaque circuit est limité par son calibre. Dimensionner un jeu de barres, c'est s'assurer qu'il supporte la somme des courants des départs avec marge thermique."
+    ]
+  },
+  {
+    id: "a-thermique", label: "déclencheur thermique", scope: [], title: "Déclencheur thermique (surcharges)", figure: "elec-disjoncteur",
+    definition: [
+      "Le déclencheur <b>thermique</b> protège contre les <b>surcharges lentes</b> : un bilame de deux métaux à coefficients de dilatation différents se courbe sous l'échauffement produit par le courant (effet Joule, P = R·I²).",
+      "C'est une protection <b>à temps inverse</b> : plus la surcharge est importante, plus le bilame chauffe vite et plus la coupure est rapide (quelques secondes à quelques minutes). Elle protège surtout… le câble, dont l'isolant ne doit pas dépasser sa température limite."
+    ]
+  },
+  {
+    id: "a-magnetique", label: "déclencheur magnétique", scope: [], title: "Déclencheur magnétique (court-circuit)", figure: "elec-disjoncteur",
+    definition: [
+      "Le déclencheur <b>magnétique</b> protège contre les <b>courts-circuits</b> : une bobine crée un champ proportionnel au courant ; dès que l'intensité explose (plusieurs fois le calibre), un armature attire et ouvre brutalement les contacts.",
+      "La coupure est <b>instantanée</b> (quelques millisecondes), car l'énergie en jeu (I²·R) peut faire fondre les conducteurs et enflammer les matériaux. Sur la courbe du disjoncteur, on voit les deux zones : thermique (lente) et magnétique (verticale, immédiate)."
+    ]
+  },
+  {
+    id: "a-court-circuit", label: "court-circuit", scope: [], title: "Court-circuit", figure: "a-court-circuit",
+    definition: [
+      "Un <b>court-circuit</b> met en contact direct deux conducteurs de potentiels différents (phase et neutre, par exemple) sans passer par la charge : la résistance du circuit chute quasiment à zéro.",
+      "La loi d'Ohm fait le reste : I = U/R avec R → 0 donne des courants de <b>milliers d'ampères</b>. L'énergie libérée (I²·R·t) vaporise le métal au point de contact (arc électrique) — d'où l'importance du déclencheur magnétique qui coupe en quelques millisecondes."
+    ]
+  },
+  {
+    id: "a-surcharge", label: "surcharge", scope: [], title: "Surcharge", figure: "elec-disjoncteur",
+    definition: [
+      "Une <b>surcharge</b> est un courant supérieur au calibre sans être un court-circuit : trop d'appareils sur un circuit, ou un appareil qui demande plus que prévu.",
+      "Effet physique : échauffement en I²·R de tous les conducteurs du circuit. À court terme, l'isolant vieillit et fond ; à long terme, risque d'incendie. Le déclencheur thermique coupe « gentiment » — c'est un avertissement qu'il faut traiter (répartir les charges), pas un seuil à exploiter."
+    ]
+  },
+  {
+    id: "a-section", label: "section de câble", scope: [], title: "Section des conducteurs", figure: "elec-cables",
+    definition: [
+      "La <b>section</b> (en mm²) est la surface de cuivre du conducteur. Plus la section est grande, plus la résistance est faible (R = ρ·L/S : proportionnelle à la longueur, inversement proportionnelle à la section).",
+      "Conséquences physiques : un câble sous-dimensionné chauffe (perte par effet Joule P = R·I²) et fait chuter la tension en bout de ligne. La norme donne pour chaque section une <b>intensité admissible</b> : 1,5 mm² → 10 A, 2,5 mm² → 16 A, 4 mm² → 25 A… et le disjoncteur doit toujours être ≤ à cette intensité."
+    ]
+  },
+  {
+    id: "a-schuko", label: "Schuko", scope: [], title: "Prise Schuko (CEE 7)", figure: "elec-connecteurs",
+    definition: [
+      "La <b>Schuko</b> est la prise domestique européenne standard : deux broches cylindriques + deux lamelles de terre latérales, calibrée <b>16 A / 230 V</b> (≈ 3 700 W).",
+      "Sa force : la terre est établie <b>avant</b> les broches de puissance lors de l'enfichage et coupée après — sécurité bien pensée. Sa limite sur scène : aucune impossibilité mécanique de débrancher sous charge, d'où l'intérêt des connecteurs verrouillables en spectacle."
+    ]
+  },
+  {
+    id: "a-powercon", label: "powercon", scope: [], title: "Powercon (PowerCon TRUE1)", figure: "elec-connecteurs",
+    definition: [
+      "Le <b>Powercon</b> (Neutrik) est un connecteur de puissance <b>verrouillable</b> : 16 ou 20 A selon modèle, on ne peut pas le débrancher par accident en tirant sur le câble.",
+      "Le code couleur est une sécurité vitale : <b>bleu = entrée</b> (source), <b>gris = sortie</b> (alimentation d'un autre appareil). Empêcher de relier deux sources entre elles, c'est empêcher de mettre deux phases en court-circuit. Le TRUE1 permet la coupure sous charge."
+    ]
+  },
+  {
+    id: "a-cee", label: "P17 / P19", scope: [], title: "Prises P17 / P19 (CEE triphasées)", figure: "elec-connecteurs",
+    definition: [
+      "Les prises <b>P17 (16 A)</b> et <b>P19 (32 A)</b> — et leurs grandes sœurs 63 A et 125 A — sont les connecteurs industriels CEE : 3 à 5 pôles selon le schéma (phases, neutre, terre).",
+      "Le codage mécanique (position de la broche de terre) empêche d'enficher un appareil monophasé sur du triphasé et inversement. Règle de calibre absolue : jamais un connecteur d'un calibre sur une ligne protégée à un calibre supérieur."
+    ]
+  },
+  {
+    id: "a-micro", label: "micro", scope: [], title: "Le microphone", figure: "son-micros",
+    definition: [
+      "Un <b>microphone</b> est un transducteur : il convertit une variation de pression acoustique en variation de tension. C'est physiquement l'inverse du haut-parleur (tension → pression), au point qu'un haut-parleur peut servir de micro dans les maquettes.",
+      "Deux grandes familles : <b>dynamique</b> (induction électromagnétique dans une bobine — robuste, pas d'alimentation) et <b>statique</b> (condensateur variable dont une armature vibre — sensible, exige l'alimentation 48 V). Le choix dépend du niveau sonore à traiter, de la directivité voulue et des conditions du plateau."
+    ]
+  },
+  {
+    id: "a-preampli", label: "préamplificateur", scope: [], title: "Le préamplificateur (préamp)", figure: "son-niveaux",
+    definition: [
+      "Le <b>préampli</b> est le premier étage actif après le micro : il porte le très faible signal de sortie du micro (quelques millivolts) au niveau ligne (≈ 1,2 V pour +4 dBu).",
+      "C'est l'étage le plus critique de toute la chaîne : le bruit et la distorsion ajoutés ici seront amplifiés par toute la suite. D'où la règle du <b>gain staging</b> : régler le préamp pour que les crêtes réelles de la source approchent le niveau nominal sans le dépasser, puis ne plus toucher."
+    ]
+  },
+  {
+    id: "a-console-mixage", label: "console", scope: [], title: "La console de mixage", figure: "son-chaine",
+    definition: [
+      "La <b>console</b> somme, niveaute, égalise et aiguille toutes les sources : chaque tranche (voie) traite un signal (préamp, EQ, auxiliaires, fader), et le master additionne les voies vers les départs.",
+      "Physiquement, mixer = sommer des tensions : les bus analogiques additionnent les signaux à travers des résistances ; en numérique, l'addition se fait en virgule flottante. Le savoir-faire du technicien : garder de la marge (headroom) à chaque étage pour éviter la saturation du bus de somme."
+    ]
+  },
+  {
+    id: "a-ampli-puissance", label: "ampli", scope: [], title: "L'amplificateur de puissance", figure: "son-chaine",
+    definition: [
+      "L'<b>ampli de puissance</b> prend le niveau ligne et le transforme en signal de forte puissance capable de mover des membranes : quelques watts à plusieurs kilowatts sous 4 ou 8 Ω.",
+      "Physiquement, l'ampli est un modulateur d'énergie : il ne « crée » pas le son, il module l'énergie de son alimentation au rythme du signal. D'où les précautions de puissance : un ampli sous-dimensionné pousse en saturation (distorsion carrée) et détruit les tweeters plus sûrement qu'un ampli « trop grand » bien utilisé."
+    ]
+  },
+  {
+    id: "a-enceinte", label: "enceinte", scope: [], title: "L'enceinte (transducteur)", figure: "son-diffusion",
+    definition: [
+      "Une <b>enceinte</b> convertit l'énergie électrique en onde acoustique : le courant traverse une bobine mobile dans un champ magnétique (force de Laplace F = B·I·L) qui entraîne la membrane.",
+      "Chaque transducteur est optimisé pour une bande (graves : grandes membranes lentes ; aigus : petites membranes rapides) et le filtre passif (crossover) répartit le signal. Le chargement (baffle, caisson) contrôle le rayonnement arrière de la membrane — sans lui, les basses s'annulent par interférence."
+    ]
+  },
+  {
+    id: "a-cardioide", label: "cardioïde", scope: [], title: "Directivité cardioïde", figure: "son-micros",
+    definition: [
+      "Le <b>cardioïde</b> capte au maximum de face et s'annule à 180° (l'arrière) : sa sensibilité varie en cos(θ/2), d'où la forme en cœur.",
+      "Physiquement, cette directivité vient de la combinaison d'un transducteur à gradient de pression (qui capte la différence de pression entre deux faces) et d'un port arrière retardé. Usage : isoler une voix du reste du plateau — mais attention à l'effet de proximité (boost de graves en se rapprochant)."
+    ]
+  },
+  {
+    id: "a-omnidirectionnel", label: "omnidirectionnel", scope: [], title: "Directivité omnidirectionnelle", figure: "son-micros",
+    definition: [
+      "Un micro <b>omnidirectionnel</b> capte uniformément dans toutes les directions : sa capsule ne mesure que la pression absolue, qui n'a pas de direction.",
+      "Avantages scientifiques : aucune annulation directionnelle, donc pas d'effet de proximité, grave naturel, moins sensible aux bruits de manipulation et au vent. Inconvénient : isole moins — réservé aux cravates, ambiances et mesures."
+    ]
+  },
+  {
+    id: "a-bidirectionnel", label: "bidirectionnel", scope: [], title: "Directivité bidirectionnelle (8)", figure: "son-micros",
+    definition: [
+      "Le <b>bidirectionnel</b> (figure en 8) capte de face et de dos, en s'annulant sur les côtés : il mesure le gradient de pression entre ses deux faces, donc la différence avant/arrière.",
+      "C'est la directivité naturelle des micros à ruban. Usage signature : deux interprètes face à face autour du même micro (interviews), ou captation stéréo Blumlein. Attention : les côtés muets exigent un placement précis."
+    ]
+  },
+  {
+    id: "a-micro-dynamique", label: "micro dynamique", scope: [], title: "Micro dynamique vs statique", figure: "son-micros",
+    definition: [
+      "Micro <b>dynamique</b> : une membrane pousse une bobine dans un aimant (induction électromagnétique, loi de Faraday). Sans alimentation, robuste, tolère des niveaux énormes — idéal scène et grosses sources (grosse caisse, amplis guitare).",
+      "Micro <b>statique</b> : une capsule condensateur (armatures mobiles) délivre une tension proportionnelle à la distance ; très sensible, bande passante étendue, mais exige l'alimentation 48 V et craint l'humidité. Règle pratique : dynamique pour le plateau bruyant, statique pour le détail en studio."
+    ]
+  },
+  {
+    id: "a-phantom", label: "48 V", scope: [], title: "Alimentation fantôme (+48 V)", figure: "a-phantom",
+    definition: [
+      "L'alimentation <b>fantôme</b> envoie 48 V en continu sur les deux conducteurs du câble symétrique, à travers des résistances d'égal valeur : la tension est donc <b>identique</b> sur chaud et froid.",
+      "Le signal étant différentiel (chaud − froid), cette tension continue commune ne le perturbe pas — elle est « invisible » pour l'audio, d'où « fantôme ». Le micro statique puise son courant entre les conducteurs et la masse. Un câble déséquilibré ou un cabling défectueux transforme ce 48 V en bruit violent dans les enceintes : toujours brancher avec faders baissés."
+    ]
+  },
+  {
+    id: "a-regle-3-pour-1", label: "3 pour 1", scope: [], title: "Règle des 3 pour 1", figure: "son-micros",
+    definition: [
+      "La <b>règle des 3 pour 1</b> : la distance entre deux micros doit être au moins <b>trois fois</b> la distance entre chaque micro et sa source.",
+      "Justification physique : le son d'une source arrive déphasé dans le micro voisin ; si ce signal parasite est plus faible de 10 dB ou plus (3× de distance ≈ −9,5 dB en champ libre), l'interférence au sommage devient inaudible. C'est le remède le plus simple au peignage (comb filtering)."
+    ]
+  },
+  {
+    id: "a-retour-scene", label: "retours", scope: [], title: "Les retours de scène (wedges, in-ear)", figure: "son-diffusion",
+    definition: [
+      "Les <b>retours</b> (wedges au sol, in-ear) permettent aux interprètes de s'entendre : la façade, elle, est mixée pour le public et arrive en retard et déformée sur scène.",
+      "Le défi est physique : le micro capte à la fois la source et le retour → risque de larsen. On limite donc le nombre de départs ouverts, on cale les wedges dans les annulations des micros (cardioïdes) et on privilégie les in-ear, qui coupent la boucle acoustique."
+    ]
+  },
+  {
+    id: "a-fafo", label: "FA/FO", scope: [], title: "FA/FO — diffusion façade", figure: "son-diffusion",
+    definition: [
+      "<b>FA/FO</b> (Front of House) désigne la diffusion principale, face au public, et par extension la position de mixage. Le système est conçu pour couvrir uniformément la salle : niveau et tonalité similaires partout.",
+      "Physiquement, l'énergie acoustique décroît de 6 dB par doublement de distance en champ libre ; les systèmes linéaires (line arrays) compensent en modulant le couplage des éléments pour contrôler la directivité verticale et limiter l'énergie perdue au plafond."
+    ]
+  },
+  {
+    id: "a-larsen", label: "larsen", scope: [], title: "L'effet Larsen", figure: "a-larsen",
+    definition: [
+      "Le <b>larsen</b> est une oscillation auto-entretenue : le son reparti par les enceintes revient dans le micro ; si, à une fréquence donnée, le gain de la boucle atteint 1 et la phase se referme, le système s'entretient tout seul.",
+      "La fréquence qui accroche est celle où le gain bouclé est maximal (souvent une résonance). Les remèdes jouent tous sur le même équation : réduire le gain de boucle (gain micro, distance, EQ destructif sur la fréquence fautive, directivité placée dans les annulations)."
+    ]
+  },
+  {
+    id: "a-in-ear", label: "In-ear", scope: [], title: "Écoutes in-ear", figure: "son-diffusion",
+    definition: [
+      "Les écoutes <b>in-ear</b> remplacent les wedges par des intra-auriculaires fermés : le mix arrive par câble ou radio directement dans les oreilles des interprètes.",
+      "Bénéfices physiques : la boucle micro/enceinte est coupée (fini le larsen), le niveau sur scène baisse énormément (protection auditive), et le mix est identique quel que soit le déplacement. Contrepartie : l'isolement du monde extérieur — un micro d'ambiance est souvent ajouté pour garder le contact avec le public."
+    ]
+  }
+);
+
+GLOSSAIRE.push(
+  {
+    id: "a-xlr", label: "XLR", scope: [], title: "Le connecteur XLR", figure: "son-cables",
+    definition: [
+      "Le <b>XLR</b> (3 broches) est le connecteur audio professionnel : broche 1 = masse (blindage), 2 = chaud (+), 3 = froid (−). Verrouillable, il supporte les câbles longs et les manipulations de tournée.",
+      "Son intérêt technique : il transporte un signal <b>symétrique</b> — le bruit capté le long du câble se présente identiquement sur chaud et froid et s'annule à la réception (rejet de mode commun, typiquement 60-80 dB). D'où sa capacité à porter du signal sur des dizaines de mètres."
+    ]
+  },
+  {
+    id: "a-jack", label: "Jack 6,35", scope: [], title: "Jack 6,35 mm mono et TRS", figure: "son-cables",
+    definition: [
+      "Le <b>jack 6,35 mm</b> existe en deux versions : <b>mono</b> (TS, 2 contacts — asymétrique, instrument) et <b>TRS</b> (3 contacts — symétrique ou stéréo).",
+      "Piège physique du jack mono : un câble instrument asymétrique n'annule pas le bruit et se limite à quelques mètres. La même prise physique peut donc cacher deux circuits très différents : toujours vérifier TRS (anneau) vs TS avant de câbler une ligne longue."
+    ]
+  },
+  {
+    id: "a-rca", label: "RCA", scope: [], title: "Le connecteur RCA (cinch)", figure: "son-cables",
+    definition: [
+      "Le <b>RCA</b> est le connecteur grand public : un seul conducteur central + masse, signal <b>asymétrique</b> à niveau −10 dBV.",
+      "Limite physique : sans annulation du mode commun, le bruit croît avec la longueur — rester sous 2-3 m et éviter de croiser les secteurs. En pro, on l'adapte parfois vers du XLR avec transformateurs qui rééquilibrent le signal."
+    ]
+  },
+  {
+    id: "a-dbfs", label: "dBFS", scope: [], title: "dBFS — décibels pleine échelle", figure: "son-niveaux",
+    definition: [
+      "<b>dBFS</b> (decibel Full Scale) mesure le niveau numérique : 0 dBFS est le maximum encodable, tout ce qui dépasse est écrêté. Les références sont donc négatives : −18 dBFS ≈ 0 VU, −12 à −6 dBFS pour les crêtes.",
+      "Physiquement, la conversion analogique-numérique a une limite dure : au-delà de 0 dBFS, plus aucun niveau ne peut être représenté → distorsion brutale (clipping), irrécupérable. Contrairement à l'analogique qui sature progressivement, le numérique clippe instantanément."
+    ]
+  },
+  {
+    id: "a-clipping", label: "clipping", scope: [], title: "Le clipping (écrêtage)", figure: "son-niveaux",
+    definition: [
+      "Le <b>clipping</b> survient quand un étage reçoit un signal supérieur à sa capacité : les crêtes sont « coupées », le signal s'approche d'un créneau.",
+      "Mathématiquement, un créneau est riche en harmoniques impairs de haut niveau — c'est une distorsion très audible et agressive. En numérique (au-delà de 0 dBFS), l'écrêtage est dur et définitif : les échantillons perdus ne se reconstruisent pas. En analogique, la saturation des transistors/lampes est progressive, parfois recherchée (saturation « chaude »)."
+    ]
+  },
+  {
+    id: "a-diversite", label: "diversité", scope: [], title: "Réception en diversité", figure: "son-hf",
+    definition: [
+      "La réception en <b>diversité</b> utilise <b>deux antennes</b> et commute (ou combine) en permanence vers la meilleure : les ondes UHF se réfléchissent sur le décor et créent des zones d'interférence (multipath).",
+      "Physiquement, deux antennes espacées ne subissent pas les mêmes annulations au même instant : la probabilité que les deux soient en creux simultanément est faible. C'est ce qui rend la liaison fiable quand l'interprète se déplace."
+    ]
+  },
+  {
+    id: "a-squelch", label: "squelch", scope: [], title: "Squelch (silencieux)", figure: "son-hf",
+    definition: [
+      "Le <b>squelch</b> est un seuil de qualité signal : sous ce niveau, le récepteur se coupe (mute) au lieu de sortir du bruit de fond radio.",
+      "Réglage scientifique : trop bas, on entend le souffle et des parasites entre les transmissions ; trop haut, on coupe des portions de signal légitime (marches rapides, antennes masquées). Le squelch se règle après le scan des fréquences, sur le bruit de fond réel du site."
+    ]
+  },
+  {
+    id: "a-intermodulation", label: "intermodulation", scope: [], title: "Intermodulation HF", figure: "son-hf",
+    definition: [
+      "Quand plusieurs émetteurs fonctionnent en même temps, leurs porteuses se mélangent dans les étages non linéaires des récepteurs et créent des fréquences <b>parasites</b> (sommes et différences des fréquences initiales).",
+      "Un plan de fréquences bien calculé place les porteuses loin des produits d'intermodulation : c'est le rôle des calculateurs intégrés aux récepteurs. Ajouter « juste un micro de plus » sans replanifier peut faire tomber toute la flotte — d'où le scan systématique avant chaque représentation."
+    ]
+  },
+  {
+    id: "a-ratio", label: "ratio", scope: [], title: "Ratio du compresseur", figure: "son-eq",
+    definition: [
+      "Le <b>ratio</b> exprime la pente de réduction : 4:1 signifie qu'au-delà du seuil, une augmentation d'entrée de 4 dB ne produit que 1 dB de sortie.",
+      "Physiquement, la compression réduit la dynamique (écart entre forts et faibles). Ratio faible (2:1 à 4:1) : contrôle doux, naturel — voix, bus. Ratio élevé (8:1 et plus, limiteur) : protection dure des crêtes. La compression agit sur l'enveloppe, l'EQ agit sur le spectre : les deux ne se remplacent pas."
+    ]
+  },
+  {
+    id: "a-par", label: "PAR", scope: [], title: "Le projecteur PAR", figure: "lumi-projecteurs",
+    definition: [
+      "Le <b>PAR</b> (Parabolic Aluminized Reflector) est un projecteur à optique intégrée : la lampe, le réflecteur et la lentille forment un bloc scellé. Faisceau ovale (créé par les nervures de la lentille), bord franc.",
+      "Physiquement, la lentille nervurée redistribue la lumière en ellipse : le PAR se pose donc toujours avec l'axe long orienté selon le besoin (horizontal pour balayer la scène, vertical pour des bandes). Version LED aujourd'hui : même usage, couleurs par mélange RGBW, moins de chaleur."
+    ]
+  },
+  {
+    id: "a-fresnel", label: "Fresnel", scope: [], title: "PC et Fresnel", figure: "lumi-projecteurs",
+    definition: [
+      "Le <b>Fresnel</b> utilise une lentille à gradins (inventée pour les phares) : épaisse optiquement, fine physiquement. Associé à un miroir sphérique et une lampe excentrée, il donne un faisceau <b>doux et homogène</b>, avec halo progressif.",
+      "Le <b>PC</b> (Piano Convexe) est l'intermédiaire : lentille pleine, faisceau plus net que le Fresnel mais plus doux que la découpe. Leur point commun : les deux font des <b>ombres douces</b> — idéaux pour modeler un visage au théâtre."
+    ]
+  },
+  {
+    id: "a-decoupe", label: "découpe", scope: [], title: "La découpe (profile)", figure: "lumi-projecteurs",
+    definition: [
+      "La <b>découpe</b> (profile spot) projette une image <b>nette et dessinable</b> : système optique à condenseurs + porte-filtres pour découper les bords, et porte-gobos pour projeter des formes.",
+      "Physiquement, la source est condensée sur un plan focal : tout ce qui s'y trouve (volets, gobo) est reprojeté agrandi, net ou flou selon le tirage de la lentille (fondu « soft edge »). C'est l'instrument le plus « dessinant » du plateau."
+    ]
+  },
+  {
+    id: "a-gobo", label: "gobo", scope: [], title: "Le gobo", figure: "lumi-projecteurs",
+    definition: [
+      "Un <b>gobo</b> est un cache métallique ou verre inséré dans le plan focal d'une découpe : seule la lumière qui passe par sa forme atteint la scène.",
+      "Physiquement, c'est une ombre portée agrandie : la projection reproduit fidèlement le motif (fenêtres, feuillage, textures). Les gobos verre, gravés et dichroïques, colorent la lumière par filtration spectrale au lieu de l'absorber — plus lumineux et plus précis que les gels."
+    ]
+  },
+  {
+    id: "a-suiveur", label: "suiveur", scope: [], title: "Le suiveur (suiveur de lumière)", figure: "lumi-projecteurs",
+    definition: [
+      "Le <b>suiveur</b> est une découpe pilotée manuellement : l'opérateur suit l'interprète avec les joysticks (pan/tilt), règle l'iris (taille du faisceau) et le fondu.",
+      "C'est la seule lumière « vivante » du plateau : tout le reste est programmé. Physiquement, la découpe suiveuse a une optique longue focale pour rester nette depuis la passerelle, et son iris joue le rôle de volets concentriques."
+    ]
+  },
+  {
+    id: "a-cyclo", label: "cyclo", scope: [], title: "Le cyclo", figure: "lumi-projecteurs",
+    definition: [
+      "Le <b>cyclo</b> (cyclorama) désigne à la fois le grand fond de toile de la scène et les projecteurs dédiés qui l'uniformisent (rampes au sol ou en lisse, cellules à diffusion large).",
+      "Le défi physique : illuminer une surface de plusieurs mètres carrés avec un éclairement <b>constant</b> — d'où des optiques très diffuses et des cellules rapprochées qui se recouvrent. Un cycle bien éclairé doit être uniforme à l'œil comme au photomètre (±10 %)."
+    ]
+  }
+);
+
+GLOSSAIRE.push(
+  {
+    id: "a-adresse-dmx", label: "adresse DMX", scope: [], title: "Adresse DMX et mode canaux", figure: "lumi-dmx",
+    definition: [
+      "L'<b>adresse DMX</b> (A001 à A512) est le numéro de canal à partir duquel un appareil lit ses ordres dans l'univers : un appareil de 7 canaux à l'adresse A001 occupe les canaux 1 à 7.",
+      "Le <b>mode</b> (7, 8, 12 canaux…) détermine la longueur et la signification de la trame de l'appareil. L'erreur classique : adresse ou mode modifiés sans repatcher la console — l'appareil répond « bizarrement » alors qu'il fonctionne parfaitement."
+    ]
+  },
+  {
+    id: "a-termination", label: "120 Ω", scope: [], title: "Terminaison DMX (120 Ω)", figure: "lumi-dmx",
+    definition: [
+      "La ligne DMX est une transmission rapide (250 kbauds) sur câble 120 Ω : sans <b>bouchon de terminaison</b> au bout, le signal se réfléchit sur l'impédance de fin de ligne et perturbe les données.",
+      "Physiquement, c'est le même phénomène qu'une corde dont l'onde revient : les réflexions s'additionnent au signal utile. Le bouchon (résistance 120 Ω entre Data+ et Data−) absorbe l'énergie résiduelle — obligatoire sur les longues lignes et les installations chargées."
+    ]
+  },
+  {
+    id: "a-artnet", label: "Art-Net", scope: [], title: "Art-Net et sACN", figure: "lumi-dmx",
+    definition: [
+      "<b>Art-Net</b> et <b>sACN</b> (E1.31) transportent les univers DMX sur Ethernet : un paquet UDP embarque 512 canaux, les nodes les reconvertissent en DMX physique.",
+      "Intérêt : dépasser la limite de l'univers unique et des longues lignes série — des milliers de canaux sur un seul câble réseau. sACN gère nativement le multi-cast et la priorité de sources ; Art-Net reste très répandu en consoles. Le principe reste le même : la trame DMX originelle voyage en IP."
+    ]
+  },
+  {
+    id: "a-triac", label: "triac", scope: [], title: "Le triac (gradateur)", figure: "a-triac",
+    definition: [
+      "Un <b>triac</b> est un semi-conducteur bistable : il reste bloqué tant qu'on ne l'amorce pas, puis conduit jusqu'au prochain passage à zéro du courant. Le gradateur retarde son amorçage dans chaque demi-alternance.",
+      "C'est le <b>découpage de phase</b> : en coupant le début de l'alternance, on réduit la tension efficace (valeur quadratique moyenne) vue par la charge — donc la puissance du filament. Physique subtile : sur charge inductive ou à basse intensité, le triac peut se désamorcer (derrière les « pas » de gradation et les précautions de charge minimale)."
+    ]
+  },
+  {
+    id: "a-tungstene", label: "tungstène", scope: [], title: "Lampe à filament tungstène", figure: "lumi-kelvin",
+    definition: [
+      "La lampe <b>tungstène</b> produit sa lumière par incandescence : le filament chauffé à ~2 800 K rayonne un spectre <b>continu</b>, perçu à 3 200 K (blanc chaud).",
+      "Physiquement, tout corps chaud rayonne (loi de Planck) : plus il chauffe, plus le rayonnement se décale vers le bleu — c'est pourquoi gradation = teinte qui rougit. Spectre continu = rendu des couleurs parfait (IRC 100), mais rendement faible : 95 % de l'énergie part en chaleur. Les lampes halogènes récupèrent partiellement le tungstène évaporé (cycle halogène)."
+    ]
+  },
+  {
+    id: "a-ctb-cto", label: "CTB/CTO", scope: [], title: "Gels de conversion CTB / CTO", figure: "lumi-kelvin",
+    definition: [
+      "<b>CTO</b> (Color Temperature Orange) réchauffe : convertit 5 600 K → 3 200 K. <b>CTB</b> (Color Temperature Blue) refroidit : 3 200 K → 5 600 K.",
+      "Physiquement, ces gels sont des filtres sélectifs : le CTO absorbe une partie des courtes longueurs d'onde (bleus) pour déplacer l'équilibre spectral vers l'orange ; le CTB absorbe les longues (rouges). D'où la perte de luminosité associée (CTO ≈ −25 %, CTB ≈ −35 %) : on convertit de la couleur contre de l'intensité."
+    ]
+  },
+  {
+    id: "a-8-16-bits", label: "8 bits", scope: [], title: "Gradation 8 bits vs 16 bits", figure: "lumi-led",
+    definition: [
+      "En <b>8 bits</b>, l'intensité est codée sur 256 paliers (0-255) : dans les bas niveaux, l'écart entre deux paliers devient visible (sauts perceptibles). En <b>16 bits</b>, 65 536 paliers rendent la courbe continue.",
+      "Physiologie : l'œil perçoit la lumière de façon logarithmique — les différences relatives comptent. Un pas de 1 sur 255 est invisible à 80 % mais énorme à 1 %. D'où la règle : 16 bits pour les fondus lents et les ambiances, 8 bits suffisants pour les effets rapides."
+    ]
+  },
+  {
+    id: "a-dimming", label: "dimming", scope: [], title: "Courbe de dimming LED", figure: "lumi-led",
+    definition: [
+      "La gradation LED se fait <b>dans l'appareil</b> : modulation de largeur d'impulsion (PWM) ou courant continu réduit. Chaque fabricant propose des <b>courbes</b> (linéaire, exponentielle, « théâtrale ») qui ajustent la réponse entre consigne DMX et intensité perçue.",
+      "Physique du PWM : la LED clignote très vite et modifie le rapport allumé/éteint — invisible à l'œil, mais pas forcément pour une caméra (bandes de scan en vidéo). Le mode « high frequency » ou courant continu résout le problème face aux caméras."
+    ]
+  },
+  {
+    id: "a-rgbw", label: "RGBW", scope: [], title: "Mélange RGBW", figure: "lumi-led",
+    definition: [
+      "<b>RGBW</b> = canaux rouge, vert, bleu + <b>blanc</b> dédié : le blanc ajouté donne de la luminosité et un rendu plus propre que le mélange R+G+B (qui soustrait de l'efficacité).",
+      "Physique du mélange : chaque LED émet un pic étroit de longueur d'onde ; le blanc obtenu par synthèse additive soustractive-des pics est irrégulier au spectromètre. Les canaux dédiés (ambre, UV, blanc chaud/froid) comblent les trous du spectre — d'où les appareils 5, 6, 7 canaux et leurs adresses plus longues."
+    ]
+  },
+  {
+    id: "a-plan-de-feu", label: "plan de feu", scope: [], title: "Le plan de feu", figure: "lumi-patch",
+    definition: [
+      "Le <b>plan de feu</b> est le document de référence lumière : pour chaque appareil, son positionnement (perche, sandow), son circuit, son adresse DMX, son usage et sa couleur.",
+      "C'est le langage commun entre concepteur, régisseur lumière et électricien : le patch physique (circuit → gradateur), le patch DMX (gradateur → canal console) et les souvenirs de la console s'y lisent ensemble. Un plan à jour permet de dépanner n'importe quelle panne en quelques minutes, même des semaines après le montage."
+    ]
+  },
+  {
+    id: "a-cue", label: "cue", scope: [], title: "Cue et conduite", figure: "lumi-patch",
+    definition: [
+      "Une <b>cue</b> est un état lumière mémorisé : intensités de chaque circuit/canal, couleur, position. La <b>conduite</b> est la séquence des cues, déclenchés par le « Go » du régisseur en suivant le texte ou la musique.",
+      "Chaque transition a un temps (fade) séparé en montée/descente : physiquement, la console interpole les valeurs entre deux états, canal par canal. La conduite est un acte de précision rythmique : un Go en avance ou en retard se voit immédiatement."
+    ]
+  },
+  {
+    id: "a-truss", label: "truss", scope: [], title: "Le tube (truss)", figure: "lumi-truss",
+    definition: [
+      "Le <b>truss</b> est la structure aluminium (tubes de 30 cm à 52 cm de côté) qui porte projecteurs et câbles. Il se calcule en charge admissible, portée et flèche : les tableaux du fabricant font foi.",
+      "Physique : l'aluminium travaille en flexion — la charge au centre d'une portée crée un moment qui augmente avec le carré de la portée. D'où les règles : jamais de charge sur les connecteurs, surettes sur chaque appareil, grilles de protection sous les lampes chaudes."
+    ]
+  },
+  {
+    id: "a-playback", label: "playback", scope: [], title: "Playback vidéo", figure: "video-captation",
+    definition: [
+      "Le <b>playback</b> est la diffusion de contenus préenregistrés (bandes-annonces, habillages, videos d'ambiance) pendant le spectacle, au même titre qu'une caméra.",
+      "Point technique crucial : le lecteur doit rester <b>synchronisé</b> avec le reste du système (genlock ou sortie propres) — une bande qui « saute » ou dérive en cadence se voit immédiatement au switch. D'où les lecteurs professionnels avec sortie référencée et lancement par timecode."
+    ]
+  },
+  {
+    id: "a-streaming", label: "streaming", scope: [], title: "Streaming en direct", figure: "video-workflow",
+    definition: [
+      "Le <b>streaming</b> encode le programme en temps réel et l'envoie à une plateforme : l'encodeur (OBS, boîtier matériel) compresse en H.264/H.265 et pousse un débit montant stable (6-10 Mbps pour du 1080p).",
+      "Contrainte physique : le réseau montant (upload) est le goulot — une connexion filaire dédiée, mesurée avant le direct, vaut mieux que le meilleur encodeur. La latence d'encodage + transport (10 à 60 s) fait que le public en ligne voit toujours « en retard » sur la salle."
+    ]
+  },
+  {
+    id: "a-enregistrement-iso", label: "enregistrement iso", scope: [], title: "Enregistrement PGM + iso", figure: "video-workflow",
+    definition: [
+      "En multi-caméras, on enregistre le <b>PGM</b> (le programme monté) et chaque source <b>iso</b> (isolée) en parallèle : la caméra 1 seule, la 2 seule, etc.",
+      "Intérêt : le montage ultérieur peut refaire des choix que le réalisateur n'a pas faits en direct. Coût : n fois l'espace disque et les cartes. La règle 3-2-1 (3 copies, 2 supports, 1 hors site) s'applique dès la captation — un enregistrement unique n'est pas un enregistrement sûr."
+    ]
+  },
+  {
+    id: "a-cadences", label: "25p / 50i", scope: [], title: "Cadences 25p / 50i / 50p", figure: "video-captation",
+    definition: [
+      "En Europe (50 Hz), les cadences sont des sous-multiples du réseau : <b>25p</b> (progressif, 25 images/s), <b>50i</b> (entrelacé, 25 images en 2 trames), <b>50p</b> (50 images/s).",
+      "Physique du mouvement : plus de images par seconde = flou de bougé réduit et rendu plus « brut » (sport, concert) ; 25p laisse du flou naturel, perçu « cinéma » (24p). L'entrelacement (50i) double la cadence temporelle en coupant chaque image en deux trames — à éviter pour la diffusion web (artefacts sur les mouvements)."
+    ]
+  },
+  {
+    id: "a-profondeur-champ", label: "profondeur de champ", scope: [], title: "Profondeur de champ", figure: "video-exposition",
+    definition: [
+      "La <b>profondeur de champ</b> est la plage de netteté devant et derrière le point de mise au point. Elle dépend de l'ouverture (diaphragme), de la focale et de la distance au sujet.",
+      "Physique optique : une grande ouverture (f/2.8) fait converger des faisceaux larges — le cercle de confusion croît vite hors du plan focal → fond flou (bokeh). À f/11, les faisceaux sont fins : presque tout est net. En spectacle, on privilégie souvent la profondeur (diaphragme fermé) car la lumière change et les interprètes bougent."
+    ]
+  },
+  {
+    id: "a-zebra", label: "zébra", scope: [], title: "Zébra (indicateur de surexposition)", figure: "video-exposition",
+    definition: [
+      "Le <b>zébra</b> affiche des rayures sur les zones de l'image au-delà d'un seuil de luminance réglable (souvent 95-100 %) : c'est l'alerte de surexposition avant l'enregistrement.",
+      "En numérique, une zone « brûlée » est perdue : les canaux RGB sont saturés à 255 et aucune information ne peut être récupérée en post (contrairement aux basses lumières, qui gardent du détail). Le zébra est donc le garde-fou n°1 en spectacle, où les projecteurs crètent les visages."
+    ]
+  },
+  {
+    id: "a-scopes", label: "scopes", scope: [], title: "Les scopes (waveform, vectroscope)", figure: "video-scopes",
+    definition: [
+      "Les <b>scopes</b> sont les instruments de mesure de l'image : le <b>waveform</b> trace la luminance (0-100 IRE) de chaque ligne, le vectroscope place les chrominances sur un cercle (axes R, G, B, Mag…).",
+      "Pourquoi mesurer plutôt que « regarder » : l'écran et l'œil s'adaptent (constance perceptuelle) — une image bleutée paraît normale après quelques minutes. Le scope ne s'adapte jamais : c'est la vérité objective du signal, indispensable pour étalonner et matcher les caméras."
+    ]
+  },
+  {
+    id: "a-carte-grise", label: "carte grise", scope: [], title: "Étalonnage sur carte grise", figure: "video-scopes",
+    definition: [
+      "Une <b>carte grise</b> (charte de calibration) est éclairée par la lumière du plateau et filmée : sa teinte neutre sert de référence pour régler le blanc de chaque caméra.",
+      "Physique de la couleur : la caméra doit « savoir » ce qu'est le blanc sous un éclairage donné (balance des blancs). Tant que le gris neutre est rendu neutre, toutes les couleurs juste. En spectacle mixte (tungstène + LED), chaque caméra se cale sous la lumière réelle de sa zone — puis on matche au scopes."
+    ]
+  }
+);
+
+GLOSSAIRE.push(
+  {
+    id: "a-pgm-pvw", label: "PGM", scope: [], title: "PGM et PVW", figure: "video-switch",
+    definition: [
+      "<b>PGM</b> (Program) est la sortie diffusée — ce que voient écrans et enregistrement. <b>PVW</b> (Preview) est la prévisualisation de la prochaine source, visible seulement sur le moniteur de régie.",
+      "Le principe du switch : préparer la source suivante en PVW, puis la basculer en PGM d'un geste. En mélangeur physique, les bus A/B et le fader réalisent cette bascule ; en numérique, chaque bus est un calque. Confondre PVW et PGM = diffuser un carton technique au public."
+    ]
+  },
+  {
+    id: "a-transitions", label: "transitions", scope: [], title: "Transitions : cut, mix, wipe", figure: "video-switch",
+    definition: [
+      "<b>Cut</b> : bascule instantanée. <b>Mix</b> : fondu enchaîné, les deux images se superposent pendant le temps de transition. <b>Wipe</b> : balayage, une image chasse l'autre selon une forme.",
+      "Physiquement, le mix fait la moyenne pondérée des deux signaux (crossfade) — sur les deux sources ne doivent pas contenir de mouvements contradictoires au même endroit, sinon l'image « tremble » pendant la transition. Le cut reste la transition la plus lisible et la plus utilisée en direct."
+    ]
+  },
+  {
+    id: "a-incrustation", label: "incrustation", scope: [], title: "L'incrustation (key)", figure: "video-switch",
+    definition: [
+      "Une <b>incrustation</b> (key) superpose une source sur une autre : cartons, sous-titres, logo, ou incrustation chroma (fond vert/bleu).",
+      "Principe : la troisième source (key) sert de masque — là où elle est claire (luminance key) ou de la teinte choisie (chroma key), la vidéo de fond laisse passer la vidéo incrustée. Un liseré lumineux (edge) dénonce un contraste mal réglé : la qualité vient du contraste entre sujet et fond."
+    ]
+  },
+  {
+    id: "a-genlock", label: "genlock", scope: [], title: "Genlock — synchronisation des sources", figure: "video-switch",
+    definition: [
+      "Le <b>genlock</b> (generator locking) verrouille toutes les sources sur la même horloge vidéo : chaque image commence au même instant, ce qui autorise les cuts propres.",
+      "Sans genlock, deux caméras décalées produisent des sauts d'image au moment du cut (l'image « roule » ou tremble une frame). Physiquement, chaque caméra lit son capteur au rythme de son propre oscillateur : le signal de référence (black burst ou tri-level) les synchronise tous — le playback inclus."
+    ]
+  },
+  {
+    id: "a-waveform", label: "waveform", scope: [], title: "Le waveform (et l'échelle IRE)", figure: "video-scopes",
+    definition: [
+      "Le <b>waveform</b> trace la luminance de l'image en fonction de la position : chaque ligne de l'image devient une ligne du graphe, du noir (0 IRE) au blanc (100 IRE).",
+      "L'<b>IRE</b> est l'unité de niveau vidéo : 0 = noir légal, 100 = blanc légal ; tout ce qui dépasse est hors norme et sera clippé à la diffusion. Lecture rapide : un visage correctement exposé place les tons chair entre 50 et 70 IRE ; un plafond qui touche 100 IRE est brûlé."
+    ]
+  },
+  {
+    id: "a-videoprojecteur", label: "vidéoprojecteur", scope: [], title: "Le vidéoprojecteur", figure: "video-ecran",
+    definition: [
+      "Le <b>vidéoprojecteur</b> forme l'image par sa lentille : la <b>distance de projection</b> = largeur d'image × facteur de lentille (throw ratio). Choisir la lentille, c'est placer le projecteur avant de monter la structure.",
+      "Physique : la luminosité perçue se répartit sur la surface — doubler la diagonale divise la luminance par 4 (même flux lumineux sur 4× de surface). D'où les unités : lumens du projecteur ÷ surface = lux à l'écran, à comparer à la lumière ambiante (en spectacle, on vise 5-10× plus)."
+    ]
+  },
+  {
+    id: "a-muare", label: "muaré", scope: [], title: "Muaré (fréquences LED)", figure: "video-ecran",
+    definition: [
+      "Le <b>muaré</b> est un motif ondulant qui apparaît quand deux trames périodiques se superposent : la trame de pixels de l'écran et la trame du capteur de la caméra, ou les impulsions PWM des LED.",
+      "Physiquement, c'est un phénomène de battement : deux fréquences proches créent une fréquence différence (fréquence de battement) visible comme des moirures. Remèdes : changer légèrement l'angle caméra/écran, ajuster la cadence, désactiver le PWM des LED visibles à l'image."
+    ]
+  },
+  {
+    id: "a-sdi", label: "SDI", scope: [], title: "Le SDI", figure: "video-ecran",
+    definition: [
+      "<b>SDI</b> (Serial Digital Interface) est la liaison vidéo professionnelle : coaxial 75 Ω, BNC verrouillable, jusqu'à 100 m et plus sans compression. Le <b>12G-SDI</b> transporte la 4K sur un seul câble.",
+      "Avantage clé : le SDI transporte aussi l'audio embarqué, le timecode et les données de contrôle dans la même trame — un seul câble par caméra. Sa robustesse électrique (impédance adaptée, pas de réflexions) en fait le standard des régies, là où le HDMI plafonne à ~10-15 m."
+    ]
+  },
+  {
+    id: "a-hdmi", label: "HDMI", scope: [], title: "Le HDMI et ses limites", figure: "video-ecran",
+    definition: [
+      "Le <b>HDMI</b> transporte vidéo + audio sur câble courte distance (10-15 m en pratique, moins en 4K). Prévu pour le salon, il est fragile en usage professionnel : connecteur non verrouillé, câbles de qualité inégale.",
+      "Au-delà de ces distances, on utilise des <b>extenders HDBaseT</b> (jusqu'à 100 m sur RJ45) ou de la fibre optique. Physique : les très hauts débits (18 Gbps en 4K60) rendent le signal sensible à l'atténuation et aux réflexions — un câble « qui marche en 1080p » peut échouer en 4K."
+    ]
+  },
+  {
+    id: "a-regle-321", label: "3-2-1", scope: [], title: "Règle 3-2-1 des sauvegardes", figure: "video-workflow",
+    definition: [
+      "La règle <b>3-2-1</b> : <b>3 copies</b> des données, sur <b>2 supports différents</b>, dont <b>1 hors site</b> (autre bâtiment, cloud).",
+      "C'est la réponse statistique aux pannes : une carte SD peut mourir, un disque peut tomber, un bâtiment peut brûler — la probabilité que les trois supports lâchent simultanément est quasi nulle. En captation d'événement, la règle s'applique dès la nuit du tournage : copier, vérifier (checksum), avant même de libérer les cartes."
+    ]
+  },
+  {
+    id: "a-codec", label: "codec", scope: [], title: "Codecs vidéo", figure: "video-workflow",
+    definition: [
+      "Un <b>codec</b> (coder-decoder) compresse la vidéo : <b>ProRes / DNxHD</b> sont des codecs « légers » (compression modérée, montage fluide), <b>H.264 / H.265</b> des codecs de diffusion (très compressés, débits faibles).",
+      "Physique de la compression : les codecs modernes suppriment les redondances temporelles (frames entre images qui ne changent pas) et spatiales (zones uniformes). Plus la compression est forte, plus la complexité de décodage et les artefacts (blocages) augmentent — d'où le choix : tout encoder en ProRes pour monter, puis exporter en H.264 pour diffuser."
+    ]
+  },
+  {
+    id: "a-feuille-conduite", label: "feuille de conduite", scope: [], title: "La feuille de conduite", figure: "video-talkback",
+    definition: [
+      "La <b>feuille de conduite</b> est le document du réalisateur : séquence par séquence, quelles sources sont utilisées, quels cuts, quels cartons, quelles entrées son.",
+      "En direct, c'est le score du musicien : le régisseur/realisateur annonce (« Caméra 1, cadre large… cut 1 ») et tout l'équipage suit le même document. Une feuille à jour — annotée en répétition — est ce qui permet à une régie de 5 personnes de fonctionner comme un seul opérateur."
+    ]
+  },
+  {
+    id: "a-canaux-intercom", label: "canaux", scope: [], title: "Canaux d'intercom", figure: "video-talkback",
+    definition: [
+      "L'intercom professionnel fonctionne par <b>canaux</b> indépendants : A = régie vidéo, B = son, C = plateau. Chaque poste s'abonne aux canaux dont il a besoin.",
+      "Physique de la communication : un canal ouvert à tous devient rapidement inaudible (cacophonie) — la discipline des canaux est ce qui permet à chacun d'entendre ce qui le concerne. Le talkback est le système nerveux du plateau : sans lui, une multi-caméra s'effondre en quelques minutes."
+    ]
+  }
+);
+
+/* --------- Carte des points cliquables des schémas --------- */
+
+const HOTSPOTS = {
+  "elec-ohm": [
+    { label: "U", term: "g-tension" },
+    { label: "I", term: "g-courant" },
+    { label: "R", term: "g-resistance" },
+    { label: "Résistance", term: "g-resistance" },
+    { label: "P = U × I", term: "g-puissance" }
+  ],
+  "elec-triphase": [
+    { label: "L1", term: "a-phase" },
+    { label: "L2", term: "a-phase" },
+    { label: "L3", term: "a-phase" },
+    { label: "décalage 120°", term: "g-triphase" },
+    { label: "Neutre", term: "a-neutre" },
+    { label: "400 V", term: "g-triphase" }
+  ],
+  "elec-differentiel": [
+    { label: "Différentiel", term: "g-differentiel" },
+    { label: "30 mA", term: "a-courant-de-fuite" },
+    { label: "Terre", term: "g-terre" },
+    { label: "Consigner", term: "g-consignation" },
+    { label: "2. VAT", term: "a-vat" }
+  ],
+  "elec-distribution": [
+    { label: "Jeu de barres", term: "a-jeu-de-barres" },
+    { label: "Disjonct.", term: "g-disjoncteur" },
+    { label: "Triphasé 63 A", term: "g-triphase" },
+    { label: "calibre", term: "g-calibre" }
+  ],
+  "elec-disjoncteur": [
+    { label: "16 A", term: "g-calibre" },
+    { label: "Zone thermique", term: "a-thermique" },
+    { label: "Zone magnétique", term: "a-magnetique" },
+    { label: "surcharges", term: "a-surcharge" },
+    { label: "court-circuit", term: "a-court-circuit" },
+    { label: "Calibre", term: "g-calibre" }
+  ],
+  "elec-cables": [
+    { label: "Section", term: "a-section" },
+    { label: "Intensité admissible", term: "g-courant" }
+  ],
+  "elec-connecteurs": [
+    { label: "Schuko", term: "a-schuko" },
+    { label: "Powercon", term: "a-powercon" },
+    { label: "P17 / P19", term: "a-cee" }
+  ],
+  "son-chaine": [
+    { label: "Micro", term: "a-micro" },
+    { label: "Préampli", term: "a-preampli" },
+    { label: "gain", term: "g-gain" },
+    { label: "Console", term: "a-console-mixage" },
+    { label: "EQ + Comp", term: "g-eq" },
+    { label: "Ampli", term: "a-ampli-puissance" },
+    { label: "Enceintes", term: "a-enceinte" },
+    { label: "FA/FO + retours", term: "a-fafo" },
+    { label: "Niveaux de signal", term: "g-dbu" },
+    { label: "+4 dBu", term: "g-dbu" },
+    { label: "Gain staging", term: "g-gain" }
+  ],
+  "son-micros": [
+    { label: "Cardioïde", term: "a-cardioide" },
+    { label: "Omnidirectionnel", term: "a-omnidirectionnel" },
+    { label: "Bidirectionnel", term: "a-bidirectionnel" },
+    { label: "Dynamique", term: "a-micro-dynamique" },
+    { label: "+48 V phantom", term: "a-phantom" },
+    { label: "3 pour 1", term: "a-regle-3-pour-1" }
+  ],
+  "son-diffusion": [
+    { label: "retours", term: "a-retour-scene" },
+    { label: "diffusion principale", term: "a-fafo" },
+    { label: "anti-larsen", term: "a-larsen" },
+    { label: "Micro jamais face", term: "a-micro" },
+    { label: "In-ear", term: "a-in-ear" }
+  ],
+  "son-cables": [
+    { label: "XLR", term: "a-xlr" },
+    { label: "Jack 6,35", term: "a-jack" },
+    { label: "RCA : grand public", term: "a-rca" },
+    { label: "Symétrique : le bruit", term: "g-symetrique" }
+  ],
+  "son-niveaux": [
+    { label: "clipping", term: "a-clipping" },
+    { label: "dBFS", term: "a-dbfs" },
+    { label: "+4 dBu", term: "g-dbu" },
+    { label: "Gain staging", term: "g-gain" }
+  ],
+  "son-hf": [
+    { label: "liaison radio", term: "g-hf" },
+    { label: "diversité", term: "a-diversite" },
+    { label: "Squelch", term: "a-squelch" },
+    { label: "intermodulation", term: "a-intermodulation" }
+  ],
+  "son-eq": [
+    { label: "EQ : creuser", term: "g-eq" },
+    { label: "Compresseur", term: "g-compresseur" },
+    { label: "seuil", term: "g-compresseur" },
+    { label: "Ratio", term: "a-ratio" }
+  ],
+  "lumi-projecteurs": [
+    { label: "PAR", term: "a-par" },
+    { label: "PC / Fresnel", term: "a-fresnel" },
+    { label: "Découpe", term: "a-decoupe" },
+    { label: "gobos", term: "a-gobo" },
+    { label: "Suiveur", term: "a-suiveur" },
+    { label: "Température de couleur", term: "g-kelvin" },
+    { label: "Cyclo", term: "a-cyclo" }
+  ],
+  "lumi-dmx": [
+    { label: "univers 512", term: "g-dmx" },
+    { label: "A001", term: "a-adresse-dmx" },
+    { label: "A009", term: "a-adresse-dmx" },
+    { label: "A017", term: "a-adresse-dmx" },
+    { label: "120 Ω", term: "a-termination" },
+    { label: "Art-Net", term: "a-artnet" }
+  ],
+  "lumi-gradateur": [
+    { label: "Découpage de phase", term: "g-gradateur" },
+    { label: "triac", term: "a-triac" },
+    { label: "Préheat", term: "g-preheat" }
+  ],
+  "lumi-kelvin": [
+    { label: "Tungstène", term: "a-tungstene" },
+    { label: "3200 K", term: "g-kelvin" },
+    { label: "5600 K", term: "g-kelvin" },
+    { label: "CTB/CTO", term: "a-ctb-cto" }
+  ],
+  "lumi-led": [
+    { label: "LED", term: "g-led" },
+    { label: "8 bits", term: "a-8-16-bits" },
+    { label: "16 bits", term: "a-8-16-bits" },
+    { label: "dimming", term: "a-dimming" },
+    { label: "RGBW", term: "a-rgbw" }
+  ],
+  "lumi-patch": [
+    { label: "Canal DMX", term: "g-dmx" },
+    { label: "A001", term: "a-adresse-dmx" },
+    { label: "A009", term: "a-adresse-dmx" },
+    { label: "A033", term: "a-adresse-dmx" },
+    { label: "plan de feu", term: "a-plan-de-feu" },
+    { label: "cues", term: "a-cue" },
+    { label: "Suiveur", term: "a-suiveur" }
+  ],
+  "lumi-truss": [
+    { label: "truss", term: "a-truss" },
+    { label: "surette", term: "g-accroche" }
+  ],
+  "video-captation": [
+    { label: "Switch", term: "g-switch" },
+    { label: "Playback", term: "a-playback" },
+    { label: "Enregistrement", term: "a-enregistrement-iso" },
+    { label: "Streaming", term: "a-streaming" },
+    { label: "25p / 50i", term: "a-cadences" }
+  ],
+  "video-exposition": [
+    { label: "Ouverture", term: "g-ouverture" },
+    { label: "profondeur de champ", term: "a-profondeur-champ" },
+    { label: "Obturation", term: "g-obturation" },
+    { label: "Gain / ISO", term: "g-iso" },
+    { label: "zébra", term: "a-zebra" }
+  ],
+  "video-switch": [
+    { label: "PGM — programme", term: "a-pgm-pvw" },
+    { label: "PVW — prévisualisation", term: "a-pgm-pvw" },
+    { label: "Cut (net)", term: "a-transitions" },
+    { label: "Key (incrustation", term: "a-incrustation" },
+    { label: "Genlock", term: "a-genlock" }
+  ],
+  "video-scopes": [
+    { label: "100 IRE", term: "a-waveform" },
+    { label: "Waveform", term: "a-waveform" },
+    { label: "carte grise", term: "a-carte-grise" },
+    { label: "3200 K", term: "g-kelvin" },
+    { label: "Talkback", term: "g-talkback" }
+  ],
+  "video-ecran": [
+    { label: "Vidéoprojecteur", term: "a-videoprojecteur" },
+    { label: "facteur de lentille", term: "a-videoprojecteur" },
+    { label: "muaré", term: "a-muare" },
+    { label: "SDI : professionnel", term: "a-sdi" },
+    { label: "HDMI : courte", term: "a-hdmi" }
+  ],
+  "video-workflow": [
+    { label: "Règle 3-2-1", term: "a-regle-321" },
+    { label: "Codecs", term: "a-codec" },
+    { label: "ProRes", term: "a-codec" },
+    { label: "H.264", term: "a-codec" },
+    { label: "Streaming", term: "a-streaming" }
+  ],
+  "video-talkback": [
+    { label: "Feuille de conduite", term: "a-feuille-conduite" },
+    { label: "Canal A", term: "a-canaux-intercom" },
+    { label: "Canal B", term: "a-canaux-intercom" },
+    { label: "Canal C", term: "a-canaux-intercom" }
+  ]
+};

@@ -19,7 +19,8 @@ Chaque module contient des **fiches de cours illustrées** (schémas techniques 
 ## Fonctionnalités
 
 - Navigation par fiches avec suivi de complétion
-- **Sous-fiches de glossaire** : les notions clés de chaque fiche sont cliquables (soulignées) et ouvrent une fenêtre dédiée avec définition claire et schéma explicatif (48 sous-fiches au total, bouton retour)
+- **Sous-fiches de glossaire** : les notions clés de chaque fiche sont cliquables (soulignées) et ouvrent une fenêtre dédiée avec définition claire et schéma explicatif (141 sous-fiches au total, bouton retour)
+- **Schémas interactifs** : dans chaque fiche, les éléments du schéma sont cliquables (211 points d'explication) — chaque élément ouvre une sous-fiche avec définition et explication scientifique
 - Quiz à choix multiples avec corrigé détaillé
 - Progression sauvegardée localement (localStorage) — aucun compte, aucun serveur
 - Interface responsive (ordinateur, tablette, mobile)
