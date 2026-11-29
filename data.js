@@ -308,6 +308,7 @@ const MODULES = [
           "<b>XLR</b> : symétrique, pour micro et ligne. <b>Jack 6,35</b> : mono (asymétrique) ou stéréo (TRS symétrique). <b>RCA</b> : grand public, asymétrique.",
           "Attention : un <b>câble HP</b> n'est pas un câble micro ! Le câble HP a deux gros conducteurs sans blindage ; utilisé en micro, il génère ronflette et pertes.",
           "Le <b>Dante / AES67 / AVB</b> : transport du son sur réseau IP. Une console + scène numérique se connecte via un simple câble RJ45 ou fibre, remplaçant des multiboîtiers analogiques.",
+          "Le <b>MADI</b> : jusqu'à <b>64 canaux</b> dans un seul câble (BNC ou <b>fibre optique</b>) entre boîtier de scène et console — la liaison point à point historique, toujours très répandue.",
           "<b>Boîtier de scène numérique</b> : placé côté plateau, il convertit les micros en flux réseau vers la régie. Toujours tester chaque ligne (générateur de signal + micro de test).",
           "Bonne pratique : étiqueter les deux extrémités de chaque câble, tester les lignes avant la balance, garder un jeu de câbles de secours préparés."
         ]
