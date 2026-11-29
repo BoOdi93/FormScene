@@ -1548,3 +1548,385 @@ Object.assign(HOTSPOTS, {
     { label: "bandes visibles", term: "num-pwm" }
   ]
 });
+
+Object.assign(DIAGRAMS, {
+
+  "sec-cadre": {
+    caption: "Sécurité du spectacle : des responsabilités définies par le droit du travail et la réglementation des ERP",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="200" y="30" width="240" height="58" rx="8" fill="#1f2432" stroke="#ef4444" stroke-width="2"/>
+  <text x="320" y="54" text-anchor="middle" font-size="13" font-weight="bold" fill="#e8eaf0">Organisateur / Employeur</text>
+  <text x="320" y="74" text-anchor="middle" font-size="11" fill="#9aa2b5">obligation de sécurité</text>
+  <path d="M 320 88 L 320 108 M 125 108 L 515 108 M 125 108 L 125 128 M 320 108 L 320 128 M 515 108 L 515 128" stroke="#2a3040" stroke-width="1.5" fill="none"/>
+  <rect x="40" y="128" width="170" height="58" rx="8" fill="#181c26" stroke="#2a3040" stroke-width="1.5"/>
+  <text x="125" y="152" text-anchor="middle" font-size="12" fill="#e8eaf0">Coordinateur SPS</text>
+  <text x="125" y="172" text-anchor="middle" font-size="11" fill="#9aa2b5">coordination des travaux</text>
+  <rect x="235" y="128" width="170" height="58" rx="8" fill="#181c26" stroke="#2a3040" stroke-width="1.5"/>
+  <text x="320" y="152" text-anchor="middle" font-size="12" fill="#e8eaf0">Salarié / Intermittent</text>
+  <text x="320" y="172" text-anchor="middle" font-size="11" fill="#9aa2b5">droit de retrait</text>
+  <rect x="430" y="128" width="170" height="58" rx="8" fill="#181c26" stroke="#2a3040" stroke-width="1.5"/>
+  <text x="515" y="152" text-anchor="middle" font-size="12" fill="#e8eaf0">Commission de sécurité</text>
+  <text x="515" y="172" text-anchor="middle" font-size="11" fill="#9aa2b5">visite avant ouverture</text>
+  <rect x="130" y="225" width="170" height="58" rx="8" fill="#181c26" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="215" y="249" text-anchor="middle" font-size="12" fill="#e8eaf0">Mairie / Préfecture</text>
+  <text x="215" y="269" text-anchor="middle" font-size="11" fill="#9aa2b5">arrêtés, déclarations</text>
+  <rect x="340" y="225" width="170" height="58" rx="8" fill="#181c26" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="425" y="249" text-anchor="middle" font-size="12" fill="#e8eaf0">Inspection du travail</text>
+  <text x="425" y="269" text-anchor="middle" font-size="11" fill="#9aa2b5">contrôles, sanctions</text>
+  <text x="320" y="310" text-anchor="middle" font-size="11" fill="#9aa2b5">ERP : Établissement Recevant du Public — effectifs, issues, évacuation réglementées</text>
+</svg>`
+  },
+
+  "sec-duerp": {
+    caption: "La démarche de prévention : identifier, évaluer (gravité × probabilité), supprimer à la source, former",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="40" y="40" width="180" height="50" rx="8" fill="#181c26" stroke="#2a3040" stroke-width="1.5"/>
+  <text x="130" y="62" text-anchor="middle" font-size="12" fill="#e8eaf0">1. Identifier les risques</text>
+  <text x="130" y="80" text-anchor="middle" font-size="10" fill="#9aa2b5">par poste de travail</text>
+  <rect x="420" y="40" width="180" height="50" rx="8" fill="#181c26" stroke="#2a3040" stroke-width="1.5"/>
+  <text x="510" y="62" text-anchor="middle" font-size="12" fill="#e8eaf0">2. Évaluer</text>
+  <text x="510" y="80" text-anchor="middle" font-size="10" fill="#9aa2b5">gravité × probabilité</text>
+  <rect x="420" y="220" width="180" height="50" rx="8" fill="#181c26" stroke="#2a3040" stroke-width="1.5"/>
+  <text x="510" y="242" text-anchor="middle" font-size="12" fill="#e8eaf0">3. Supprimer / réduire</text>
+  <text x="510" y="260" text-anchor="middle" font-size="10" fill="#9aa2b5">à la source (collectif)</text>
+  <rect x="40" y="220" width="180" height="50" rx="8" fill="#181c26" stroke="#2a3040" stroke-width="1.5"/>
+  <text x="130" y="242" text-anchor="middle" font-size="12" fill="#e8eaf0">4. Former et informer</text>
+  <text x="130" y="260" text-anchor="middle" font-size="10" fill="#9aa2b5">consignes, EPI en dernier</text>
+  <rect x="230" y="120" width="180" height="70" rx="10" fill="#1f2432" stroke="#ef4444" stroke-width="2"/>
+  <text x="320" y="150" text-anchor="middle" font-size="14" font-weight="bold" fill="#ef4444">DUERP</text>
+  <text x="320" y="172" text-anchor="middle" font-size="11" fill="#9aa2b5">document unique</text>
+  <path d="M 220 65 L 420 65 M 510 90 L 510 220 M 420 245 L 220 245 M 130 220 L 130 90" stroke="#2a3040" stroke-width="1.5" fill="none"/>
+  <text x="320" y="305" text-anchor="middle" font-size="11" fill="#9aa2b5">Mis à jour au moins une fois par an et à chaque modification notable de poste</text>
+</svg>`
+  },
+
+  "sec-hauteur": {
+    caption: "Travail en hauteur : harnais + longe reliés à un vrai point d'ancrage — garde-corps et zones balisées",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <line x1="40" y1="70" x2="600" y2="70" stroke="#2a3040" stroke-width="3"/>
+  <line x1="40" y1="86" x2="600" y2="86" stroke="#2a3040" stroke-width="3"/>
+  <path d="M 60 86 L 90 70 L 120 86 L 150 70 L 180 86 L 210 70 L 240 86 L 270 70 L 300 86 L 330 70 L 360 86 L 390 70 L 420 86 L 450 70 L 480 86 L 510 70 L 540 86 L 570 70" stroke="#2a3040" stroke-width="1.5" fill="none"/>
+  <text x="320" y="50" text-anchor="middle" font-size="12" fill="#9aa2b5">Ligne de vie / poutre</text>
+  <circle cx="380" cy="78" r="6" fill="#22c55e"/>
+  <text x="380" y="106" text-anchor="middle" font-size="11" fill="#22c55e">Point d'ancrage</text>
+  <line x1="380" y1="78" x2="365" y2="150" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="402" y="122" text-anchor="start" font-size="11" fill="#f59e0b">Longe</text>
+  <circle cx="365" cy="162" r="9" fill="none" stroke="#e8eaf0" stroke-width="2"/>
+  <line x1="365" y1="171" x2="365" y2="215" stroke="#e8eaf0" stroke-width="2"/>
+  <line x1="352" y1="185" x2="378" y2="185" stroke="#e8eaf0" stroke-width="2"/>
+  <line x1="365" y1="215" x2="355" y2="245" stroke="#e8eaf0" stroke-width="2"/>
+  <line x1="365" y1="215" x2="375" y2="245" stroke="#e8eaf0" stroke-width="2"/>
+  <rect x="352" y="175" width="26" height="30" rx="4" fill="none" stroke="#ef4444" stroke-width="2"/>
+  <text x="335" y="195" text-anchor="end" font-size="11" fill="#ef4444">Harnais</text>
+  <rect x="60" y="150" width="140" height="8" fill="#1f2432" stroke="#2a3040" stroke-width="1.5"/>
+  <line x1="60" y1="150" x2="60" y2="120" stroke="#2a3040" stroke-width="2"/>
+  <line x1="195" y1="150" x2="195" y2="120" stroke="#2a3040" stroke-width="2"/>
+  <line x1="60" y1="120" x2="195" y2="120" stroke="#2a3040" stroke-width="2"/>
+  <text x="130" y="112" text-anchor="middle" font-size="11" fill="#9aa2b5">Garde-corps</text>
+  <text x="320" y="285" text-anchor="middle" font-size="12" fill="#e8eaf0">EPI vérifiés avant chaque montée — jamais d'ancrage improvisé</text>
+  <text x="320" y="305" text-anchor="middle" font-size="11" fill="#9aa2b5">Personne sous une charge suspendue — zone balisée, manœuvre à deux (opérateur + guetteur)</text>
+</svg>`
+  },
+
+  "sec-public": {
+    caption: "Salle événement : scène, fosse de sécurité, public sous jauge maximale, issues de secours dégagées",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="180" y="28" width="280" height="50" fill="#181c26" stroke="#2a3040" stroke-width="1.5"/>
+  <text x="320" y="58" text-anchor="middle" font-size="13" fill="#e8eaf0">Scène</text>
+  <rect x="180" y="88" width="280" height="28" fill="#1f2432" stroke="#f59e0b" stroke-width="2"/>
+  <text x="320" y="107" text-anchor="middle" font-size="11" fill="#f59e0b">Fosse (safety pit) + barrièrage</text>
+  <rect x="60" y="132" width="520" height="85" fill="#141824" stroke="#2a3040" stroke-width="1" stroke-dasharray="4 4"/>
+  <g fill="#38bdf8" opacity="0.75">
+    <circle cx="90" cy="150" r="3"/><circle cx="140" cy="150" r="3"/><circle cx="190" cy="150" r="3"/><circle cx="240" cy="150" r="3"/><circle cx="290" cy="150" r="3"/><circle cx="340" cy="150" r="3"/><circle cx="390" cy="150" r="3"/><circle cx="440" cy="150" r="3"/><circle cx="490" cy="150" r="3"/><circle cx="540" cy="150" r="3"/>
+    <circle cx="115" cy="175" r="3"/><circle cx="165" cy="175" r="3"/><circle cx="215" cy="175" r="3"/><circle cx="265" cy="175" r="3"/><circle cx="315" cy="175" r="3"/><circle cx="365" cy="175" r="3"/><circle cx="415" cy="175" r="3"/><circle cx="465" cy="175" r="3"/><circle cx="515" cy="175" r="3"/>
+    <circle cx="90" cy="200" r="3"/><circle cx="140" cy="200" r="3"/><circle cx="190" cy="200" r="3"/><circle cx="240" cy="200" r="3"/><circle cx="290" cy="200" r="3"/><circle cx="340" cy="200" r="3"/><circle cx="390" cy="200" r="3"/><circle cx="440" cy="200" r="3"/><circle cx="490" cy="200" r="3"/><circle cx="540" cy="200" r="3"/>
+  </g>
+  <text x="320" y="168" text-anchor="middle" font-size="12" fill="#e8eaf0">Public — jauge maximale admise</text>
+  <path d="M 240 232 L 110 258 M 400 232 L 530 258" stroke="#22c55e" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+  <text x="320" y="245" text-anchor="middle" font-size="11" fill="#22c55e">Sens d'évacuation fléché</text>
+  <rect x="40" y="266" width="110" height="24" rx="4" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="95" y="282" text-anchor="middle" font-size="11" fill="#22c55e">Sortie de secours</text>
+  <rect x="490" y="266" width="110" height="24" rx="4" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="545" y="282" text-anchor="middle" font-size="11" fill="#22c55e">Sortie de secours</text>
+  <text x="320" y="310" text-anchor="middle" font-size="11" fill="#9aa2b5">Issues dégagées en permanence, éclairage de secours testé, stewards face au public</text>
+</svg>`
+  },
+
+  "sec-urgence": {
+    caption: "Plan d'urgence : le réflexe Protéger → Alerter → Secourir, avec voie engin et point de rassemblement",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <text x="320" y="40" text-anchor="middle" font-size="13" fill="#e8eaf0">Le réflexe en cas d'accident</text>
+  <rect x="30" y="70" width="130" height="60" rx="8" fill="#181c26" stroke="#ef4444" stroke-width="2"/>
+  <text x="95" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#ef4444">1. Protéger</text>
+  <text x="95" y="115" text-anchor="middle" font-size="10" fill="#9aa2b5">couper, baliser</text>
+  <rect x="185" y="70" width="130" height="60" rx="8" fill="#181c26" stroke="#f59e0b" stroke-width="2"/>
+  <text x="250" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#f59e0b">2. Alerter</text>
+  <text x="250" y="115" text-anchor="middle" font-size="10" fill="#9aa2b5">SST — 15 / 18 / 112</text>
+  <rect x="340" y="70" width="130" height="60" rx="8" fill="#181c26" stroke="#38bdf8" stroke-width="2"/>
+  <text x="405" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#38bdf8">3. Secourir</text>
+  <text x="405" y="115" text-anchor="middle" font-size="10" fill="#9aa2b5">selon sa formation</text>
+  <rect x="495" y="70" width="130" height="60" rx="8" fill="#181c26" stroke="#22c55e" stroke-width="2"/>
+  <text x="560" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#22c55e">4. Évacuer</text>
+  <text x="560" y="115" text-anchor="middle" font-size="10" fill="#9aa2b5">sur ordre uniquement</text>
+  <path d="M 160 100 L 185 100 M 315 100 L 340 100 M 470 100 L 495 100" stroke="#2a3040" stroke-width="1.5" fill="none"/>
+  <rect x="40" y="190" width="250" height="55" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="165" y="213" text-anchor="middle" font-size="12" fill="#e8eaf0">Point de rassemblement</text>
+  <text x="165" y="232" text-anchor="middle" font-size="10" fill="#9aa2b5">compter personnel et artistes</text>
+  <rect x="350" y="190" width="250" height="55" rx="8" fill="#181c26" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="475" y="213" text-anchor="middle" font-size="12" fill="#e8eaf0">Voie engin</text>
+  <text x="475" y="232" text-anchor="middle" font-size="10" fill="#9aa2b5">accès pompiers toujours dégagé</text>
+  <text x="320" y="285" text-anchor="middle" font-size="11" fill="#9aa2b5">Plan d'urgence écrit : qui décide, qui annonce, qui appelle — répété avant l'ouverture</text>
+  <text x="320" y="305" text-anchor="middle" font-size="11" fill="#9aa2b5">SST visibles et joignables par radio — trousse de premiers soins et DAE identifiés par tous</text>
+</svg>`
+  },
+
+  "sec-pyro": {
+    caption: "Effets spéciaux : décors traités flamme (M1/M2), tir par un artificier habilité, zone surveillée",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="220" y="30" width="200" height="50" fill="#181c26" stroke="#2a3040" stroke-width="1.5"/>
+  <text x="320" y="60" text-anchor="middle" font-size="13" fill="#e8eaf0">Scène</text>
+  <circle cx="260" cy="82" r="5" fill="#f59e0b"/>
+  <circle cx="380" cy="82" r="5" fill="#f59e0b"/>
+  <text x="320" y="98" text-anchor="middle" font-size="11" fill="#f59e0b">Pyros</text>
+  <path d="M 195 130 A 125 60 0 0 0 445 130" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/>
+  <text x="320" y="152" text-anchor="middle" font-size="11" fill="#ef4444">Distance de sécurité calculée</text>
+  <rect x="40" y="175" width="170" height="55" rx="8" fill="#181c26" stroke="#ef4444" stroke-width="2"/>
+  <text x="125" y="198" text-anchor="middle" font-size="12" fill="#e8eaf0">Artificier habilité</text>
+  <text x="125" y="217" text-anchor="middle" font-size="10" fill="#9aa2b5">seul autorisé à tirer</text>
+  <rect x="235" y="175" width="170" height="55" rx="8" fill="#181c26" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="320" y="198" text-anchor="middle" font-size="12" fill="#e8eaf0">Cerbère</text>
+  <text x="320" y="217" text-anchor="middle" font-size="10" fill="#9aa2b5">surveille et bloque la zone</text>
+  <rect x="430" y="175" width="170" height="55" rx="8" fill="#181c26" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="515" y="198" text-anchor="middle" font-size="12" fill="#e8eaf0">Extincteurs prêts</text>
+  <text x="515" y="217" text-anchor="middle" font-size="10" fill="#9aa2b5">et décors coupe-feu</text>
+  <text x="320" y="280" text-anchor="middle" font-size="11" fill="#e8eaf0">Décors et tentures classés M1 / M2 (traitement flamme certifié)</text>
+  <text x="320" y="300" text-anchor="middle" font-size="11" fill="#9aa2b5">Essais répétés sans public — détection incendie gérée par procédure écrite avec l'exploitant</text>
+</svg>`
+  },
+
+  "sec-orga": {
+    caption: "Une journée d'événement : feuille de route, briefing sécurité le matin, handrail le soir",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <text x="320" y="40" text-anchor="middle" font-size="12" fill="#e8eaf0">Feuille de route : horaires, contacts, adresses, repères de la journée</text>
+  <line x1="40" y1="100" x2="600" y2="100" stroke="#2a3040" stroke-width="2"/>
+  <g fill="#1f2432" stroke="#38bdf8" stroke-width="2">
+    <circle cx="70" cy="100" r="8"/><circle cx="190" cy="100" r="8"/><circle cx="310" cy="100" r="8"/><circle cx="430" cy="100" r="8"/><circle cx="550" cy="100" r="8"/>
+  </g>
+  <text x="70" y="80" text-anchor="middle" font-size="10" fill="#9aa2b5">08 h</text>
+  <text x="190" y="80" text-anchor="middle" font-size="10" fill="#9aa2b5">12 h</text>
+  <text x="310" y="80" text-anchor="middle" font-size="10" fill="#9aa2b5">19 h</text>
+  <text x="430" y="80" text-anchor="middle" font-size="10" fill="#9aa2b5">20 h – 02 h</text>
+  <text x="550" y="80" text-anchor="middle" font-size="10" fill="#9aa2b5">03 h</text>
+  <text x="70" y="132" text-anchor="middle" font-size="11" fill="#e8eaf0">MONTAGE</text>
+  <text x="190" y="132" text-anchor="middle" font-size="11" fill="#e8eaf0">Répétitions</text>
+  <text x="310" y="132" text-anchor="middle" font-size="11" fill="#e8eaf0">OUVERTURE</text>
+  <text x="430" y="132" text-anchor="middle" font-size="11" fill="#e8eaf0">Spectacle</text>
+  <text x="550" y="132" text-anchor="middle" font-size="11" fill="#e8eaf0">DÉMONTAGE</text>
+  <rect x="40" y="185" width="270" height="55" rx="8" fill="#181c26" stroke="#ef4444" stroke-width="2"/>
+  <text x="175" y="208" text-anchor="middle" font-size="12" fill="#e8eaf0">Briefing sécurité</text>
+  <text x="175" y="227" text-anchor="middle" font-size="10" fill="#9aa2b5">chaque matin, avant le premier risque</text>
+  <rect x="330" y="185" width="270" height="55" rx="8" fill="#181c26" stroke="#38bdf8" stroke-width="2"/>
+  <text x="465" y="208" text-anchor="middle" font-size="12" fill="#e8eaf0">Handrail</text>
+  <text x="465" y="227" text-anchor="middle" font-size="10" fill="#9aa2b5">point de fin de journée : fait, reste, incidents</text>
+  <text x="320" y="285" text-anchor="middle" font-size="11" fill="#9aa2b5">Un référent sécurité nommé et joignable en permanence, avec un canal radio dédié</text>
+  <text x="320" y="305" text-anchor="middle" font-size="11" fill="#9aa2b5">Planning réaliste : pauses réelles, rotations, repos entre deux journées</text>
+</svg>`
+  },
+
+  "sec-sante": {
+    caption: "Santé du technicien : fatigue, TMS, audition et conditions de vie se gèrent comme la technique",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="40" y="40" width="270" height="62" rx="8" fill="#181c26" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="175" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#f59e0b">Fatigue</text>
+  <text x="175" y="85" text-anchor="middle" font-size="10" fill="#9aa2b5">repos minimum 11 h entre deux journées</text>
+  <rect x="330" y="40" width="270" height="62" rx="8" fill="#181c26" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="465" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#ef4444">TMS</text>
+  <text x="465" y="85" text-anchor="middle" font-size="10" fill="#9aa2b5">gestes et postures, aides mécaniques</text>
+  <rect x="40" y="125" width="270" height="62" rx="8" fill="#181c26" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="175" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#38bdf8">Audition</text>
+  <text x="175" y="170" text-anchor="middle" font-size="10" fill="#9aa2b5">protection devant la façade et les retours</text>
+  <rect x="330" y="125" width="270" height="62" rx="8" fill="#181c26" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="465" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#22c55e">Alcool / stupéfiants</text>
+  <text x="465" y="170" text-anchor="middle" font-size="10" fill="#9aa2b5">interdits pendant le travail</text>
+  <text x="320" y="235" text-anchor="middle" font-size="11" fill="#e8eaf0">Hydratation, repas chauds à horaires décalés, sanitaires et douches dès le montage</text>
+  <text x="320" y="257" text-anchor="middle" font-size="11" fill="#9aa2b5">Harcèlement : un référent désigné, une procédure connue de tous</text>
+  <text x="320" y="285" text-anchor="middle" font-size="11" fill="#9aa2b5">Le rythme festival (nuits enchaînées) se planifie : rotations sur les postes durs, jours off protégés</text>
+</svg>`
+  }
+
+});
+
+GLOSSAIRE.push(
+
+  {
+    id: "sec-erp", label: "ERP", scope: ["securite"], title: "ERP : Établissement Recevant du Public", figure: "sec-cadre",
+    definition: [
+      "Un <b>ERP</b> est tout bâtiment recevant du public : salle de concert, théâtre, chapiteau, festival en plein air (classé autrement). Chaque ERP a une <b>capacité maximale</b> calculée sur la surface et le nombre d'issues, affichée et opposable.",
+      "La réglementation impose : issues en nombre suffisant et <b>dégagées</b>, <b>éclairage de secours</b>, consignes d'évacuation affichées, moyens de secours (extincteurs, désenfumage), accessibilité. La <b>commission de sécurité</b> visite l'établissement avant ouverture et peut refuser l'accès du public.",
+      "Côté technique, ça change la vie de tous les jours : on ne bouche jamais une issue, même « 2 minutes », on ne surcharge pas une prise parce que c'est pratique, et chaque modification de structure ou de décors repasse par la sécurité."
+    ]
+  },
+  {
+    id: "sec-sps", label: "coordinateur SPS", scope: ["securite"], title: "Le coordinateur SPS", figure: "sec-cadre",
+    definition: [
+      "<b>SPS</b> = coordination Sécurité et Protection de la Santé. Quand plusieurs entreprises interviennent sur un même chantier (montage d'un festival : structure, électricité, son, lumière), un <b>coordinateur SPS</b> harmonise les plannings et les zones pour éviter que les risques se multiplient entre équipes.",
+      "Exemple typique : l'équipe structure démonte une toiture pendant que l'équipe lumière câble en dessous. Pris séparément, chaque travail est sécurisé ; ensemble, ils créent un risque de chute d'objets. Le coordinateur fait décaler, baliser ou séquencer.",
+      "Sur un événement, ce rôle est souvent tenu par le régisseur général ou le régisseur sécurité : c'est lui qui arbitre les conflits de planning « sécurogènes »."
+    ]
+  },
+  {
+    id: "sec-retrait", label: "droit de retrait", scope: ["securite"], title: "Le droit de retrait", figure: "sec-cadre",
+    definition: [
+      "Le <b>droit de retrait</b> (Code du travail) permet à tout salarié, y compris intermittent, de <b>cesser le travail</b> et de quitter son poste s'il a un <b>motif raisonnable</b> de penser qu'il existe un <b>danger grave et imminent</b> pour sa vie ou sa santé.",
+      "Conditions : le danger doit être réel (pas une simple gêne), et le retrait doit être <b>signalé</b> à l'employeur ou au chef d'équipe. Aucune sanction ni retenue de salaire ne peut en découler si le motif est légitime.",
+      "Exemples scène : structure dont on constate qu'un collier n'est pas serré au-dessus d'un public en cours d'installation, armoire électrique dont le différentiel déclenche en boucle, tempête annoncée sur un chapiteau. Le retrait n'est pas un caprice : c'est un droit qui a déjà sauvé des vies."
+    ]
+  },
+  {
+    id: "sec-duerp", label: "DUERP", scope: ["securite"], title: "Le DUERP (document unique)", figure: "sec-duerp",
+    definition: [
+      "Le <b>DUERP</b> (Document Unique d'Évaluation des Risques Professionnels) est <b>obligatoire pour tout employeur</b>, même un seul salarié. Il recense, poste par poste, les risques professionnels et les mesures de prévention engagées.",
+      "Sa valeur n'est pas administrative mais vivante : il sert de feuille de route de prévention. Il se met à jour <b>au moins une fois par an</b>, et à chaque modification notable (nouvelle scène, nouveau matériel, nouvel accident).",
+      "Pour un événement ponctuel, l'évaluation des risques se décline en <b>plan de prévention</b> avec les entreprises extérieures : qui fait quoi, quels risques croisés, quelles interdictions. Sans lui, en cas d'accident, la responsabilité de l'organisateur est directement engagée."
+    ]
+  },
+  {
+    id: "sec-epi", label: "EPI", scope: ["securite"], title: "Les EPI (équipements de protection individuelle)", figure: "sec-hauteur",
+    definition: [
+      "Un <b>EPI</b> protège une personne (harnais, casque, gants isolants, lunettes, protection auditive) par opposition aux protections <b>collectives</b> (garde-corps, filets, capots, écrans) qui protègent tout le monde sans action individuelle.",
+      "La <b>hiérarchie de prévention</b> impose l'ordre : supprimer le risque, réduire à la source (collectif), organiser le travail, et <b>seulement en dernier recours</b> l'EPI. Pourquoi ? Un collectif protège même celui qui est fatigué ou distrait ; un EPI dépend de la personne, à chaque instant.",
+      "Les EPI de hauteur (harnais, longes, connecteurs) sont des équipements contrôlés : <b>vérification périodique obligatoire</b>, date marquée, entretien, retrait du service après une chute. Un harnais qui a arrêté une chute ne se réutilise jamais."
+    ]
+  },
+  {
+    id: "sec-jauge", label: "jauge", scope: ["securite"], title: "La jauge et le placement du public", figure: "sec-public",
+    definition: [
+      "La <b>jauge</b> est le nombre maximal de personnes admises simultanément : elle découle de l'arrêté ERP (surface, nombre et largeur d'issues) et se respecte à l'entrée, par comptage en temps réel.",
+      "Tout le dispositif de sécurité se dimensionne sur la jauge : nombre de stewards, largeur des évacuations, moyens de secours. Surdimensionner la jauge « parce que ça vend bien » met en danger tout le monde et engage pénalement l'organisateur.",
+      "Devant la scène, la <b>fosse</b> (safety pit) surélevée et le <b>barrièrage</b> à T-bar créent un espace de travail pour les stewards : extraire un spectateur en difficulté, raffermir la première ligne, évacuer sans traverser la foule compacte."
+    ]
+  },
+  {
+    id: "sec-plan-urgence", label: "plan d'urgence", scope: ["securite"], title: "Le plan d'urgence du spectacle", figure: "sec-urgence",
+    definition: [
+      "Le <b>plan d'urgence</b> est un document court qui répond à une seule question : quand ça tourne mal, <b>qui fait quoi</b> ? Qui décide d'interrompre, qui annonce au public, qui appelle les secours, qui les accueille à la voie engin, qui s'occupe des artistes, qui gère le comptage au point de rassemblement.",
+      "Il s'écrit <b>avant</b> l'événement, se communique en <b>briefing</b> et se répète (même verbalement). En situation réelle, personne ne lit un plan : il faut des réflexes déjà travaillés.",
+      "Il contient les éléments d'alerte : adresse exacte du site, point d'entrée des secours (voie engin), téléphone du responsable sur place, procédure de <b>show stop</b> (qui a le pouvoir d'arrêter le show : c'est une décision préparée, jamais improvisée)."
+    ]
+  },
+  {
+    id: "sec-sst", label: "SST", scope: ["securite"], title: "Le SST (sauveteur secouriste du travail)", figure: "sec-urgence",
+    definition: [
+      "Le <b>SST</b> est un salarié formé (2 jours initiaux, recyclage 6 h) aux premiers secours en entreprise : protéger, examiner, alerter, secourir. Dans le spectacle, il y a des SST sur chaque événement — c'est souvent l'un des techniciens.",
+      "Le réflexe SST suit l'ordre <b>Protéger → Alerter → Secourir</b> : on ne touche pas à une victime avant d'avoir supprimé le danger (tension, circulation, chute d'objets), et on n'improvise pas l'alerte : adresse précise, nature, nombre de victimes.",
+      "Savoir où sont la <b>trousse de premiers soins</b> et le <b>DAE</b> (défibrillateur automatisé externe) fait partie du briefing : dans une crise, on ne cherche pas, on sait."
+    ]
+  },
+  {
+    id: "sec-flamme", label: "flamme", scope: ["securite"], title: "Flamme, pyrotechnie et artificiers", figure: "sec-pyro",
+    definition: [
+      "Tout ce qui peut brûler dans un spectacle est classé selon sa <b>réaction au feu</b> : décors, tentures, toiles doivent être <b>M1/M2</b> (respectivement incombustible / difficilement inflammable), avec certificat ou attestation de <b>traitement flamme</b>. C'est la première chose que regarde la commission de sécurité.",
+      "La <b>pyrotechnie</b> (gerbes, mines, poudres) est réservée à un <b>artificier habilité</b> : certification, déclaration préfectorale, plan de tir, distances de sécurité calculées, stockage réglementé. Aucune improvisation : chaque effet est tiré selon un protocole répété sans public.",
+      "Pendant les tirs : un <b>cerbère</b> par zone (personne n'y entre), extincteurs adaptés, et une procédure de coupure générale répétée avec la régie. Même logique pour les machines à flamme et les fluides de fumée : fiches techniques, ventilation, information du personnel."
+    ]
+  },
+  {
+    id: "sec-fdr", label: "feuille de route", scope: ["securite"], title: "La feuille de route (road map)", figure: "sec-orga",
+    definition: [
+      "La <b>feuille de route</b> est le document de référence d'une journée ou d'un événement : horaires (montage, répétitions, ouverture, spectacle, démontage), adresses, contacts (technique, sécurité, artistes, secours), repères d'accès, plans.",
+      "Son intérêt sécurité : chacun sait <b>qui appeler</b> pour chaque problème, où est le point de premiers soins, quel canal radio utiliser. Les informations qui circulent uniquement à l'oral se perdent au changement d'équipe.",
+      "Elle s'accompagne de deux rituels : le <b>briefing sécurité</b> du matin (risques du jour, zone de soins, point de rassemblement) et le <b>handrail</b> du soir (ce qui a été fait, ce qui reste, les incidents). C'est la mémoire opérationnelle du événement."
+    ]
+  },
+  {
+    id: "sec-fatigue", label: "fatigue", scope: ["securite"], title: "Fatigue et rythmes de travail", figure: "sec-sante",
+    definition: [
+      "La <b>fatigue</b> est le premier facteur d'accident du technicien de scène : vigilance réduite, jugement altéré, gestes moins précis — exactement les effets de l'alcool, mais socialement acceptés.",
+      "Le cadre : <b>11 h de repos minimum</b> entre deux prises de poste, durées maximales de travail, pauses. En festival, les nuits enchaînées se planifient : rotations sur les postes durs, jours off protégés, aménagement des retours de soirée.",
+      "L'accumulation (une semaine de montage 14 h/nuit) se gère comme un risque à part entière : c'est au planning d'intégrer le repos, pas au individu de « tenir ». Un montage qui finit à 4 h prépare un accident à 9 h."
+    ]
+  },
+  {
+    id: "sec-tms", label: "TMS", scope: ["securite"], title: "Les TMS chez les techniciens de scène", figure: "sec-sante",
+    definition: [
+      "Les <b>TMS</b> (troubles musculo-squelettiques) atteignent dos, épaules, poignets : ce sont les lésions des gestes répétés, des postures forcées et des port de charges — le quotidien du port de fly-cases, de la perche et du roulage de câbles.",
+      "Les réponses efficaces : <b>gestes et postures</b> (dos droit, charge près du corps, ne pas pivoter le buste en portant), <b>aides mécaniques</b> (rampes, chariots, vérins) au-delà d'environ 25 kg, <b>rotation des tâches</b> et réglage des postes de régie (hauteur d'écran, chaise, distance).",
+      "Un TMS s'installe en mois sans alerte initiale : la prévention se joue dans les détails quotidiens, pas dans les grands principes."
+    ]
+  },
+  {
+    id: "sec-audition", label: "audition", scope: ["securite"], title: "L'audition du technicien : une ressource non renouvelable", figure: "sec-sante",
+    definition: [
+      "La perte auditive due au bruit est <b>irréversible</b> : les cellules cochléaires détruites ne repoussent pas. Un concert dépasse régulièrement 100 dB SPL au fauteuil — à ce niveau, les seuils de danger sont atteints en minutes.",
+      "Réflexes : <b>protections auditives</b> (bouchons filtrants, qui atténuent sans étouffer) devant la façade, en retours, et pendant les balances longues ; s'éloigner des sources pendant les essais ; respecter les pauses auditives.",
+      "La réglementation impose à l'exploitant des limites de niveau sonore et des obligations de prévention (limiteurs, information du public). Le technicien, lui, cumule les heures d'exposition : sa protection est un geste professionnel, pas une faiblesse."
+    ]
+  }
+
+);
+
+Object.assign(HOTSPOTS, {
+
+  "sec-cadre": [
+    { label: "Organisateur / Employeur", term: "sec-erp" },
+    { label: "obligation de sécurité", term: "sec-erp" },
+    { label: "Coordinateur SPS", term: "sec-sps" },
+    { label: "droit de retrait", term: "sec-retrait" },
+    { label: "Commission de sécurité", term: "sec-erp" },
+    { label: "visite avant ouverture", term: "sec-erp" },
+    { label: "Mairie / Préfecture", term: "sec-erp" },
+    { label: "Inspection du travail", term: "sec-erp" }
+  ],
+  "sec-duerp": [
+    { label: "DUERP", term: "sec-duerp" },
+    { label: "document unique", term: "sec-duerp" },
+    { label: "Identifier les risques", term: "sec-duerp" },
+    { label: "gravité × probabilité", term: "sec-duerp" },
+    { label: "à la source (collectif)", term: "sec-duerp" },
+    { label: "EPI en dernier", term: "sec-epi" }
+  ],
+  "sec-hauteur": [
+    { label: "Ligne de vie", term: "sec-epi" },
+    { label: "Point d'ancrage", term: "sec-epi" },
+    { label: "Longe", term: "sec-epi" },
+    { label: "Harnais", term: "sec-epi" },
+    { label: "Garde-corps", term: "sec-epi" },
+    { label: "EPI vérifiés", term: "sec-epi" }
+  ],
+  "sec-public": [
+    { label: "Fosse (safety pit) + barrièrage", term: "sec-jauge" },
+    { label: "jauge maximale admise", term: "sec-jauge" },
+    { label: "Sens d'évacuation fléché", term: "sec-plan-urgence" },
+    { label: "Sortie de secours", term: "sec-erp" }
+  ],
+  "sec-urgence": [
+    { label: "1. Protéger", term: "sec-sst" },
+    { label: "2. Alerter", term: "sec-sst" },
+    { label: "3. Secourir", term: "sec-sst" },
+    { label: "SST — 15 / 18 / 112", term: "sec-sst" },
+    { label: "Point de rassemblement", term: "sec-plan-urgence" },
+    { label: "Voie engin", term: "sec-plan-urgence" },
+    { label: "Plan d'urgence écrit", term: "sec-plan-urgence" }
+  ],
+  "sec-pyro": [
+    { label: "Distance de sécurité calculée", term: "sec-flamme" },
+    { label: "Artificier habilité", term: "sec-flamme" },
+    { label: "Cerbère", term: "sec-flamme" },
+    { label: "Extincteurs prêts", term: "sec-flamme" },
+    { label: "M1 / M2", term: "sec-flamme" }
+  ],
+  "sec-orga": [
+    { label: "Feuille de route", term: "sec-fdr" },
+    { label: "Briefing sécurité", term: "sec-fdr" },
+    { label: "Handrail", term: "sec-fdr" },
+    { label: "référent sécurité", term: "sec-fdr" }
+  ],
+  "sec-sante": [
+    { label: "Fatigue", term: "sec-fatigue" },
+    { label: "repos minimum 11 h", term: "sec-fatigue" },
+    { label: "TMS", term: "sec-tms" },
+    { label: "gestes et postures", term: "sec-tms" },
+    { label: "Audition", term: "sec-audition" }
+  ]
+
+});
