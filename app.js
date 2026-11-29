@@ -1,0 +1,304 @@
+/* =====================================================================
+   Formascène — Logique applicative (SPA sans dépendance)
+   ===================================================================== */
+
+const STORE_KEY = "formascene-progress-v1";
+
+let state = {
+  view: "home",
+  moduleId: null,
+  lessonIndex: 0,
+  quizIndex: 0,
+  quizScore: 0,
+  quizAnswers: [],
+  lastResult: null
+};
+
+/* ------------------------- Progression ------------------------- */
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) { /* stockage indisponible */ }
+  return { completedLessons: {}, quizResults: {} };
+}
+
+let progress = loadProgress();
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(progress));
+  } catch (e) { /* ignorer */ }
+}
+
+function lessonKey(moduleId, index) {
+  return moduleId + "#" + index;
+}
+
+function moduleCompletedLessons(mod) {
+  return mod.lessons.filter((_, i) => progress.completedLessons[lessonKey(mod.id, i)]).length;
+}
+
+function moduleScore(mod) {
+  const r = progress.quizResults[mod.id];
+  return r ? Math.round((r.score / r.total) * 100) : null;
+}
+
+function moduleProgress(mod) {
+  const lessons = moduleCompletedLessons(mod);
+  const quiz = progress.quizResults[mod.id];
+  const lessonPart = lessons / mod.lessons.length;
+  const quizPart = quiz ? 1 : 0;
+  return Math.round(((lessonPart + quizPart) / 2) * 100);
+}
+
+function globalProgress() {
+  const total = MODULES.reduce((s, m) => s + moduleProgress(m), 0);
+  return Math.round(total / MODULES.length);
+}
+
+/* ------------------------- Navigation ------------------------- */
+
+function go(view, moduleId, index) {
+  state.view = view;
+  state.moduleId = moduleId || null;
+  if (view === "lesson") state.lessonIndex = index || 0;
+  if (view === "quiz") {
+    state.quizIndex = 0;
+    state.quizScore = 0;
+    state.quizAnswers = [];
+    state.lastResult = null;
+  }
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+/* ------------------------- Rendu ------------------------- */
+
+function render() {
+  const app = document.getElementById("app");
+  if (state.view === "home") app.innerHTML = renderHome();
+  else if (state.view === "module") app.innerHTML = renderModule(getModule());
+  else if (state.view === "lesson") app.innerHTML = renderLesson(getModule());
+  else if (state.view === "quiz") app.innerHTML = renderQuiz(getModule());
+  else if (state.view === "result") app.innerHTML = renderResult(getModule());
+  bindEvents();
+}
+
+function getModule() {
+  return MODULES.find(m => m.id === state.moduleId);
+}
+
+function renderHome() {
+  const pct = globalProgress();
+  const cards = MODULES.map(m => {
+    const p = moduleProgress(m);
+    const done = moduleCompletedLessons(m);
+    const score = moduleScore(m);
+    return `
+      <article class="module-card" style="--accent:${m.color}" data-action="open-module" data-module="${m.id}">
+        <div class="module-icon">${m.icon}</div>
+        <h2>${m.title}</h2>
+        <p class="module-subtitle">${m.subtitle}</p>
+        <div class="module-stats">
+          <span>📄 ${m.lessons.length} fiches</span>
+          <span>✅ ${done}/${m.lessons.length} terminées</span>
+          ${score !== null ? `<span>🎯 Quiz : ${score}%</span>` : `<span>🎯 Quiz : à faire</span>`}
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div>
+      </article>
+    `;
+  }).join("");
+
+  return `
+    <section class="hero">
+      <h1>Formascène</h1>
+      <p class="hero-tagline">Formation des techniciens de scène — électricité, son, lumière, vidéo &amp; audiovisuel</p>
+      <div class="hero-progress">
+        <div class="progress-track large"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <span class="hero-progress-label">Progression globale : <b>${pct}%</b></span>
+      </div>
+    </section>
+    <section class="module-grid">${cards}</section>
+    <section class="safety-note">
+      ⚠️ <b>Rappel sécurité :</b> cette formation est un support pédagogique. Sur le terrain, suivez toujours
+      les consignes du régisseur général et la réglementation en vigueur (consignation, EPI, habilitations).
+    </section>
+  `;
+}
+
+function renderModule(mod) {
+  const lessons = mod.lessons.map((l, i) => {
+    const done = !!progress.completedLessons[lessonKey(mod.id, i)];
+    return `
+      <li class="lesson-item ${done ? "done" : ""}" data-action="open-lesson" data-module="${mod.id}" data-index="${i}">
+        <span class="lesson-check">${done ? "✔" : i + 1}</span>
+        <span class="lesson-title">${l.title}</span>
+        <span class="lesson-arrow">→</span>
+      </li>
+    `;
+  }).join("");
+
+  const score = moduleScore(mod);
+  return `
+    <button class="back-btn" data-action="home">← Accueil</button>
+    <header class="module-header" style="--accent:${mod.color}">
+      <span class="module-icon small">${mod.icon}</span>
+      <div>
+        <h1>${mod.title}</h1>
+        <p>${mod.subtitle}</p>
+      </div>
+    </header>
+    <ol class="lesson-list">${lessons}</ol>
+    <div class="quiz-cta">
+      <h3>Quiz de validation</h3>
+      <p>${mod.quiz.length} questions. Score minimum conseillé : 75 %.</p>
+      ${score !== null ? `<p class="quiz-score-last">Dernier score : <b>${score}%</b> (${progress.quizResults[mod.id].score}/${progress.quizResults[mod.id].total})</p>` : ""}
+      <button class="btn primary" data-action="start-quiz" data-module="${mod.id}">Lancer le quiz</button>
+    </div>
+  `;
+}
+
+function renderLesson(mod) {
+  const i = state.lessonIndex;
+  const lesson = mod.lessons[i];
+  const total = mod.lessons.length;
+  const isLast = i === total - 1;
+
+  return `
+    <button class="back-btn" data-action="open-module" data-module="${mod.id}">← ${mod.title}</button>
+    <header class="lesson-header" style="--accent:${mod.color}">
+      <span class="lesson-counter">Fiche ${i + 1} / ${total}</span>
+      <h1>${lesson.title}</h1>
+    </header>
+    <div class="lesson-body">
+      ${lesson.body.map(p => `<p>${p}</p>`).join("")}
+    </div>
+    <div class="lesson-nav">
+      ${i > 0 ? `<button class="btn" data-action="prev-lesson">← Fiche précédente</button>` : "<span></span>"}
+      ${!isLast
+        ? `<button class="btn primary" data-action="next-lesson">Fiche suivante →</button>`
+        : `<button class="btn primary" data-action="start-quiz">Quiz du module →</button>`}
+    </div>
+  `;
+}
+
+function renderQuiz(mod) {
+  const q = mod.quiz[state.quizIndex];
+  const total = mod.quiz.length;
+  const chosen = state.quizAnswers[state.quizIndex];
+
+  return `
+    <button class="back-btn" data-action="open-module" data-module="${mod.id}">← Quitter le quiz</button>
+    <header class="quiz-header" style="--accent:${mod.color}">
+      <span class="lesson-counter">Question ${state.quizIndex + 1} / ${total}</span>
+      <div class="progress-track"><div class="progress-fill" style="width:${(state.quizIndex / total) * 100}%"></div></div>
+    </header>
+    <div class="quiz-question">
+      <h2>${q.q}</h2>
+      <div class="quiz-choices">
+        ${q.choices.map((c, ci) => `
+          <button class="choice ${chosen === ci ? "selected" : ""}" data-action="answer" data-choice="${ci}">${c}</button>
+        `).join("")}
+      </div>
+    </div>
+    ${chosen !== undefined ? `
+      <div class="quiz-footer">
+        <button class="btn primary" data-action="next-question">
+          ${state.quizIndex === total - 1 ? "Voir mon résultat" : "Question suivante →"}
+        </button>
+      </div>
+    ` : ""}
+  `;
+}
+
+function renderResult(mod) {
+  const r = state.lastResult;
+  const pct = Math.round((r.score / r.total) * 100);
+  const passed = pct >= 75;
+
+  return `
+    <button class="back-btn" data-action="open-module" data-module="${mod.id}">← ${mod.title}</button>
+    <div class="result-card ${passed ? "pass" : "fail"}" style="--accent:${mod.color}">
+      <div class="result-emoji">${passed ? "🎉" : "📚"}</div>
+      <h1>${passed ? "Module validé !" : "À retravailler"}</h1>
+      <p class="result-score">Score : <b>${r.score} / ${r.total}</b> (${pct} %)</p>
+      <p class="result-msg">${passed
+        ? "Vous maîtrisez les fondamentaux de ce module. Passez au suivant !"
+        : "Relisez les fiches ci-dessous, puis retentez le quiz."}</p>
+      <div class="result-details">
+        ${r.detail.map((d, i) => `
+          <div class="result-line ${d.ok ? "ok" : "ko"}">
+            <span class="result-mark">${d.ok ? "✔" : "✘"}</span>
+            <span>${mod.quiz[i].q}</span>
+          </div>
+        `).join("")}
+      </div>
+      <div class="lesson-nav">
+        <button class="btn" data-action="open-module">Revoir les fiches</button>
+        <button class="btn primary" data-action="retry-quiz">Refaire le quiz</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ------------------------- Événements ------------------------- */
+
+function bindEvents() {
+  document.querySelectorAll("[data-action]").forEach(el => {
+    el.addEventListener("click", e => {
+      const action = el.dataset.action;
+      const mod = el.dataset.module ? getModule() : null;
+
+      if (action === "home") go("home");
+      else if (action === "open-module") go("module", el.dataset.module);
+      else if (action === "open-lesson") go("lesson", el.dataset.module, parseInt(el.dataset.index, 10));
+      else if (action === "prev-lesson") { state.lessonIndex--; render(); window.scrollTo({ top: 0 }); }
+      else if (action === "next-lesson") {
+        markLessonDone();
+        state.lessonIndex++;
+        render();
+        window.scrollTo({ top: 0 });
+      }
+      else if (action === "start-quiz") {
+        if (state.view === "lesson") markLessonDone();
+        go("quiz", state.moduleId);
+      }
+      else if (action === "answer") {
+        state.quizAnswers[state.quizIndex] = parseInt(el.dataset.choice, 10);
+        render();
+      }
+      else if (action === "next-question") {
+        const correct = mod.quiz[state.quizIndex].answer;
+        if (state.quizAnswers[state.quizIndex] === correct) state.quizScore++;
+        if (state.quizIndex === mod.quiz.length - 1) finishQuiz(mod);
+        else { state.quizIndex++; render(); window.scrollTo({ top: 0 }); }
+      }
+      else if (action === "retry-quiz") go("quiz", state.moduleId);
+    });
+  });
+}
+
+function markLessonDone() {
+  const mod = getModule();
+  progress.completedLessons[lessonKey(mod.id, state.lessonIndex)] = true;
+  saveProgress();
+}
+
+function finishQuiz(mod) {
+  const detail = mod.quiz.map((q, i) => ({
+    ok: state.quizAnswers[i] === q.answer
+  }));
+  state.lastResult = { score: state.quizScore, total: mod.quiz.length, detail };
+  const previous = progress.quizResults[mod.id];
+  if (!previous || state.quizScore > previous.score) {
+    progress.quizResults[mod.id] = { score: state.quizScore, total: mod.quiz.length };
+    saveProgress();
+  }
+  state.view = "result";
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+document.addEventListener("DOMContentLoaded", render);
