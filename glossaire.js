@@ -594,6 +594,26 @@ const GLOSSAIRE = [
     ]
   },
   {
+    id: "g-eqdyn", label: "EQ dynamique", aliases: ["EQ dynamiques"], scope: ["son"], title: "L'EQ dynamique", figure: "g-eqdyn",
+    definition: [
+      "Un <b>EQ dynamique</b> combine un EQ paramétrique et un compresseur : la bande choisie (fréquence + Q) n'est atténuée <b>que lorsque son énergie dépasse un seuil</b>.",
+      "En dessous du seuil, la courbe reste neutre — le signal garde son timbre d'origine. Dès que la fréquence fautive devient trop présente, l'atténuation s'applique, proportionnelle au dépassement (comme un ratio).",
+      "Intérêt live : corriger une résonance ou un larsen <b>uniquement quand il apparaît</b>, sans ternir le son le reste du temps — un EQ classique creuse en permanence, même quand ce n'est pas utile.",
+      "Réglages typiques : fréquence, Q (largeur), seuil, ratio, attaque / relâchement — les paramètres d'un EQ paramétrique et d'un compresseur réunis sur chaque bande.",
+      "Usages courants : dompter une résonance de caisse claire qui n'apparaît que sur les coups forts, contrôler la sibilance (de-esser = EQ dynamique dédié), apprivoiser un micro qui larsène par moments."
+    ]
+  },
+  {
+    id: "g-q", label: "Q", scope: ["son"], title: "Le Q (facteur de qualité)", figure: "g-q",
+    definition: [
+      "Le <b>Q</b> (facteur de qualité) décrit la <b>largeur</b> de la bande affectée par un filtre ou une bande d'EQ : Q élevé = bande <b>étroite</b> et chirurgicale, Q faible = bande <b>large</b> et musicale.",
+      "Lien mathématique : Q = f₀ / Δf (fréquence centrale divisée par la largeur de bande). Exemple : filtre centré à 1 kHz avec Q = 4 → bande d'environ 250 Hz ; Q = 1 → bande d'environ 1 kHz.",
+      "En pratique : Q étroit (4 à 8) pour retirer une résonance précise ou une fréquence qui larsène sans toucher le reste du spectre ; Q large (0,7 à 1,5) pour modeler le ton général d'une voix ou d'un bus.",
+      "L'atténuation appliquée peut être identique : deux courbes avec le même creux mais des Q différents n'enlèvent pas la même quantité de signal au total — le Q change la largeur, pas la profondeur.",
+      "Piège : un Q trop étroit avec une forte atténuation sonne artificiel (« phasé »). Méthode : commencer avec un Q large, remonter le niveau pour bien entendre la fréquence fautive, affiner le Q, puis redescendre."
+    ]
+  },
+  {
     id: "g-compresseur", label: "compression", aliases: ["compresseur"], scope: ["son"], title: "Compresseur / dynamique", figure: "g-compresseur",
     definition: [
       "Le <b>compresseur</b> réduit automatiquement le niveau d'un signal <b>au-dessus d'un seuil</b> : il diminue l'écart entre les passages faibles et forts (la <b>dynamique</b>).",
@@ -2429,3 +2449,54 @@ GLOSSAIRE.push(
   }
 
 );
+
+/* ---------------- Sous-fiches : EQ dynamique et Q ---------------- */
+
+Object.assign(DIAGRAMS, {
+
+  "g-eqdyn": {
+    caption: "EQ dynamique : un EQ paramétrique dont le creux ne s'applique qu'au-dessus d'un seuil",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="40" y="40" width="270" height="200" rx="10" fill="none" stroke="#2a3040"/>
+  <text x="60" y="34" font-size="13" font-weight="bold" fill="#e8eaf0">Énergie de la fréquence fautive</text>
+  <line x1="60" y1="140" x2="290" y2="140" stroke="#ef4444" stroke-dasharray="4 3"/>
+  <text x="60" y="132" font-size="11" fill="#ef4444">seuil</text>
+  <path d="M60 200 L75 130 L90 200 L105 100 L120 200 L135 160 L150 100 L165 200 L180 170 L195 190 L210 185 L225 195 L240 190 L260 195 L290 192" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="75" cy="130" r="4" fill="#ef4444"/>
+  <circle cx="105" cy="100" r="4" fill="#ef4444"/>
+  <circle cx="150" cy="100" r="4" fill="#ef4444"/>
+  <text x="60" y="262" font-size="11.5" fill="#9aa2b5">• Crête &gt; seuil : atténuation appliquée</text>
+  <text x="60" y="280" font-size="11.5" fill="#9aa2b5">• Sinon : aucun traitement, timbre intact</text>
+  <rect x="330" y="40" width="270" height="200" rx="10" fill="none" stroke="#2a3040"/>
+  <text x="350" y="34" font-size="13" font-weight="bold" fill="#e8eaf0">Bande ciblée : creux variable</text>
+  <line x1="350" y1="140" x2="580" y2="140" stroke="#2a3040" stroke-dasharray="4 3"/>
+  <path d="M350 130 h230" fill="none" stroke="#9aa2b5" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M350 130 q60 -5 90 -8 q15 55 30 0 q20 12 110 8" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <text x="350" y="170" font-size="11" fill="#9aa2b5">neutre sous le seuil</text>
+  <text x="470" y="180" font-size="11" fill="#f59e0b">creux appliqué</text>
+  <text x="350" y="262" font-size="11.5" fill="#9aa2b5">• Crête &gt; seuil : le creux s'applique</text>
+  <text x="350" y="280" font-size="11.5" fill="#9aa2b5">• Sinon : courbe neutre</text>
+  <text x="320" y="300" text-anchor="middle" font-size="12.5" fill="#f59e0b">L'EQ dynamique ne corrige que quand la fréquence fautive dépasse le seuil</text>
+</svg>`
+  },
+
+  "g-q": {
+    caption: "Le Q règle la largeur de la bande corrigée : Q élevé = bande étroite, Q faible = bande large",
+    svg: `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="40" y="40" width="560" height="200" rx="10" fill="none" stroke="#2a3040"/>
+  <text x="60" y="34" font-size="13" font-weight="bold" fill="#e8eaf0">Même atténuation, largeur différente</text>
+  <line x1="70" y1="180" x2="570" y2="180" stroke="#2a3040" stroke-dasharray="4 3"/>
+  <line x1="320" y1="90" x2="320" y2="190" stroke="#2a3040" stroke-dasharray="4 3"/>
+  <text x="320" y="80" text-anchor="middle" font-size="11" fill="#9aa2b5">f₀</text>
+  <path d="M110 180 q210 -120 420 0" fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <path d="M250 180 q70 -110 140 0" fill="none" stroke="#ef4444" stroke-width="3"/>
+  <text x="90" y="105" font-size="11.5" fill="#38bdf8">Q faible (≈ 1) : bande large</text>
+  <text x="390" y="105" font-size="11.5" fill="#ef4444">Q élevé (≈ 8) : bande étroite</text>
+  <text x="70" y="62" font-size="11" fill="#9aa2b5">↑ niveau</text>
+  <text x="570" y="200" text-anchor="end" font-size="11" fill="#9aa2b5">fréquence →</text>
+  <text x="320" y="262" text-anchor="middle" font-size="12.5" fill="#e8eaf0">Q = f₀ / Δf (fréquence centrale ÷ largeur de bande)</text>
+  <text x="320" y="284" text-anchor="middle" font-size="11.5" fill="#9aa2b5">Même creux appliqué : seule la largeur de la bande change</text>
+</svg>`
+  }
+
+});

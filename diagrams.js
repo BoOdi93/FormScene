@@ -418,7 +418,8 @@ Object.assign(DIAGRAMS, {
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
   <rect x="40" y="40" width="270" height="200" rx="10" fill="none" stroke="#2a3040"/>
   <line x1="60" y1="140" x2="290" y2="140" stroke="#2a3040" stroke-dasharray="4 3"/>
-  <path d="M60 130 q60 -4 90 -10 q20 -50 30 0 q20 12 110 8" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <path d="M60 130 q60 -4 90 -8 q15 60 30 0 q20 12 110 8" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <text x="150" y="182" font-size="11" fill="#f59e0b">creux : on atténue</text>
   <text x="60" y="34" font-size="13" font-weight="bold" fill="#e8eaf0">EQ : creuser la fréquence fautive</text>
   <text x="60" y="250" font-size="12" fill="#9aa2b5">• Graves : 20–250 Hz</text>
   <text x="60" y="268" font-size="12" fill="#9aa2b5">• Médiums : 250 Hz–4 kHz</text>

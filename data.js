@@ -282,7 +282,8 @@ const MODULES = [
         body: [
           "<b>Égaliser</b>, c'est modifier le niveau de bandes de fréquences : graves 20–250 Hz, médiums 250 Hz–4 kHz, aigus 4–20 kHz.",
           "Règle de base : <b>couper avant de monter</b>. Retirer ce qui gêne (résonance, ronflette, son boîteux) est plus efficace et plus propre que tout surmonter.",
-          "EQ <b>paramétrique</b> : fréquence, gain, Q (largeur). Utilisé pour corriger ; EQ <b>graphique</b> (bandes fixes) pour les retours et la façade.",
+          "EQ <b>paramétrique</b> : fréquence, niveau (atténuation ou renfort), Q (largeur). Utilisé pour corriger ; EQ <b>graphique</b> (bandes fixes) pour les retours et la façade.",
+          "Il existe aussi des <b>EQ dynamiques</b> : chaque bande ne se creuse que lorsque son énergie dépasse un seuil — la correction suit le signal au lieu d'être permanente.",
           "Le <b>compresseur</b> réduit la dynamique : au-dessus du <b>seuil</b>, le signal est atténué selon le <b>ratio</b> (3:1 à 4:1 pour voix et batterie). <b>Attaque</b> et <b>relâchement</b> contrôlent la rapidité de la réduction.",
           "<b>Gate (expandeur)</b> : coupe le signal sous un seuil — utile pour isoler une caisse claire ou éliminer le souffle entre les phrases.",
           "Ordre classique du traitement : <b>EQ correctif → compression → EQ créatif</b>. Compresser un signal avec un défaut amplifie le défaut."
