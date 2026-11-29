@@ -245,8 +245,8 @@ function renderResult(mod) {
         `).join("")}
       </div>
       <div class="lesson-nav">
-        <button class="btn" data-action="open-module">Revoir les fiches</button>
-        <button class="btn primary" data-action="retry-quiz">Refaire le quiz</button>
+        <button class="btn" data-action="open-module" data-module="${mod.id}">Revoir les fiches</button>
+        <button class="btn primary" data-action="retry-quiz" data-module="${mod.id}">Refaire le quiz</button>
       </div>
     </div>
   `;
@@ -258,11 +258,13 @@ function bindEvents() {
   document.querySelectorAll("[data-action]").forEach(el => {
     el.addEventListener("click", e => {
       const action = el.dataset.action;
-      const mod = el.dataset.module ? getModule() : null;
 
-      if (action === "home") go("home");
-      else if (action === "open-module") go("module", el.dataset.module);
-      else if (action === "open-lesson") go("lesson", el.dataset.module, parseInt(el.dataset.index, 10));
+      if (action === "home") { go("home"); return; }
+      if (action === "open-module") { go("module", el.dataset.module || state.moduleId); return; }
+
+      const mod = getModule();
+
+      if (action === "open-lesson") go("lesson", el.dataset.module, parseInt(el.dataset.index, 10));
       else if (action === "prev-lesson") { state.lessonIndex--; render(); window.scrollTo({ top: 0 }); }
       else if (action === "next-lesson") {
         markLessonDone();
