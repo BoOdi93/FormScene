@@ -29,8 +29,8 @@ Object.assign(DIAGRAMS, {
     <line x1="115" y1="240" x2="115" y2="200"/><line x1="115" y1="200" x2="240" y2="165"/>
     <line x1="525" y1="240" x2="525" y2="200"/><line x1="525" y1="200" x2="400" y2="165"/>
   </g>
-  <rect x="150" y="140" width="340" height="30" rx="6" fill="#181c26" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="320" y="160" text-anchor="middle" font-size="12" fill="#f59e0b">⚠ découverte limitée au MÊME sous-réseau</text>
+  <rect x="150" y="196" width="340" height="30" rx="6" fill="#181c26" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="320" y="216" text-anchor="middle" font-size="12" fill="#f59e0b">⚠ découverte limitée au MÊME sous-réseau</text>
 </svg>`
   },
 
@@ -61,7 +61,8 @@ Object.assign(DIAGRAMS, {
     <text x="530" y="210" fill="#e8eaf0">Récepteur 4</text>
     <rect x="460" y="240" width="140" height="40" rx="8" fill="#1f2432" stroke="#f59e0b" stroke-width="2"/>
     <text x="530" y="262" fill="#f59e0b">Récepteur 5…</text>
-    <text x="530" y="278" font-size="10" fill="#fca5a5">⚠ &gt; 5 : passer en multicast</text>
+    <text x="530" y="278" font-size="10" fill="#fca5a5">⚠ &gt; 5 : passer</text>
+  <text x="530" y="292" font-size="10" fill="#fca5a5">en multicast</text>
   </g>
 </svg>`
   }

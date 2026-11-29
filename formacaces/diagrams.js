@@ -54,8 +54,9 @@ const DIAGRAMS = {
   </g>
   <rect x="70" y="255" width="500" height="50" rx="8" fill="#181c26" stroke="#f59e0b"/>
   <g font-size="12" fill="#e8eaf0">
-    <text x="90" y="277">Chaque brin porte : charge ÷ (2 × cos angle / verticale). À 60°, chaque brin porte 100 % !</text>
-    <text x="90" y="295" fill="#ef4444">Ne jamais dépasser 120° entre brins — et vérifier l'état des élingues avant chaque levage</text>
+    <text x="90" y="277" font-size="11">Chaque brin porte : charge ÷ (2 × cos angle / verticale). À 60°, chaque brin porte 100 % !</text>
+    <text x="90" y="295" fill="#ef4444">Ne jamais dépasser 120° entre brins — et</text>
+  <text x="90" y="311" fill="#ef4444">vérifier l'état des élingues avant chaque levage</text>
   </g>
 </svg>`
   },
@@ -173,13 +174,13 @@ const DIAGRAMS = {
     <rect x="130" y="150" width="110" height="70" rx="6" fill="#1f2432" stroke="#38bdf8" stroke-width="2"/>
     <line x1="185" y1="150" x2="185" y2="70" stroke="#38bdf8" stroke-width="6"/>
     <rect x="165" y="48" width="40" height="26" rx="4" fill="#141824" stroke="#38bdf8" stroke-width="2"/>
-    <text x="185" y="140" text-anchor="middle" font-size="10" fill="#22c55e">✔ appuis déployés</text>
+    <text x="176" y="140" text-anchor="end" font-size="10" fill="#22c55e">✔ appuis déployés</text>
   </g>
   <g>
     <rect x="420" y="150" width="110" height="70" rx="6" fill="#1f2432" stroke="#ef4444" stroke-width="2"/>
     <line x1="475" y1="150" x2="475" y2="70" stroke="#ef4444" stroke-width="6"/>
     <rect x="455" y="48" width="40" height="26" rx="4" fill="#141824" stroke="#ef4444" stroke-width="2"/>
-    <text x="475" y="140" text-anchor="middle" font-size="10" fill="#ef4444">✘ sur pente / plaque fragile</text>
+    <text x="466" y="140" text-anchor="end" font-size="10" fill="#ef4444">✘ sur pente / plaque fragile</text>
   </g>
   <rect x="60" y="40" width="520" height="40" rx="8" fill="#181c26" stroke="#f59e0b"/>
   <text x="320" y="66" text-anchor="middle" font-size="12" fill="#f59e0b">Vent : on respecte la vitesse maximale d'utilisation — une nacelle n'est pas une grue</text>
@@ -197,8 +198,8 @@ const DIAGRAMS = {
   <text x="280" y="105" text-anchor="middle" font-size="11" fill="#22c55e">harnais + longe</text>
   <rect x="60" y="255" width="520" height="50" rx="8" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#e8eaf0">
-    <text x="80" y="277">✔ Ancrage : point dédié du plateau (jamais la structure extérieure, jamais un point voisin)</text>
-    <text x="80" y="295">✔ Longe avec absorbeur ; interdiction de monter sur le garde-corps ou de se pencher au-delà</text>
+    <text x="80" y="277" font-size="11.1">✔ Ancrage : point dédié du plateau (jamais la structure extérieure, jamais un point voisin)</text>
+    <text x="80" y="295" font-size="11.1">✔ Longe avec absorbeur ; interdiction de monter sur le garde-corps ou de se pencher au-delà</text>
   </g>
   <rect x="60" y="40" width="520" height="40" rx="8" fill="#181c26" stroke="#ef4444"/>
   <text x="320" y="66" text-anchor="middle" font-size="12" fill="#ef4444">✘ Déplacer la nacelle quand le plateau est levé : seulement si le constructeur l'autorise</text>

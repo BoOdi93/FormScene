@@ -10,7 +10,7 @@ Object.assign(DIAGRAMS, {
   <rect x="70" y="60" width="200" height="180" rx="10" fill="#1f2432" stroke="#ef4444" stroke-width="2"/>
   <text x="170" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#e8eaf0">ARMERIE / TABLEAU</text>
   <line x1="100" y1="130" x2="240" y2="130" stroke="#ef4444" stroke-width="4"/>
-  <text x="170" y="152" text-anchor="middle" font-size="11" fill="#ef4444">230 / 400 V ⚠</text>
+  <text x="170" y="118" text-anchor="middle" font-size="11" fill="#ef4444">230 / 400 V ⚠</text>
   <circle cx="170" cy="185" r="16" fill="#141824" stroke="#e8eaf0" stroke-width="2"/>
   <line x1="170" y1="130" x2="170" y2="169" stroke="#ef4444" stroke-width="3" stroke-dasharray="4 3"/>
   <text x="170" y="270" text-anchor="middle" font-size="11" fill="#ef4444">sans consignation : danger de mort</text>
@@ -122,8 +122,9 @@ Object.assign(DIAGRAMS, {
     <text x="415" y="133" font-size="10" fill="#9aa2b5">travaux sous tension</text>
     <rect x="500" y="50" width="110" height="100" rx="10" fill="#1f2432" stroke="#22c55e"/>
     <text x="555" y="85" font-size="26">🥾</text>
-    <text x="555" y="115" fill="#e8eaf0">Tapis isolant</text>
-    <text x="555" y="133" font-size="10" fill="#9aa2b5">devant le tableau</text>
+    <text x="555" y="115" fill="#e8eaf0" font-size="11.3">Tapis isolant</text>
+    <text x="555" y="133" font-size="10" fill="#9aa2b5">devant le</text>
+  <text x="555" y="147" font-size="10" fill="#9aa2b5">tableau</text>
   </g>
   <rect x="50" y="180" width="560" height="110" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#e8eaf0">
@@ -150,13 +151,15 @@ Object.assign(DIAGRAMS, {
     <rect x="440" y="50" width="150" height="110" rx="10" fill="#1f2432" stroke="#22c55e"/>
     <text x="515" y="88" font-size="26">📏</text>
     <text x="515" y="120" fill="#e8eaf0">Multimètre / pince</text>
-    <text x="515" y="140" font-size="10" fill="#9aa2b5">calibre adapté, fusible</text>
+    <text x="515" y="140" font-size="10" fill="#9aa2b5">calibre</text>
+  <text x="515" y="154" font-size="10" fill="#9aa2b5">adapté, fusible</text>
   </g>
   <rect x="60" y="190" width="530" height="100" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#e8eaf0">
     <text x="80" y="220">• Jamais d'outillage métallique nu près des parties actives</text>
     <text x="80" y="244">• Câbles de mesure intacts, pointes protégées, catégorie conforme</text>
-    <text x="80" y="270" fill="#f59e0b">⚠ Un multimètre mal calibré peut exploser entre les mains : catégorie et fusible à vérifier</text>
+    <text x="80" y="270" fill="#f59e0b">⚠ Un multimètre mal calibré peut exploser entre</text>
+  <text x="80" y="286" fill="#f59e0b">les mains : catégorie et fusible à vérifier</text>
   </g>
 </svg>`
   },
@@ -168,7 +171,8 @@ Object.assign(DIAGRAMS, {
   <line x1="200" y1="230" x2="200" y2="90" stroke="#ef4444" stroke-width="4"/>
   <text x="200" y="75" text-anchor="middle" font-size="11" fill="#ef4444">CONDUCTEUR SOUS TENSION</text>
   <line x1="240" y1="230" x2="240" y2="205" stroke="#f59e0b" stroke-width="2"/>
-  <text x="250" y="205" font-size="11" fill="#f59e0b">≈ 0,3 m : BT jusqu'à 1 kV</text>
+  <text x="250" y="197" font-size="11" fill="#f59e0b">≈ 0,3 m : BT</text>
+  <text x="250" y="214" font-size="11" fill="#9aa2b5">jusqu'à 1 kV</text>
   <line x1="330" y1="230" x2="330" y2="180" stroke="#f59e0b" stroke-width="2"/>
   <text x="340" y="180" font-size="11" fill="#f59e0b">≈ 0,5 m : HTA</text>
   <line x1="430" y1="230" x2="430" y2="150" stroke="#f59e0b" stroke-width="2"/>
@@ -201,8 +205,9 @@ Object.assign(DIAGRAMS, {
   <g font-size="12" fill="#e8eaf0">
     <text x="80" y="200">• Une personne en contact avec un conducteur reste conductrice : ne pas la toucher</text>
     <text x="80" y="224">• Dégagez-la avec un objet isolant (manche bois, câble sec, gants isolants)</text>
-    <text x="80" y="248">• Toute victime d'électrisation doit être examinée par un médecin, même si elle va bien</text>
-    <text x="80" y="272" fill="#9aa2b5">Le refus de soins médicaux après un choc électrique est un risque grave (troubles retardés)</text>
+    <text x="80" y="248" font-size="11.6">• Toute victime d'électrisation doit être examinée par un médecin, même si elle va bien</text>
+    <text x="80" y="272" fill="#9aa2b5">Le refus de soins médicaux après un choc</text>
+  <text x="80" y="288" fill="#9aa2b5">électrique est un risque grave (troubles retardés)</text>
   </g>
 </svg>`
   }

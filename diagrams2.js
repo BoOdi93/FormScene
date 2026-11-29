@@ -29,7 +29,8 @@ Object.assign(DIAGRAMS, {
     <rect x="520" y="90" width="70" height="50" rx="6" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
     <path d="M590 100 l24 15 l-24 15 z" fill="#f59e0b"/>
     <text x="565" y="170" font-size="13" font-weight="bold" fill="#e8eaf0">Suiveur</text>
-    <text x="565" y="190" font-size="12" fill="#9aa2b5">piloté à la main</text>
+    <text x="565" y="190" font-size="12" fill="#9aa2b5">piloté à</text>
+  <text x="565" y="206" font-size="12" fill="#9aa2b5">la main</text>
   </g>
   <path d="M100 140 q60 90 180 100" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.7"/>
   <path d="M415 140 q-30 80 -120 100" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.7"/>
@@ -68,9 +69,9 @@ Object.assign(DIAGRAMS, {
   <rect x="30" y="230" width="580" height="70" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
     <text x="50" y="258" font-weight="bold" fill="#e8eaf0">À retenir</text>
-    <text x="50" y="280">• Même adresse = comportement identique (utile pour les symétries)</text>
-    <text x="360" y="258">• 90 % des « appareils HS » : erreur d'adresse ou de mode</text>
-    <text x="360" y="280">• Gros systèmes : Art-Net / sACN, nodes et splitteurs</text>
+    <text x="50" y="280">• Même adresse = même comportement (symétries)</text>
+    <text x="360" y="258" font-size="8.8">• 90 % des « appareils HS » : erreur d'adresse ou de mode</text>
+    <text x="360" y="280" font-size="9.5">• Gros systèmes : Art-Net / sACN, nodes et splitteurs</text>
   </g>
 </svg>`
   },
@@ -140,12 +141,12 @@ Object.assign(DIAGRAMS, {
   <text x="55" y="34" font-size="13" font-weight="bold" fill="#e8eaf0">8 bits : paliers visibles</text>
   <path d="M60 220 h30 v-30 h30 v-34 h30 v-38 h30 v-40 h30 v-36 h30 v-30 h30 v-8 h30" fill="none" stroke="#ef4444" stroke-width="2.5"/>
   <line x1="60" y1="220" x2="300" y2="220" stroke="#2a3040"/>
-  <text x="180" y="258" text-anchor="middle" font-size="12" fill="#9aa2b5">intensité croissante →</text>
+  <text x="180" y="234" text-anchor="middle" font-size="12" fill="#9aa2b5">intensité croissante →</text>
   <rect x="330" y="40" width="270" height="200" rx="10" fill="none" stroke="#2a3040"/>
   <text x="345" y="34" font-size="13" font-weight="bold" fill="#e8eaf0">16 bits : courbe lisse</text>
   <path d="M350 220 q60 -10 100 -50 q60 -70 130 -120" fill="none" stroke="#22c55e" stroke-width="2.5"/>
   <line x1="350" y1="220" x2="590" y2="220" stroke="#2a3040"/>
-  <text x="460" y="258" text-anchor="middle" font-size="12" fill="#9aa2b5">intensité croissante →</text>
+  <text x="460" y="234" text-anchor="middle" font-size="12" fill="#9aa2b5">intensité croissante →</text>
   <rect x="40" y="240" width="560" height="60" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
     <text x="60" y="266" font-weight="bold" fill="#e8eaf0">LED</text>
@@ -175,7 +176,7 @@ Object.assign(DIAGRAMS, {
     <rect x="40" y="216" width="560" height="30" rx="6" fill="#181c26"/>
     <text x="60" y="236" fill="#e8eaf0">Suiveur</text><text x="240" y="236" fill="#f59e0b">50</text><text x="360" y="236" fill="#8b5cf6">A045</text><text x="480" y="236" fill="#9aa2b5">chase « Go » régisseur</text>
   </g>
-  <text x="320" y="285" text-anchor="middle" font-size="13" fill="#f59e0b">Le plan de feu est le document de référence de toute l'équipe lumière — tenu à jour, imprimé en régie</text>
+  <text x="320" y="285" text-anchor="middle" font-size="11.4" fill="#f59e0b">Le plan de feu est le document de référence de toute l'équipe lumière — tenu à jour, imprimé en régie</text>
   <text x="320" y="306" text-anchor="middle" font-size="12" fill="#9aa2b5">Conduire = enchaîner les cues (états mémorisés) sur le « Go » du régisseur</text>
 </svg>`
   },
@@ -201,7 +202,8 @@ Object.assign(DIAGRAMS, {
   <g font-size="12" fill="#9aa2b5">
     <text x="80" y="228" font-weight="bold" fill="#e8eaf0">Pré-rig : checklist</text>
     <text x="80" y="252">• Plan d'accroche respecté · surettes vérifiées · grilles de protection en place</text>
-    <text x="80" y="272">• Gants pour les projecteurs chauds · circuits et adresses testés avant la répétition</text>
+    <text x="80" y="272">• Gants pour les projecteurs chauds · circuits</text>
+  <text x="80" y="288">et adresses testés avant la répétition</text>
   </g>
 </svg>`
   },
@@ -236,13 +238,15 @@ Object.assign(DIAGRAMS, {
   <g text-anchor="middle" font-size="13">
     <rect x="435" y="60" width="150" height="56" rx="8" fill="#1f2432" stroke="#2a3040"/>
     <text x="510" y="84" fill="#e8eaf0">🖥 Diffusion</text>
-    <text x="510" y="104" font-size="11" fill="#9aa2b5">écrans LED, projection</text>
+    <text x="510" y="104" font-size="11" fill="#9aa2b5">écrans LED,</text>
+  <text x="510" y="119" font-size="11" fill="#9aa2b5">projection</text>
     <rect x="435" y="132" width="150" height="56" rx="8" fill="#1f2432" stroke="#2a3040"/>
     <text x="510" y="156" fill="#e8eaf0">⏺ Enregistrement</text>
     <text x="510" y="176" font-size="11" fill="#9aa2b5">PGM + iso caméras</text>
     <rect x="435" y="204" width="150" height="56" rx="8" fill="#1f2432" stroke="#2a3040"/>
     <text x="510" y="228" fill="#e8eaf0">📡 Streaming</text>
-    <text x="510" y="248" font-size="11" fill="#9aa2b5">encodeur + liaison dédiée</text>
+    <text x="510" y="248" font-size="11" fill="#9aa2b5">encodeur +</text>
+  <text x="510" y="263" font-size="11" fill="#9aa2b5">liaison dédiée</text>
   </g>
   <text x="320" y="300" text-anchor="middle" font-size="12" fill="#9aa2b5">HD 1920×1080 · UHD 3840×2160 · cadences 25p / 50i / 50p en Europe</text>
 </svg>`
@@ -258,10 +262,11 @@ Object.assign(DIAGRAMS, {
     <text x="200" y="235" font-size="15" font-weight="bold" fill="#22c55e">Obturation</text>
     <text x="200" y="255" font-size="12" fill="#9aa2b5">≈ 2× la cadence (1/50 s en 25p)</text>
     <text x="445" y="235" font-size="15" font-weight="bold" fill="#f59e0b">Gain / ISO</text>
-    <text x="445" y="255" font-size="12" fill="#9aa2b5">monter = + lumineux mais + bruit</text>
+    <text x="445" y="255" font-size="12" fill="#9aa2b5">monter = + lumineux</text>
+  <text x="445" y="271" font-size="12" fill="#9aa2b5">mais + bruit</text>
   </g>
   <rect x="40" y="270" width="560" height="36" rx="8" fill="#181c26" stroke="#2a3040"/>
-  <text x="320" y="293" text-anchor="middle" font-size="12" fill="#e8eaf0">Surveiller le zébra (sur-exposition) et le scopes — en spectacle, la lumière change à chaque scène</text>
+  <text x="320" y="293" text-anchor="middle" font-size="11.2" fill="#e8eaf0">Surveiller le zébra (sur-exposition) et le scopes — en spectacle, la lumière change à chaque scène</text>
 </svg>`
   },
 
@@ -310,7 +315,8 @@ Object.assign(DIAGRAMS, {
     <text x="480" y="112" fill="#9aa2b5">gris neutre</text>
     <text x="545" y="112" fill="#9aa2b5">5600 K</text>
     <text x="480" y="196" fill="#e8eaf0">Étalonner sur carte grise</text>
-    <text x="480" y="214" fill="#9aa2b5">sous la lumière de la scène</text>
+    <text x="480" y="214" fill="#9aa2b5">sous la lumière</text>
+  <text x="480" y="230" fill="#9aa2b5">de la scène</text>
   </g>
   <text x="320" y="270" text-anchor="middle" font-size="13" fill="#3b82f6">La scène mélange tungstène (3200 K) et LED variables : équilibrer chaque caméra</text>
   <text x="320" y="294" text-anchor="middle" font-size="12" fill="#9aa2b5">Talkback entre régie vidéo et caméramans : indispensable en multi-caméras</text>
@@ -358,7 +364,8 @@ Object.assign(DIAGRAMS, {
     <line x1="325" y1="90" x2="375" y2="90" stroke="#3b82f6" stroke-width="2"/><polygon points="379,90 371,86 371,94" fill="#3b82f6"/>
     <rect x="380" y="60" width="220" height="60" rx="8" fill="rgba(34,197,94,0.1)" stroke="#22c55e"/>
     <text x="490" y="80" font-weight="bold" fill="#22c55e">Règle 3-2-1</text>
-    <text x="490" y="100" font-size="11" fill="#9aa2b5">3 copies · 2 supports · 1 hors site</text>
+    <text x="490" y="100" font-size="11" fill="#9aa2b5">3 copies · 2 supports</text>
+  <text x="490" y="115" font-size="11" fill="#9aa2b5">· 1 hors site</text>
   </g>
   <rect x="40" y="150" width="270" height="130" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">

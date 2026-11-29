@@ -413,9 +413,9 @@ const HOTSPOTS = {
   "b0-prises": [
     { label: "Interdits pour le B0 : armoires et tableaux", term: "hab-b0" },
     { label: "TABLEAU INTERDIT", term: "hab-b0" },
-    { label: "disjoncteurs, porte-fusibles, differential : réservés au B2V / BR", term: "hab-consig" },
+    { label: "disjoncteurs, porte-fusibles, differentiels", term: "hab-consig" },
     { label: "PRISES AUTORISEES", term: "hab-tache" },
-    { label: "brancher / debrancher une fiche sous tension si materiel en bon etat", term: "hab-tache" }
+    { label: "brancher / debrancher une fiche sous tension", term: "hab-tache" }
   ],
   "b0-voisinage": [
     { label: "B0V : travail au voisinage", term: "hab-b0v" },

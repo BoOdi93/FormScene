@@ -128,7 +128,8 @@ Object.assign(DIAGRAMS, {
     <text x="280" y="170" font-size="11" fill="#9aa2b5">préampli</text>
     <rect x="400" y="120" width="200" height="70" rx="8" fill="#181c26" stroke="#2a3040"/>
     <text x="500" y="150" fill="#e8eaf0">Console / DAW</text>
-    <text x="500" y="170" font-size="11" fill="#9aa2b5">traitement + enregistrement</text>
+    <text x="500" y="170" font-size="11" fill="#9aa2b5">traitement +</text>
+  <text x="500" y="185" font-size="11" fill="#9aa2b5">enregistrement</text>
   </g>
   <g stroke="#2a3040" stroke-width="2">
     <line x1="160" y1="155" x2="220" y2="155"/><line x1="340" y1="155" x2="400" y2="155"/>
@@ -154,7 +155,7 @@ Object.assign(DIAGRAMS, {
   <text x="190" y="290" text-anchor="middle" font-size="11" fill="#9aa2b5">niveau d'entrée →</text>
   <text x="55" y="160" text-anchor="middle" font-size="11" fill="#9aa2b5" transform="rotate(-90 55 160)">niveau de sortie →</text>
   <line x1="80" y1="260" x2="220" y2="120" stroke="#22c55e" stroke-width="2.5"/>
-  <text x="185" y="105" font-size="11" fill="#22c55e">linéaire (1:1)</text>
+  <text x="95" y="150" font-size="11" fill="#22c55e">linéaire (1:1)</text>
   <line x1="220" y1="120" x2="300" y2="90" stroke="#f59e0b" stroke-width="2.5"/>
   <text x="292" y="70" text-anchor="end" font-size="11" font-weight="bold" fill="#f59e0b">SEUIL</text>
   <line x1="220" y1="120" x2="220" y2="260" stroke="#2a3040" stroke-width="1" stroke-dasharray="4 4"/>
@@ -192,8 +193,9 @@ Object.assign(DIAGRAMS, {
   <g font-size="11" fill="#9aa2b5">
     <text x="240" y="230">sans préheat : appel de courant</text>
     <text x="240" y="246">brutal au premier allumage</text>
-    <text x="520" y="230">avec préheat : montée en</text>
-    <text x="520" y="246">température douce, choc réduit</text>
+    <text x="520" y="230" font-size="8.8">avec préheat : montée en</text>
+    <text x="520" y="246" font-size="11">température</text>
+  <text x="520" y="261" font-size="11">douce, choc réduit</text>
   </g>
   <text x="320" y="295" text-anchor="middle" font-size="12" fill="#e8eaf0" font-weight="bold">Filament froid = très faible résistance = pic de courant à l'allumage = lampes qui grillent</text>
   <text x="320" y="313" text-anchor="middle" font-size="11" fill="#9aa2b5">Le préheat maintient le filament légèrement chaud en veille — attention à la lumière parasite en scène</text>
@@ -218,7 +220,7 @@ Object.assign(DIAGRAMS, {
   <text x="530" y="150" text-anchor="middle" font-size="13" fill="#22c55e" font-weight="bold">FAISCEAU</text>
   <text x="530" y="172" text-anchor="middle" font-size="12" fill="#e8eaf0">coloré</text>
   <g font-size="11" fill="#9aa2b5">
-    <text x="60" y="280">À retenir : les gels se notent au plan de feu (ex. « R80 »), les gels dichroïques (verre) tiennent mieux la chaleur</text>
+    <text x="60" y="280" font-size="9.1">À retenir : les gels se notent au plan de feu (ex. « R80 »), les gels dichroïques (verre) tiennent mieux la chaleur</text>
     <text x="60" y="300">que les gels plastique — et un gel dense fait perdre beaucoup de puissance lumineuse</text>
   </g>
 </svg>`
@@ -242,7 +244,8 @@ Object.assign(DIAGRAMS, {
     <circle cx="500" cy="110" r="9" fill="#f59e0b" opacity="0.9"/>
     <text x="500" y="190" fill="#e8eaf0" font-weight="bold">f/16 — presque fermé</text>
     <text x="500" y="208" fill="#9aa2b5">peu de lumière</text>
-    <text x="500" y="226" fill="#f59e0b">tout est net devant/derrière</text>
+    <text x="500" y="226" fill="#f59e0b">tout est net</text>
+  <text x="500" y="242" fill="#f59e0b">devant/derrière</text>
   </g>
   <text x="320" y="270" text-anchor="middle" font-size="12" fill="#e8eaf0" font-weight="bold">Petit chiffre f/ = grande ouverture = plus de lumière + profondeur de champ courte</text>
   <text x="320" y="295" text-anchor="middle" font-size="11" fill="#9aa2b5">Chaque cran (f/2 → f/2.8 → f/4) divise la lumière par 2 — à compenser par obturation ou ISO</text>
@@ -264,13 +267,13 @@ Object.assign(DIAGRAMS, {
     <text x="320" y="140" fill="#f59e0b">mouvement net</text>
     <rect x="430" y="60" width="170" height="130" rx="8" fill="#181c26" stroke="#2a3040"/>
     <text x="515" y="90" font-weight="bold" fill="#e8eaf0">1/2000 s — rapide</text>
-    <text x="515" y="115" fill="#9aa2b5">très peu de lumière</text>
+    <text x="515" y="115" fill="#9aa2b5" font-size="11.6">très peu de lumière</text>
     <text x="515" y="140" fill="#f59e0b">mouvement figé</text>
   </g>
   <rect x="40" y="220" width="560" height="80" rx="8" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
     <text x="55" y="246" font-weight="bold" fill="#e8eaf0">Règle vidéo : 180°</text>
-    <text x="55" y="268">Vitesse ≈ 2 × fréquence d'images : 25 i/s → 1/50 s, 50 i/s → 1/100 s — c'est le rendu « cinéma »</text>
+    <text x="55" y="268" font-size="11">Vitesse ≈ 2 × fréquence d'images : 25 i/s → 1/50 s, 50 i/s → 1/100 s — c'est le rendu « cinéma »</text>
     <text x="55" y="290">Vitesse trop rapide en vidéo = mouvements saccadés (effet « compression du mouvement »)</text>
   </g>
 </svg>`
@@ -1415,7 +1418,8 @@ Object.assign(DIAGRAMS, {
   <text x="525" y="140" text-anchor="middle" font-size="11" fill="#9aa2b5">48 kHz → 24 kHz max</text>
   <text x="525" y="165" text-anchor="middle" font-size="11" fill="#9aa2b5">Filtre anti-repliement</text>
   <text x="525" y="182" text-anchor="middle" font-size="11" fill="#9aa2b5">obligatoire en entrée</text>
-  <text x="320" y="290" text-anchor="middle" font-size="12" fill="#9aa2b5">Une fréquence au-dessus de fs/2 se « replie » en dessous : artefacts impossibles à retirer après coup</text>
+  <text x="320" y="290" text-anchor="middle" font-size="12" fill="#9aa2b5">Une fréquence au-dessus de fs/2 se « replie » en</text>
+  <text x="320" y="306" text-anchor="middle" font-size="12" fill="#9aa2b5">dessous : artefacts impossibles à retirer après coup</text>
 </svg>`
   },
 
@@ -1608,7 +1612,7 @@ Object.assign(DIAGRAMS, {
   <path d="M 60 86 L 90 70 L 120 86 L 150 70 L 180 86 L 210 70 L 240 86 L 270 70 L 300 86 L 330 70 L 360 86 L 390 70 L 420 86 L 450 70 L 480 86 L 510 70 L 540 86 L 570 70" stroke="#2a3040" stroke-width="1.5" fill="none"/>
   <text x="320" y="50" text-anchor="middle" font-size="12" fill="#9aa2b5">Ligne de vie / poutre</text>
   <circle cx="380" cy="78" r="6" fill="#22c55e"/>
-  <text x="380" y="106" text-anchor="middle" font-size="11" fill="#22c55e">Point d'ancrage</text>
+  <text x="320" y="106" text-anchor="middle" font-size="11" fill="#22c55e">Point d'ancrage</text>
   <line x1="380" y1="78" x2="365" y2="150" stroke="#f59e0b" stroke-width="2.5"/>
   <text x="402" y="122" text-anchor="start" font-size="11" fill="#f59e0b">Longe</text>
   <circle cx="365" cy="162" r="9" fill="none" stroke="#e8eaf0" stroke-width="2"/>

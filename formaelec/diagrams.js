@@ -22,10 +22,12 @@ const DIAGRAMS = {
     <text x="360" y="120" fill="#e8eaf0">tétanisation : on ne peut plus lâcher</text>
     <rect x="250" y="145" width="360" height="40" rx="6" fill="#181c26" stroke="#ef4444"/>
     <text x="265" y="170" fill="#ef4444">30 mA</text>
-    <text x="360" y="170" fill="#e8eaf0">paralysie respiratoire — seuil du différentiel</text>
+    <text x="360" y="170" fill="#e8eaf0">paralysie respiratoire</text>
+  <text x="360" y="186" fill="#e8eaf0">— seuil du différentiel</text>
     <rect x="250" y="195" width="360" height="40" rx="6" fill="#181c26" stroke="#ef4444" stroke-width="2"/>
     <text x="265" y="220" fill="#ef4444">75 mA</text>
-    <text x="360" y="220" fill="#e8eaf0">fibrillation ventriculaire : risque de mort</text>
+    <text x="360" y="220" fill="#e8eaf0">fibrillation ventriculaire</text>
+  <text x="360" y="236" fill="#e8eaf0">: risque de mort</text>
   </g>
   <rect x="250" y="250" width="360" height="36" rx="6" fill="#14532d" stroke="#22c55e"/>
   <text x="430" y="273" text-anchor="middle" font-size="12" fill="#22c55e">Le différentiel 30 mA coupe avant la fibrillation</text>
@@ -66,7 +68,7 @@ const DIAGRAMS = {
     <rect x="60" y="60" width="230" height="160" rx="10" fill="#1f2432" stroke="#ef4444" stroke-width="2"/>
     <text x="175" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#e8eaf0">CONTACT DIRECT</text>
     <line x1="110" y1="120" x2="240" y2="120" stroke="#ef4444" stroke-width="4"/>
-    <text x="175" y="140" text-anchor="middle" font-size="11" fill="#9aa2b5">partie active sous tension</text>
+    <text x="175" y="110" text-anchor="middle" font-size="11" fill="#9aa2b5">partie active sous tension</text>
     <circle cx="175" cy="180" r="14" fill="#141824" stroke="#e8eaf0" stroke-width="2"/>
     <line x1="175" y1="120" x2="175" y2="166" stroke="#ef4444" stroke-width="3" stroke-dasharray="4 3"/>
     <text x="175" y="248" text-anchor="middle" font-size="11" fill="#ef4444">doigt sur conducteur nu</text>
@@ -98,9 +100,11 @@ const DIAGRAMS = {
   <text x="150" y="272" text-anchor="middle" font-size="11" fill="#ef4444">mauvais contact = échauffement</text>
   <g font-size="12">
     <rect x="320" y="60" width="280" height="40" rx="6" fill="#181c26" stroke="#2a3040"/>
-    <text x="335" y="85" fill="#e8eaf0">Causes : surcharge, oxydation, serrage desserré</text>
+    <text x="335" y="85" fill="#e8eaf0">Causes : surcharge,</text>
+  <text x="335" y="101" fill="#e8eaf0">oxydation, serrage desserré</text>
     <rect x="320" y="110" width="280" height="40" rx="6" fill="#181c26" stroke="#22c55e"/>
-    <text x="335" y="135" fill="#22c55e">✔ Extincteur CO₂ ou poudre (classe de feux B/C)</text>
+    <text x="335" y="135" fill="#22c55e">✔ Extincteur CO₂ ou poudre</text>
+  <text x="335" y="151" fill="#22c55e">(classe de feux B/C)</text>
     <rect x="320" y="160" width="280" height="40" rx="6" fill="#181c26" stroke="#ef4444"/>
     <text x="335" y="185" fill="#ef4444">✘ JAMAIS d'eau sur installation sous tension</text>
     <rect x="320" y="210" width="280" height="40" rx="6" fill="#181c26" stroke="#f59e0b"/>

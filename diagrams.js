@@ -112,12 +112,15 @@ Object.assign(DIAGRAMS, {
     <rect x="340" y="180" width="60" height="46" rx="6"/>
   </g>
   <g font-size="11" text-anchor="middle" fill="#e8eaf0">
-    <text x="270" y="199">Disjonct. 16 A</text>
-    <text x="320" y="199">Disjonct. 16 A</text>
-    <text x="370" y="199">Disjonct. 32 A</text>
-    <text x="270" y="215" fill="#9aa2b5">Lumière</text>
-    <text x="320" y="215" fill="#9aa2b5">Son</text>
-    <text x="370" y="215" fill="#9aa2b5">Automates</text>
+    <text x="270" y="197" font-size="10">Disjonct.</text>
+    <text x="270" y="211" font-size="10">16 A</text>
+    <text x="320" y="197" font-size="10">Disjonct.</text>
+    <text x="320" y="211" font-size="10">16 A</text>
+    <text x="370" y="197" font-size="10">Disjonct.</text>
+    <text x="370" y="211" font-size="10">32 A</text>
+    <text x="270" y="225" fill="#9aa2b5">Lumière</text>
+    <text x="320" y="225" fill="#9aa2b5">Son</text>
+    <text x="370" y="225" fill="#9aa2b5">Automates</text>
   </g>
   <g font-size="12" fill="#9aa2b5">
     <text x="430" y="80">Charge d'un départ :</text>
@@ -152,14 +155,14 @@ Object.assign(DIAGRAMS, {
   <text x="586" y="248" font-size="11" fill="#9aa2b5">temps</text>
   <path d="M225 70 q30 2 60 20 q40 24 60 60 q20 30 60 40" fill="none" stroke="#22c55e" stroke-width="3"/>
   <line x1="330" y1="70" x2="330" y2="230" stroke="#2a3040" stroke-dasharray="4 3"/>
-  <text x="255" y="100" font-size="11" fill="#22c55e">Zone thermique</text>
-  <text x="255" y="116" font-size="11" fill="#9aa2b5">surcharges (lentes)</text>
+  <text x="240" y="100" font-size="11" fill="#22c55e">Zone thermique</text>
+  <text x="240" y="116" font-size="11" fill="#9aa2b5">surcharges</text>
   <text x="360" y="180" font-size="11" fill="#ef4444">Zone magnétique</text>
   <text x="360" y="196" font-size="11" fill="#9aa2b5">court-circuit (instantané)</text>
   <text x="410" y="80" font-size="12" fill="#e8eaf0">Calibre = courant max permanent</text>
   <text x="410" y="100" font-size="12" fill="#9aa2b5">16 A ≈ 3 700 W en 230 V</text>
   <text x="410" y="120" font-size="12" fill="#9aa2b5">Garder ~20 % de marge</text>
-  <text x="320" y="285" text-anchor="middle" font-size="13" fill="#9aa2b5">Ne jamais dépasser le calibre : le câble doit toujours être protégé par le disjoncteur qui le précède</text>
+  <text x="320" y="285" text-anchor="middle" font-size="11.2" fill="#9aa2b5">Ne jamais dépasser le calibre : le câble doit toujours être protégé par le disjoncteur qui le précède</text>
 </svg>`
   },
 
@@ -174,15 +177,18 @@ Object.assign(DIAGRAMS, {
     <text x="40" y="90" fill="#e8eaf0">1,5 mm²</text>
     <rect x="200" y="76" width="120" height="20" rx="4" fill="#22c55e" opacity="0.7"/>
     <text x="330" y="91" fill="#9aa2b5">10 A</text>
-    <text x="470" y="90" fill="#9aa2b5">petits circuits, éclairage léger</text>
+    <text x="470" y="90" fill="#9aa2b5">petits circuits,</text>
+  <text x="470" y="106" fill="#9aa2b5">éclairage léger</text>
     <text x="40" y="135" fill="#e8eaf0">2,5 mm²</text>
     <rect x="200" y="121" width="192" height="20" rx="4" fill="#f59e0b" opacity="0.7"/>
     <text x="402" y="136" fill="#9aa2b5">16 A</text>
-    <text x="470" y="135" fill="#9aa2b5">prises standards, projecteurs</text>
+    <text x="470" y="135" fill="#9aa2b5">prises standards,</text>
+  <text x="470" y="151" fill="#9aa2b5">projecteurs</text>
     <text x="40" y="180" fill="#e8eaf0">4 mm²</text>
     <rect x="200" y="166" width="300" height="20" rx="4" fill="#3b82f6" opacity="0.7"/>
     <text x="510" y="181" fill="#9aa2b5">25 A</text>
-    <text x="470" y="212" fill="#9aa2b5">départs scène, gradateurs</text>
+    <text x="470" y="212" fill="#9aa2b5" font-size="13">départs scène,</text>
+  <text x="470" y="230" fill="#9aa2b5" font-size="13">gradateurs</text>
     <text x="40" y="245" fill="#e8eaf0">6 mm²</text>
     <rect x="200" y="231" width="384" height="20" rx="4" fill="#8b5cf6" opacity="0.7"/>
     <text x="594" y="246" fill="#9aa2b5">32 A</text>
@@ -226,7 +232,7 @@ Object.assign(DIAGRAMS, {
     <text x="520" y="200" text-anchor="middle" font-size="14" font-weight="bold" fill="#e8eaf0">P17 / P19 (CEE)</text>
     <text x="520" y="220" text-anchor="middle" font-size="12" fill="#9aa2b5">16 A à 125 A — triphasé</text>
   </g>
-  <text x="320" y="270" text-anchor="middle" font-size="13" fill="#fca5a5">⚠ Chaque connecteur a un calibre maximal à respecter — jamais de prise P19 sur une ligne de 125 A.</text>
+  <text x="320" y="270" text-anchor="middle" font-size="11.2" fill="#fca5a5">⚠ Chaque connecteur a un calibre maximal à respecter — jamais de prise P19 sur une ligne de 125 A.</text>
   <text x="320" y="294" text-anchor="middle" font-size="12" fill="#9aa2b5">Powercon bleu = entrée, gris = sortie : ne jamais relier deux sources entre elles.</text>
 </svg>`
   },
@@ -286,8 +292,9 @@ Object.assign(DIAGRAMS, {
     <circle cx="540" cy="130" r="70" fill="rgba(34,197,94,0.15)" stroke="#22c55e" stroke-width="2"/>
     <path d="M540 60 q-26 46 0 70 q26 -24 0 -70" fill="#22c55e" opacity="0.6"/>
     <path d="M540 200 q-26 -46 0 -70 q26 24 0 70" fill="#22c55e" opacity="0.6"/>
-    <text x="540" y="228" font-size="13" font-weight="bold" fill="#e8eaf0">Bidirectionnel (8)</text>
-    <text x="540" y="248" font-size="12" fill="#9aa2b5">interviews face à face</text>
+    <text x="540" y="228" font-size="9.7" font-weight="bold" fill="#e8eaf0">Bidirectionnel (8)</text>
+    <text x="540" y="248" font-size="12" fill="#9aa2b5">interviews</text>
+  <text x="540" y="264" font-size="12" fill="#9aa2b5">face à face</text>
   </g>
   <text x="320" y="292" text-anchor="middle" font-size="13" fill="#f59e0b">Dynamique : robuste, sans alim — Statique : sensible, +48 V phantom</text>
   <text x="320" y="312" text-anchor="middle" font-size="12" fill="#9aa2b5">Règle des 3 pour 1 : distance entre micros ≥ 3 × distance micro-source</text>
@@ -298,17 +305,17 @@ Object.assign(DIAGRAMS, {
     caption: "Façade (FOH — front of house) vers le public, retours (wedges) vers les artistes",
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
   <rect x="40" y="40" width="560" height="240" rx="10" fill="none" stroke="#2a3040"/>
-  <rect x="60" y="60" width="180" height="90" fill="#1f2432" stroke="#2a3040"/>
-  <text x="150" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#e8eaf0">SCÈNE</text>
-  <circle cx="230" cy="105" r="14" fill="none" stroke="#e8eaf0" stroke-width="2"/>
-  <circle cx="230" cy="101" r="4" fill="#e8eaf0"/>
-  <path d="M218 118 q12 10 24 0" fill="none" stroke="#e8eaf0" stroke-width="2"/>
-  <text x="255" y="98" font-size="11" fill="#9aa2b5">interprète</text>
+  <rect x="60" y="60" width="220" height="90" fill="#1f2432" stroke="#2a3040"/>
+  <text x="170" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#e8eaf0">SCÈNE</text>
+  <circle cx="170" cy="102" r="14" fill="none" stroke="#e8eaf0" stroke-width="2"/>
+  <circle cx="170" cy="98" r="4" fill="#e8eaf0"/>
+  <path d="M158 115 q12 10 24 0" fill="none" stroke="#e8eaf0" stroke-width="2"/>
+  <text x="192" y="98" font-size="11" fill="#9aa2b5">interprète</text>
   <g fill="#1f2432" stroke="#22c55e">
-    <path d="M215 150 l30 -20 l8 26 z"/>
-    <path d="M250 150 l30 -20 l8 26 z"/>
+    <path d="M100 150 l24 -18 l6 18 z"/>
+    <path d="M216 150 l24 -18 l6 18 z"/>
   </g>
-  <text x="255" y="188" font-size="11" fill="#22c55e">retours (wedges)</text>
+  <text x="170" y="166" text-anchor="middle" font-size="11" fill="#22c55e">retours (wedges)</text>
   <g fill="#1f2432" stroke="#3b82f6">
     <rect x="60" y="170" width="36" height="60" rx="4"/>
     <rect x="204" y="170" width="36" height="60" rx="4"/>
@@ -343,8 +350,8 @@ Object.assign(DIAGRAMS, {
   <rect x="300" y="40" width="300" height="220" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="13">
     <text x="320" y="72" font-weight="bold" fill="#e8eaf0">Connecteurs</text>
-    <text x="320" y="98" fill="#22c55e">• XLR : micro + ligne, symétrique, longue distance</text>
-    <text x="320" y="122" fill="#9aa2b5">• Jack 6,35 mono (asymétrique) / TRS (symétrique)</text>
+    <text x="320" y="98" fill="#22c55e" font-size="11.5">• XLR : micro + ligne, symétrique, longue distance</text>
+    <text x="320" y="122" fill="#9aa2b5" font-size="11.7">• Jack 6,35 mono (asymétrique) / TRS (symétrique)</text>
     <text x="320" y="146" fill="#9aa2b5">• RCA : grand public, courtes distances</text>
     <text x="320" y="176" font-weight="bold" fill="#e8eaf0">Pièges classiques</text>
     <text x="320" y="202" fill="#fca5a5">• Câble HP ≠ câble micro (ronflette, pertes)</text>
@@ -395,7 +402,7 @@ Object.assign(DIAGRAMS, {
   <text x="465" y="150" text-anchor="middle" font-size="12" fill="#e8eaf0">Récepteur</text>
   <text x="465" y="170" text-anchor="middle" font-size="11" fill="#9aa2b5">diversité 2 antennes</text>
   <line x1="520" y1="155" x2="590" y2="155" stroke="#22c55e" stroke-width="2"/>
-  <text x="600" y="145" font-size="11" fill="#9aa2b5">→ console</text>
+  <text x="590" y="145" text-anchor="end" font-size="11" fill="#9aa2b5">→ console</text>
   <rect x="40" y="230" width="560" height="70" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
     <text x="60" y="258" font-weight="bold" fill="#e8eaf0">Réflexes HF</text>
@@ -420,7 +427,7 @@ Object.assign(DIAGRAMS, {
   <text x="350" y="34" font-size="13" font-weight="bold" fill="#e8eaf0">Compresseur : seuil et réduction</text>
   <text x="410" y="52" text-anchor="middle" font-size="11" fill="#9aa2b5">seuil</text>
   <text x="560" y="90" font-size="11" fill="#22c55e">signal réduit</text>
-  <text x="360" y="262" font-size="12" fill="#9aa2b5">Ratio 3:1 à 4:1, attaque moyenne : voix et batterie</text>
+  <text x="360" y="262" font-size="9.8" fill="#9aa2b5">Ratio 3:1 à 4:1, attaque moyenne : voix et batterie</text>
   <text x="320" y="300" text-anchor="middle" font-size="13" fill="#f59e0b">Règle : EQ pour corriger, compression pour stabiliser — toujours dans cet ordre</text>
 </svg>`
   }
