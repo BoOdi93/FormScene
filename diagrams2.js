@@ -9,7 +9,7 @@ Object.assign(DIAGRAMS, {
 
   "lumi-projecteurs": {
     caption: "Les familles de projecteurs et leur usage",
-    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+    svg: `<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img">
   <g text-anchor="middle">
     <rect x="50" y="90" width="80" height="50" rx="20" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
     <path d="M130 105 l30 10 l-30 10 z" fill="#f59e0b"/>
@@ -32,11 +32,15 @@ Object.assign(DIAGRAMS, {
     <text x="565" y="190" font-size="12" fill="#9aa2b5">piloté à</text>
   <text x="565" y="206" font-size="12" fill="#9aa2b5">la main</text>
   </g>
-  <path d="M100 140 q60 90 180 100" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.7"/>
-  <path d="M415 140 q-30 80 -120 100" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.7"/>
-  <rect x="40" y="230" width="560" height="60" rx="8" fill="#181c26" stroke="#2a3040"/>
-  <text x="320" y="256" text-anchor="middle" font-size="13" fill="#e8eaf0">Température de couleur : tungstène ≈ 3200 K · lumière du jour ≈ 5600 K</text>
-  <text x="320" y="276" text-anchor="middle" font-size="12" fill="#9aa2b5">Cyclo : fond de scène · DEC : découpe elliptique · toujours une élingue en hauteur</text>
+  <path d="M100 140 q60 70 180 75" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.7"/>
+  <path d="M415 140 q-30 50 -120 75" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.7"/>
+  <rect x="40" y="220" width="560" height="150" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <text x="60" y="246" font-size="12.5" font-weight="bold" fill="#e8eaf0">Température de couleur :</text>
+  <text x="60" y="268" font-size="12" fill="#9aa2b5">• tungstène ≈ 3200 K</text>
+  <text x="60" y="286" font-size="12" fill="#9aa2b5">• lumière du jour ≈ 5600 K</text>
+  <text x="60" y="308" font-size="12" fill="#9aa2b5">• Cyclo : fond de scène</text>
+  <text x="60" y="326" font-size="12" fill="#9aa2b5">• DEC : découpe elliptique</text>
+  <text x="60" y="346" font-size="12" fill="#9aa2b5">• toujours une élingue en hauteur</text>
 </svg>`
   },
 
@@ -184,7 +188,7 @@ Object.assign(DIAGRAMS, {
 
   "lumi-truss": {
     caption: "Accroche en hauteur : collier de fixation + élingue de sécurité obligatoires",
-    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+    svg: `<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img">
   <rect x="40" y="50" width="560" height="26" rx="4" fill="#1f2432" stroke="#9aa2b5"/>
   <path d="M60 63 h520 M60 53 v20 M520 53 v20" stroke="#2a3040"/>
   <text x="560" y="42" font-size="12" fill="#9aa2b5">tube / truss</text>
@@ -199,12 +203,14 @@ Object.assign(DIAGRAMS, {
   <rect x="225" y="106" width="70" height="46" rx="6" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
   <path d="M295 120 l26 9 l-26 9 z" fill="#f59e0b"/>
   <path d="M232 106 q-20 -18 6 -30" fill="none" stroke="#ef4444" stroke-width="3"/>
-  <rect x="60" y="200" width="520" height="90" rx="10" fill="#181c26" stroke="#2a3040"/>
+  <rect x="60" y="200" width="520" height="150" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
-    <text x="80" y="228" font-weight="bold" fill="#e8eaf0">Pré-rig : checklist</text>
-    <text x="80" y="252">• Plan d'accroche respecté · élingues vérifiées · grilles de protection en place</text>
-    <text x="80" y="272">• Gants pour les projecteurs chauds · circuits</text>
-  <text x="80" y="288">et adresses testés avant la répétition</text>
+    <text x="80" y="226" font-weight="bold" fill="#e8eaf0">Pré-rig : checklist</text>
+    <text x="80" y="250">• Plan d'accroche respecté</text>
+    <text x="80" y="270">• élingues vérifiées</text>
+    <text x="80" y="290">• grilles de protection en place</text>
+    <text x="80" y="310">• Gants pour les projecteurs chauds</text>
+    <text x="80" y="330">• circuits et adresses testés avant la répétition</text>
   </g>
 </svg>`
   },
@@ -249,7 +255,9 @@ Object.assign(DIAGRAMS, {
     <text x="510" y="248" font-size="11" fill="#9aa2b5">encodeur +</text>
   <text x="510" y="263" font-size="11" fill="#9aa2b5">liaison dédiée</text>
   </g>
-  <text x="320" y="300" text-anchor="middle" font-size="12" fill="#9aa2b5">HD 1920×1080 · UHD 3840×2160 · cadences 25p / 50i / 50p en Europe</text>
+  <text x="320" y="278" text-anchor="middle" font-size="12" fill="#9aa2b5">HD : 1920×1080</text>
+  <text x="320" y="296" text-anchor="middle" font-size="12" fill="#9aa2b5">UHD : 3840×2160</text>
+  <text x="320" y="314" text-anchor="middle" font-size="12" fill="#9aa2b5">cadences 25p / 50i / 50p en Europe</text>
 </svg>`
   },
 
@@ -273,7 +281,7 @@ Object.assign(DIAGRAMS, {
 
   "video-switch": {
     caption: "En régie : PGM (diffusé), PVW (prévisualisation) et sources au cut",
-    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+    svg: `<svg viewBox="0 0 640 352" xmlns="http://www.w3.org/2000/svg" role="img">
   <rect x="40" y="40" width="260" height="150" rx="10" fill="#1f2432" stroke="#ef4444" stroke-width="2"/>
   <text x="60" y="66" font-size="13" font-weight="bold" fill="#ef4444">PGM — programme</text>
   <rect x="60" y="80" width="220" height="90" fill="#0f1117" stroke="#2a3040"/>
@@ -286,11 +294,14 @@ Object.assign(DIAGRAMS, {
   <circle cx="420" cy="125" r="20" fill="none" stroke="#e8eaf0" stroke-width="2"/>
   <text x="420" y="131" text-anchor="middle" font-size="14">🎥</text>
   <text x="520" y="128" text-anchor="middle" font-size="12" fill="#9aa2b5">la prochaine source</text>
-  <rect x="40" y="210" width="560" height="80" rx="10" fill="#181c26" stroke="#2a3040"/>
+  <rect x="40" y="210" width="560" height="138" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
-    <text x="60" y="238" font-weight="bold" fill="#e8eaf0">Transitions et sources</text>
-    <text x="60" y="260">Cut (net) · Mix (fondu) · Wipe (balayage) · Key (incrustation : cartons, sous-titres)</text>
-    <text x="60" y="280">Genlock : toutes les sources synchronisées pour éviter les sauts d'image</text>
+    <text x="60" y="234" font-weight="bold" fill="#e8eaf0">Transitions et sources</text>
+    <text x="60" y="256">• Cut (net)</text>
+    <text x="60" y="274">• Mix (fondu)</text>
+    <text x="60" y="292">• Wipe (balayage)</text>
+    <text x="60" y="310">• Key (incrustation : cartons, sous-titres)</text>
+    <text x="60" y="334">Genlock : toutes les sources synchronisées pour éviter les sauts d'image</text>
   </g>
 </svg>`
   },
@@ -342,11 +353,12 @@ Object.assign(DIAGRAMS, {
     <path d="M450 120 q20 -12 40 0 q20 12 40 0 q20 -12 40 0"/>
   </g>
   <text x="520" y="165" text-anchor="middle" font-size="12" fill="#ef4444">muaré (fréquences LED)</text>
-  <rect x="40" y="210" width="560" height="80" rx="10" fill="#181c26" stroke="#2a3040"/>
+  <rect x="40" y="210" width="560" height="100" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
     <text x="60" y="238" font-weight="bold" fill="#e8eaf0">Câblage vidéo</text>
-    <text x="60" y="260">• SDI : professionnel, longue distance · 12G-SDI pour la 4K</text>
-    <text x="60" y="280">• HDMI : courte distance — au-delà, utiliser des extender HDBaseT ou fibre</text>
+    <text x="60" y="260">• SDI : professionnel, longue distance</text>
+    <text x="60" y="280">• 12G-SDI pour la 4K</text>
+    <text x="60" y="300">• HDMI : courte distance — au-delà, utiliser des extender HDBaseT ou fibre</text>
   </g>
 </svg>`
   },
@@ -363,10 +375,11 @@ Object.assign(DIAGRAMS, {
     <text x="265" y="86" fill="#e8eaf0">Vérification</text>
     <text x="265" y="106" font-size="11" fill="#9aa2b5">lecture + copies</text>
     <line x1="325" y1="90" x2="375" y2="90" stroke="#3b82f6" stroke-width="2"/><polygon points="379,90 371,86 371,94" fill="#3b82f6"/>
-    <rect x="380" y="60" width="220" height="60" rx="8" fill="rgba(34,197,94,0.1)" stroke="#22c55e"/>
-    <text x="490" y="80" font-weight="bold" fill="#22c55e">Règle 3-2-1</text>
-    <text x="490" y="100" font-size="11" fill="#9aa2b5">3 copies · 2 supports</text>
-  <text x="490" y="115" font-size="11" fill="#9aa2b5">· 1 hors site</text>
+    <rect x="380" y="60" width="220" height="84" rx="8" fill="rgba(34,197,94,0.1)" stroke="#22c55e"/>
+    <text x="490" y="82" font-weight="bold" fill="#22c55e">Règle 3-2-1</text>
+  <text x="490" y="102" font-size="11" fill="#9aa2b5">• 3 copies</text>
+  <text x="490" y="120" font-size="11" fill="#9aa2b5">• 2 supports</text>
+  <text x="490" y="138" font-size="11" fill="#9aa2b5">• 1 hors site</text>
   </g>
   <rect x="40" y="150" width="270" height="130" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">

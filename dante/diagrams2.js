@@ -207,7 +207,7 @@ Object.assign(DIAGRAMS, {
 
   "d3-security": {
     caption: "Sécurité et bon sens réseau : segmenter (VLAN), contrôler les ports nécessaires, limiter l'accès physique et surveiller",
-    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+    svg: `<svg viewBox="0 0 640 368" xmlns="http://www.w3.org/2000/svg" role="img">
   <rect x="30" y="30" width="280" height="170" rx="10" fill="#181c26" stroke="#38bdf8" stroke-width="1.5"/>
   <text x="170" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#38bdf8">Segmentation</text>
   <g font-size="11" text-anchor="middle">
@@ -231,11 +231,15 @@ Object.assign(DIAGRAMS, {
     <text x="350" y="170" fill="#fca5a5">Un pare-feu trop zélé = appareils invisibles,</text>
     <text x="350" y="188" fill="#fca5a5">flux muets, horloge instable</text>
   </g>
-  <rect x="30" y="220" width="580" height="80" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <rect x="30" y="210" width="580" height="146" rx="8" fill="#181c26" stroke="#2a3040"/>
   <g font-size="11" fill="#9aa2b5">
-    <text x="45" y="242" font-weight="bold" fill="#e8eaf0">Boni de sécurité</text>
-    <text x="45" y="262" font-size="9.1">• Désactiver les ports switch inutilisés • Accès physique au régit contrôlé • Mots de passe DDM forts et rôles limités</text>
-    <text x="45" y="280" font-size="9.2">• Journalisation DDM (qui a fait quoi, quand) • Mises à jour firmware suivies • Pas de réseau Dante exposé à Internet</text>
+    <text x="45" y="232" font-size="12" font-weight="bold" fill="#e8eaf0">Boni de sécurité</text>
+    <text x="45" y="254">• Désactiver les ports switch inutilisés</text>
+    <text x="45" y="272">• Accès physique à la régie contrôlé</text>
+    <text x="45" y="290">• Mots de passe DDM forts et rôles limités</text>
+    <text x="45" y="308">• Journalisation DDM (qui a fait quoi, quand)</text>
+    <text x="45" y="326">• Mises à jour firmware suivies</text>
+    <text x="45" y="344">• Pas de réseau Dante exposé à Internet</text>
   </g>
 </svg>`
   },
@@ -248,17 +252,20 @@ Object.assign(DIAGRAMS, {
     <text x="100" y="95" font-weight="bold" fill="#38bdf8">NIVEAU 1</text>
     <text x="100" y="115" fill="#e8eaf0">Certification</text>
     <text x="100" y="131" fill="#e8eaf0">Dante Niveau 1</text>
-    <text x="100" y="158" font-size="9" fill="#9aa2b5">5,5 RU AVIXA · 3,25 CEU CEDIA</text>
+    <text x="100" y="152" font-size="9" fill="#9aa2b5">5,5 RU AVIXA</text>
+    <text x="100" y="166" font-size="9" fill="#9aa2b5">3,25 CEU CEDIA</text>
     <rect x="205" y="70" width="130" height="110" rx="10" fill="#1f2432" stroke="#a855f7" stroke-width="2"/>
     <text x="270" y="95" font-weight="bold" fill="#a855f7">NIVEAU 2</text>
     <text x="270" y="115" fill="#e8eaf0">Réseaux avancés</text>
     <text x="270" y="131" fill="#e8eaf0">QoS, redondance</text>
-    <text x="270" y="158" font-size="9" fill="#9aa2b5">8 RU AVIXA · 4 CEU CEDIA</text>
+    <text x="270" y="152" font-size="9" fill="#9aa2b5">8 RU AVIXA</text>
+    <text x="270" y="166" font-size="9" fill="#9aa2b5">4 CEU CEDIA</text>
     <rect x="375" y="70" width="130" height="110" rx="10" fill="#1f2432" stroke="#f97316" stroke-width="2"/>
     <text x="440" y="95" font-weight="bold" fill="#f97316">NIVEAU 3</text>
     <text x="440" y="115" fill="#e8eaf0">Expert : DDM,</text>
     <text x="440" y="131" fill="#e8eaf0">multi-réseaux, 2110</text>
-    <text x="440" y="158" font-size="9" fill="#9aa2b5">6,25 RU AVIXA · 3,5 CEU CEDIA</text>
+    <text x="440" y="152" font-size="9" fill="#9aa2b5">6,25 RU AVIXA</text>
+    <text x="440" y="166" font-size="9" fill="#9aa2b5">3,5 CEU CEDIA</text>
     <rect x="545" y="70" width="80" height="110" rx="10" fill="#181c26" stroke="#22c55e" stroke-width="2"/>
     <text x="585" y="95" font-weight="bold" fill="#22c55e">DDM</text>
     <text x="585" y="115" fill="#e8eaf0">Admin</text>
