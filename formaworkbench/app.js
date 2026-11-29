@@ -258,6 +258,7 @@ function renderHome() {
     <section class="safety-note">
       📡 <b>Support indépendant :</b> Wireless Workbench est un logiciel <b>gratuit</b> édité par Shure.
       Ce site est un support pédagogique — pour les téléchargements et la documentation officielle : <b>shure.com</b> (rubrique Wireless Workbench).
+      <b>Shure</b>, <b>Wireless Workbench</b>, <b>Axient</b>, <b>SLX-D</b>, <b>QLX-D</b>, <b>ULX-D</b> et <b>PSM</b> sont des marques ou marques déposées de <b>Shure Incorporated</b>, citées à titre de référence uniquement. Ce site est indépendant et n'est pas affilié, approuvé ni sponsorisé par Shure Incorporated — aucune capture d'interface n'est utilisée à ce jour.
     </section>
   `;
 }
