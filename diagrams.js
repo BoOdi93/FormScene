@@ -151,8 +151,8 @@ Object.assign(DIAGRAMS, {
   <rect x="200" y="50" width="400" height="200" rx="10" fill="none" stroke="#2a3040"/>
   <line x1="220" y1="230" x2="220" y2="60" stroke="#9aa2b5" stroke-width="1"/>
   <line x1="220" y1="230" x2="590" y2="230" stroke="#9aa2b5" stroke-width="1"/>
-  <text x="212" y="70" text-anchor="end" font-size="11" fill="#9aa2b5">I (× In)</text>
-  <text x="586" y="248" font-size="11" fill="#9aa2b5">temps</text>
+  <text x="196" y="70" text-anchor="end" font-size="11" fill="#9aa2b5">I (× In)</text>
+  <text x="594" y="248" text-anchor="end" font-size="11" fill="#9aa2b5">temps</text>
   <path d="M225 70 q30 2 60 20 q40 24 60 60 q20 30 60 40" fill="none" stroke="#22c55e" stroke-width="3"/>
   <line x1="330" y1="70" x2="330" y2="230" stroke="#2a3040" stroke-dasharray="4 3"/>
   <text x="240" y="100" font-size="11" fill="#22c55e">Zone thermique</text>
@@ -351,7 +351,7 @@ Object.assign(DIAGRAMS, {
   <g font-size="13">
     <text x="320" y="72" font-weight="bold" fill="#e8eaf0">Connecteurs</text>
     <text x="320" y="98" fill="#22c55e" font-size="11.5">• XLR : micro + ligne, symétrique, longue distance</text>
-    <text x="320" y="122" fill="#9aa2b5" font-size="11.7">• Jack 6,35 mono (asymétrique) / TRS (symétrique)</text>
+    <text x="320" y="122" fill="#9aa2b5" font-size="11">• Jack 6,35 mono (asymétrique) / TRS (symétrique)</text>
     <text x="320" y="146" fill="#9aa2b5">• RCA : grand public, courtes distances</text>
     <text x="320" y="176" font-weight="bold" fill="#e8eaf0">Pièges classiques</text>
     <text x="320" y="202" fill="#fca5a5">• Câble HP ≠ câble micro (ronflette, pertes)</text>
@@ -426,7 +426,7 @@ Object.assign(DIAGRAMS, {
   <line x1="410" y1="60" x2="410" y2="230" stroke="#2a3040" stroke-dasharray="4 3"/>
   <text x="350" y="34" font-size="13" font-weight="bold" fill="#e8eaf0">Compresseur : seuil et réduction</text>
   <text x="410" y="52" text-anchor="middle" font-size="11" fill="#9aa2b5">seuil</text>
-  <text x="560" y="90" font-size="11" fill="#22c55e">signal réduit</text>
+  <text x="528" y="90" font-size="11" fill="#22c55e">signal réduit</text>
   <text x="360" y="262" font-size="9.8" fill="#9aa2b5">Ratio 3:1 à 4:1, attaque moyenne : voix et batterie</text>
   <text x="320" y="300" text-anchor="middle" font-size="13" fill="#f59e0b">Règle : EQ pour corriger, compression pour stabiliser — toujours dans cet ordre</text>
 </svg>`

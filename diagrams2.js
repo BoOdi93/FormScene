@@ -83,7 +83,8 @@ Object.assign(DIAGRAMS, {
   <line x1="60" y1="130" x2="270" y2="130" stroke="#2a3040"/>
   <path d="M60 130 h40 q10 -45 20 0 q10 45 20 0 h30 q10 -30 20 0 q10 30 20 0 h30 q10 -18 20 0 q10 18 20 0 h20" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
   <text x="60" y="42" font-size="13" font-weight="bold" fill="#e8eaf0">Découpage de phase</text>
-  <text x="60" y="190" font-size="12" fill="#9aa2b5">le triac retarde l'allumage : moins de tension = moins d'intensité</text>
+  <text x="60" y="183" font-size="12" fill="#9aa2b5">le triac retarde l'allumage :</text>
+  <text x="60" y="203" font-size="12" fill="#9aa2b5">moins de tension = moins d'intensité</text>
   <rect x="340" y="50" width="260" height="160" rx="10" fill="none" stroke="#2a3040"/>
   <text x="360" y="42" font-size="13" font-weight="bold" fill="#e8eaf0">Circuit gradé</text>
   <g font-size="12" fill="#9aa2b5">
@@ -236,14 +237,14 @@ Object.assign(DIAGRAMS, {
     <line x1="350" y1="175" x2="430" y2="225"/><polygon points="434,228 426,222 425,231"/>
   </g>
   <g text-anchor="middle" font-size="13">
-    <rect x="435" y="60" width="150" height="56" rx="8" fill="#1f2432" stroke="#2a3040"/>
+    <rect x="435" y="60" width="150" height="64" rx="8" fill="#1f2432" stroke="#2a3040"/>
     <text x="510" y="84" fill="#e8eaf0">🖥 Diffusion</text>
     <text x="510" y="104" font-size="11" fill="#9aa2b5">écrans LED,</text>
   <text x="510" y="119" font-size="11" fill="#9aa2b5">projection</text>
     <rect x="435" y="132" width="150" height="56" rx="8" fill="#1f2432" stroke="#2a3040"/>
     <text x="510" y="156" fill="#e8eaf0">⏺ Enregistrement</text>
     <text x="510" y="176" font-size="11" fill="#9aa2b5">PGM + iso caméras</text>
-    <rect x="435" y="204" width="150" height="56" rx="8" fill="#1f2432" stroke="#2a3040"/>
+    <rect x="435" y="204" width="150" height="64" rx="8" fill="#1f2432" stroke="#2a3040"/>
     <text x="510" y="228" fill="#e8eaf0">📡 Streaming</text>
     <text x="510" y="248" font-size="11" fill="#9aa2b5">encodeur +</text>
   <text x="510" y="263" font-size="11" fill="#9aa2b5">liaison dédiée</text>
@@ -381,7 +382,7 @@ Object.assign(DIAGRAMS, {
     <text x="350" y="202">• 6–10 Mbps montant pour du 1080p</text>
     <text x="350" y="224">• Connexion filaire dédiée</text>
     <text x="350" y="246">• Encodage temps réel (OBS, boîtier)</text>
-    <text x="350" y="268">• Son : mix console + ambiance, claquement</text>
+    <text x="350" y="268">• Son : mix console + ambiance</text>
   </g>
 </svg>`
   },
@@ -393,10 +394,11 @@ Object.assign(DIAGRAMS, {
   <text x="160" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#e8eaf0">RÉGIE VIDÉO</text>
   <g font-size="12" fill="#9aa2b5">
     <text x="80" y="116">• Conduite des cuts</text>
-    <text x="80" y="140">• Feuille de conduite : séquences,</text>
-    <text x="80" y="160">   sources et cartons</text>
-    <text x="80" y="188">• Envoi des rushes : sauvegarde,</text>
-    <text x="80" y="208">   vérification, rendu matériel</text>
+    <text x="80" y="140">• Feuille de conduite :</text>
+    <text x="80" y="160">   séquences, sources, cartons</text>
+    <text x="80" y="188">• Envoi des rushes :</text>
+    <text x="80" y="208">   sauvegarde, vérification,</text>
+    <text x="80" y="228">   rendu matériel</text>
   </g>
   <rect x="380" y="50" width="200" height="220" rx="10" fill="#1f2432" stroke="#2a3040"/>
   <text x="480" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#e8eaf0">PLATEAU</text>

@@ -10,7 +10,8 @@ Object.assign(DIAGRAMS, {
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
   <rect x="220" y="30" width="200" height="56" rx="10" fill="#1f2432" stroke="#22c55e" stroke-width="2"/>
   <text x="320" y="53" text-anchor="middle" font-size="14" font-weight="bold" fill="#22c55e">GRAND MAÎTRE PTP</text>
-  <text x="320" y="72" text-anchor="middle" font-size="11" fill="#9aa2b5">Élu (plus petite priorité + UUID) ou forcé via Preferred Master</text>
+  <text x="320" y="66" text-anchor="middle" font-size="10.5" fill="#9aa2b5">Élu (plus petite priorité + UUID)</text>
+  <text x="320" y="80" text-anchor="middle" font-size="10.5" fill="#9aa2b5">ou forcé via Preferred Master</text>
   <g font-size="12" text-anchor="middle">
     <rect x="60" y="180" width="150" height="50" rx="8" fill="#1f2432" stroke="#2a3040"/>
     <text x="135" y="210" fill="#e8eaf0">Console (esclave)</text>
@@ -39,7 +40,7 @@ Object.assign(DIAGRAMS, {
     <rect x="40" y="252" width="270" height="52" rx="8" fill="#181c26" stroke="#38bdf8"/>
     <text x="50" y="272" font-weight="bold" fill="#38bdf8">PTP v1 (IEEE 1588-2002)</text>
     <text x="50" y="292" fill="#9aa2b5">Périphériques Brooklyn (Dante origine)</text>
-    <rect x="330" y="252" width="270" height="52" rx="8" fill="#181c26" stroke="#a855f7"/>
+    <rect x="330" y="252" width="270" height="62" rx="8" fill="#181c26" stroke="#a855f7"/>
     <text x="340" y="272" font-weight="bold" fill="#a855f7">PTP v2 (IEEE 1588-2008)</text>
     <text x="340" y="292" fill="#9aa2b5">Ultimo &amp; Brooklyn3 — v1</text>
   <text x="340" y="308" fill="#9aa2b5">et v2 ne se mélangent pas</text>
@@ -129,7 +130,7 @@ Object.assign(DIAGRAMS, {
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
   <rect x="220" y="25" width="200" height="55" rx="10" fill="#1f2432" stroke="#22c55e" stroke-width="2"/>
   <text x="320" y="47" text-anchor="middle" font-size="14" font-weight="bold" fill="#22c55e">☁ DANTE DIRECTOR</text>
-  <text x="320" y="66" text-anchor="middle" font-size="10" fill="#9aa2b5">Plateforme cloud Audinate — gestion à distance</text>
+  <text x="320" y="66" text-anchor="middle" font-size="10" fill="#9aa2b5">Cloud Audinate — gestion à distance</text>
   <g font-size="11" text-anchor="middle">
     <rect x="40" y="120" width="160" height="58" rx="8" fill="#181c26" stroke="#2a3040"/>
     <text x="120" y="142" fill="#e8eaf0">🏪 Site 1 — Théâtre</text>
@@ -150,9 +151,9 @@ Object.assign(DIAGRAMS, {
   <rect x="40" y="215" width="270" height="85" rx="8" fill="#181c26" stroke="#2a3040"/>
   <g font-size="11" fill="#9aa2b5">
     <text x="55" y="238" font-weight="bold" fill="#e8eaf0">Dante Director apporte</text>
-    <text x="55" y="258">• Inventaire centralisé de tous les appareils Dante</text>
-    <text x="55" y="275">• Surveillance de l'état, alertes, gestion des mises à jour</text>
-    <text x="55" y="292">• Gestion multi-sites sans VPN ni serveur local</text>
+    <text x="55" y="258">• Inventaire centralisé du parc Dante</text>
+    <text x="55" y="275">• Surveillance, alertes, mises à jour</text>
+    <text x="55" y="292">• Gestion multi-sites sans VPN</text>
   </g>
   <rect x="330" y="215" width="270" height="85" rx="8" fill="#181c26" stroke="#f59e0b"/>
   <g font-size="11" fill="#9aa2b5">
@@ -247,17 +248,17 @@ Object.assign(DIAGRAMS, {
     <text x="100" y="95" font-weight="bold" fill="#38bdf8">NIVEAU 1</text>
     <text x="100" y="115" fill="#e8eaf0">Certification</text>
     <text x="100" y="131" fill="#e8eaf0">Dante Niveau 1</text>
-    <text x="100" y="158" font-size="10" fill="#9aa2b5">5,5 RU AVIXA · 3,25 CEU CEDIA</text>
+    <text x="100" y="158" font-size="9" fill="#9aa2b5">5,5 RU AVIXA · 3,25 CEU CEDIA</text>
     <rect x="205" y="70" width="130" height="110" rx="10" fill="#1f2432" stroke="#a855f7" stroke-width="2"/>
     <text x="270" y="95" font-weight="bold" fill="#a855f7">NIVEAU 2</text>
     <text x="270" y="115" fill="#e8eaf0">Réseaux avancés</text>
     <text x="270" y="131" fill="#e8eaf0">QoS, redondance</text>
-    <text x="270" y="158" font-size="10" fill="#9aa2b5">8 RU AVIXA · 4 CEU CEDIA</text>
+    <text x="270" y="158" font-size="9" fill="#9aa2b5">8 RU AVIXA · 4 CEU CEDIA</text>
     <rect x="375" y="70" width="130" height="110" rx="10" fill="#1f2432" stroke="#f97316" stroke-width="2"/>
     <text x="440" y="95" font-weight="bold" fill="#f97316">NIVEAU 3</text>
     <text x="440" y="115" fill="#e8eaf0">Expert : DDM,</text>
     <text x="440" y="131" fill="#e8eaf0">multi-réseaux, 2110</text>
-    <text x="440" y="158" font-size="10" fill="#9aa2b5">6,25 RU AVIXA · 3,5 CEU CEDIA</text>
+    <text x="440" y="158" font-size="9" fill="#9aa2b5">6,25 RU AVIXA · 3,5 CEU CEDIA</text>
     <rect x="545" y="70" width="80" height="110" rx="10" fill="#181c26" stroke="#22c55e" stroke-width="2"/>
     <text x="585" y="95" font-weight="bold" fill="#22c55e">DDM</text>
     <text x="585" y="115" fill="#e8eaf0">Admin</text>

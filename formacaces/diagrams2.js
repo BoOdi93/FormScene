@@ -116,9 +116,9 @@ Object.assign(DIAGRAMS, {
     <text x="520" y="126" text-anchor="middle" font-weight="bold" fill="#f59e0b">🔑 Clé retirée, contact coupé</text>
     <text x="520" y="144" text-anchor="middle" fill="#9aa2b5">pour chariot électrique : chargeur</text>
     <rect x="420" y="168" width="200" height="52" rx="8" fill="#181c26" stroke="#2a3040"/>
-    <text x="520" y="190" text-anchor="middle" font-weight="bold" fill="#e8eaf0">📋 Anomalie signalée</text>
-    <text x="520" y="208" text-anchor="middle" fill="#9aa2b5">défaut noté avant de</text>
-  <text x="520" y="224" text-anchor="middle" fill="#9aa2b5">quitter la machine</text>
+    <text x="520" y="186" text-anchor="middle" font-weight="bold" fill="#e8eaf0">📋 Anomalie signalée</text>
+    <text x="520" y="204" text-anchor="middle" fill="#9aa2b5">défaut noté avant de</text>
+  <text x="520" y="219" text-anchor="middle" fill="#9aa2b5">quitter la machine</text>
     <rect x="420" y="232" width="200" height="52" rx="8" fill="#181c26" stroke="#ef4444"/>
     <text x="520" y="254" text-anchor="middle" font-weight="bold" fill="#ef4444">✘ Stationnement hors passage</text>
     <text x="520" y="272" text-anchor="middle" fill="#9aa2b5" font-size="11.6">ni devant issue, extincteur ou tableau</text>
@@ -200,9 +200,9 @@ Object.assign(DIAGRAMS, {
   <text x="200" y="215" text-anchor="middle" font-size="10" fill="#e8eaf0">élingage sous le CG, jamais sur une arête</text>
   <g font-size="11">
     <rect x="340" y="60" width="270" height="48" rx="8" fill="#181c26" stroke="#2a3040"/>
-    <text x="475" y="80" fill="#e8eaf0">Un chef de manœuvre désigné</text>
-    <text x="475" y="98" fill="#9aa2b5">seul habilité à</text>
-  <text x="475" y="114" fill="#9aa2b5">donner les signaux</text>
+    <text x="475" y="80" text-anchor="middle" fill="#e8eaf0">Un chef de manœuvre désigné</text>
+    <text x="475" y="98" text-anchor="middle" fill="#9aa2b5">seul habilité à</text>
+  <text x="475" y="114" text-anchor="middle" fill="#9aa2b5">donner les signaux</text>
     <rect x="340" y="120" width="270" height="48" rx="8" fill="#181c26" stroke="#2a3040"/>
     <text x="475" y="140" fill="#e8eaf0" font-size="10.1">Signaux conventionnels clairs</text>
     <text x="475" y="158" fill="#9aa2b5">mouvement stoppé</text>
@@ -223,8 +223,8 @@ Object.assign(DIAGRAMS, {
     caption: "Zone de danger : rayon de balancement interdit à toute personne pendant le levage",
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
   <circle cx="320" cy="140" r="90" fill="#141824" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 4"/>
-  <text x="320" y="140" text-anchor="middle" font-size="11" font-weight="bold" fill="#ef4444">ZONE DE DANGER</text>
-  <text x="320" y="158" text-anchor="middle" font-size="10" fill="#ef4444">rayon de la charge suspendue</text>
+  <text x="320" y="154" text-anchor="middle" font-size="11" font-weight="bold" fill="#ef4444">ZONE DE DANGER</text>
+  <text x="320" y="172" text-anchor="middle" font-size="10" fill="#ef4444">rayon de la charge suspendue</text>
   <line x1="320" y1="40" x2="320" y2="110" stroke="#e8eaf0" stroke-width="3"/>
   <rect x="290" y="110" width="60" height="30" fill="#181c26" stroke="#38bdf8" stroke-width="2"/>
   <text x="320" y="130" text-anchor="middle" font-size="9" fill="#38bdf8">charge</text>

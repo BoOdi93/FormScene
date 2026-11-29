@@ -54,7 +54,8 @@ Object.assign(DIAGRAMS, {
     <rect x="430" y="50" width="170" height="90" rx="8" fill="#1f2432" stroke="#f59e0b" stroke-width="2"/>
     <text x="515" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#f59e0b">PALAN ⛓️</text>
     <text x="515" y="100" text-anchor="middle" fill="#e8eaf0">CMU et contrôle datés</text>
-    <text x="515" y="120" text-anchor="middle" fill="#9aa2b5">chaîne guidée, pas de coincement</text>
+    <text x="515" y="114" text-anchor="middle" fill="#9aa2b5">chaîne guidée,</text>
+    <text x="515" y="130" text-anchor="middle" fill="#9aa2b5">pas de coincement</text>
   </g>
   <rect x="80" y="180" width="480" height="90" rx="10" fill="#181c26" stroke="#ef4444"/>
   <text x="320" y="212" text-anchor="middle" font-size="12" fill="#ef4444">✘ Jamais d'accessoire bricolé : réduction improvisée, soudure, fil de fer</text>
@@ -298,9 +299,9 @@ Object.assign(DIAGRAMS, {
   <text x="235" y="270" text-anchor="middle" font-size="10" fill="#22c55e">✔ stabilisateur + plaque</text>
   <text x="445" y="270" text-anchor="middle" font-size="10" fill="#22c55e">✔ stabilisateur + plaque</text>
   <g font-size="12">
-    <text x="90" y="110" fill="#e8eaf0">• Vérins sortis à fond selon la notice, grue de niveau</text>
-    <text x="90" y="135" fill="#f59e0b">• Plaques : répartir la pression, surtout sol meuble ou récent</text>
-    <text x="90" y="160" fill="#9aa2b5">• Réseaux enterrés, regards, fosses : reconnus avant l'installation</text>
+    <text x="90" y="85" fill="#e8eaf0">• Vérins sortis à fond selon la notice, grue de niveau</text>
+    <text x="90" y="108" fill="#f59e0b">• Plaques : répartir la pression, surtout sol meuble ou récent</text>
+    <text x="90" y="131" fill="#9aa2b5">• Réseaux enterrés, regards, fosses : reconnus avant l'installation</text>
   </g>
 </svg>`
   },
