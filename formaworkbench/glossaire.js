@@ -106,6 +106,188 @@ Object.assign(DIAGRAMS, {
 </svg>`
   },
 
+  "eg-switch": {
+    caption: "Le switch : le point central du réseau HF — un port par appareil, PoE en option",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <g font-size="11">
+    <text x="320" y="36" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Le switch : le cœur du réseau HF</text>
+    <rect x="40" y="110" width="140" height="60" rx="8" fill="#1f2432" stroke="#38bdf8" stroke-width="2"/>
+    <text x="110" y="135" text-anchor="middle" fill="#e8eaf0">💻 PC / Mac</text>
+    <text x="110" y="155" text-anchor="middle" font-size="10" fill="#9aa2b5">WWB installé</text>
+    <rect x="250" y="70" width="140" height="190" rx="8" fill="#1f2432" stroke="#22c55e" stroke-width="2"/>
+    <text x="320" y="94" text-anchor="middle" font-weight="bold" fill="#22c55e">🔀 Switch</text>
+    <rect x="266" y="110" width="108" height="24" rx="4" fill="#141824" stroke="#2a3040"/>
+    <text x="320" y="126" text-anchor="middle" font-size="9.5" fill="#9aa2b5">port 1 — PC</text>
+    <rect x="266" y="144" width="108" height="24" rx="4" fill="#141824" stroke="#2a3040"/>
+    <text x="320" y="160" text-anchor="middle" font-size="9.5" fill="#22c55e">port 2 — PoE</text>
+    <rect x="266" y="178" width="108" height="24" rx="4" fill="#141824" stroke="#2a3040"/>
+    <text x="320" y="194" text-anchor="middle" font-size="9.5" fill="#22c55e">port 3 — PoE</text>
+    <rect x="266" y="212" width="108" height="24" rx="4" fill="#141824" stroke="#2a3040"/>
+    <text x="320" y="228" text-anchor="middle" font-size="9.5" fill="#22c55e">port 4 — PoE</text>
+    <rect x="450" y="80" width="150" height="50" rx="8" fill="#1f2432" stroke="#2a3040"/>
+    <text x="525" y="105" text-anchor="middle" fill="#e8eaf0">📻 Récepteur 1</text>
+    <rect x="450" y="150" width="150" height="50" rx="8" fill="#1f2432" stroke="#2a3040"/>
+    <text x="525" y="175" text-anchor="middle" fill="#e8eaf0">📻 Récepteur 2</text>
+    <rect x="450" y="220" width="150" height="50" rx="8" fill="#1f2432" stroke="#2a3040"/>
+    <text x="525" y="245" text-anchor="middle" fill="#e8eaf0">📡 Antenne active</text>
+  </g>
+  <g stroke="#2a3040" stroke-width="2">
+    <line x1="180" y1="122" x2="250" y2="122"/>
+    <line x1="390" y1="156" x2="450" y2="105"/>
+    <line x1="390" y1="190" x2="450" y2="175"/>
+    <line x1="390" y1="224" x2="450" y2="245"/>
+  </g>
+  <text x="320" y="288" text-anchor="middle" font-size="10.5" fill="#9aa2b5">réseau dédié à la HF, jamais partagé avec la vidéo ou l'accueil</text>
+  <text x="320" y="306" text-anchor="middle" font-size="10.5" fill="#9aa2b5">PoE : vérifier le budget de puissance du switch</text>
+</svg>`
+  },
+
+  "eg-lin": {
+    caption: "Linéaire vs non linéaire : un système non linéaire crée des fréquences nouvelles (intermodulation)",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <g font-size="11">
+    <text x="320" y="36" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Linéaire ou non linéaire ?</text>
+    <rect x="40" y="60" width="270" height="190" rx="8" fill="#141824" stroke="#2a3040"/>
+    <text x="175" y="84" text-anchor="middle" font-weight="bold" fill="#22c55e">système linéaire</text>
+    <text x="60" y="110" text-anchor="start" font-size="10" fill="#9aa2b5">entrée : f₁</text>
+    <polyline points="60,125 70,118 80,132 90,118 100,132 110,118 120,132 130,118 140,132 150,118 160,132 170,118 180,132" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="60" y="168" text-anchor="start" font-size="10" fill="#9aa2b5">sortie : f₁ amplifiée, identique</text>
+    <polyline points="60,190 70,178 80,202 90,178 100,202 110,178 120,202 130,178 140,202 150,178 160,202 170,178 180,202" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+    <rect x="330" y="60" width="270" height="190" rx="8" fill="#141824" stroke="#2a3040"/>
+    <text x="465" y="84" text-anchor="middle" font-weight="bold" fill="#ef4444">système non linéaire</text>
+    <text x="350" y="110" text-anchor="start" font-size="10" fill="#9aa2b5">entrée : f₁ + f₂</text>
+    <polyline points="350,125 360,115 370,131 380,113 390,133 400,114 410,132 420,116 430,131 440,114 450,132 460,116 470,130 480,115 490,131" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="350" y="168" text-anchor="start" font-size="10" fill="#9aa2b5">sortie : f₁, f₂ + produits parasites</text>
+    <polyline points="350,190 360,180 370,196 380,179 390,197 400,180 410,196 420,180 430,196 440,181 450,195 460,182 470,194 480,182 490,194" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+    <rect x="520" y="172" width="6" height="45" fill="#ef4444"/>
+    <text x="523" y="232" text-anchor="middle" font-size="9.5" fill="#ef4444">2f₁−f₂</text>
+  </g>
+  <text x="320" y="286" text-anchor="middle" font-size="11" fill="#9aa2b5">non linéaire = le mélange crée des fréquences fantômes : l'intermodulation</text>
+</svg>`
+  },
+
+  "eg-fdiv": {
+    caption: "Frequency diversity : deux porteuses simultanées pour un seul son, bascule sans coupure",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <g font-size="11">
+    <text x="320" y="36" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Frequency diversity (Axient Digital)</text>
+    <rect x="60" y="135" width="150" height="60" rx="8" fill="#1f2432" stroke="#f59e0b" stroke-width="2"/>
+    <text x="135" y="160" text-anchor="middle" fill="#e8eaf0">🎤 Émetteur</text>
+    <text x="135" y="180" text-anchor="middle" font-size="9.5" fill="#9aa2b5">émet A + B en même temps</text>
+    <rect x="430" y="135" width="150" height="60" rx="8" fill="#1f2432" stroke="#22c55e" stroke-width="2"/>
+    <text x="505" y="160" text-anchor="middle" fill="#e8eaf0">📻 Récepteur</text>
+    <text x="505" y="180" text-anchor="middle" font-size="9.5" fill="#9aa2b5">bascule sans coupure</text>
+  </g>
+  <line x1="210" y1="150" x2="430" y2="150" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="210" y1="180" x2="430" y2="180" stroke="#a855f7" stroke-width="2"/>
+  <g font-size="11">
+    <text x="320" y="140" text-anchor="middle" fill="#38bdf8">porteuse A</text>
+    <text x="320" y="198" text-anchor="middle" fill="#ef4444">B brouillée ✗ — bascule immédiate sur A</text>
+    <text x="320" y="250" text-anchor="middle" fill="#9aa2b5">deux porteuses simultanées pour un seul canal audio</text>
+    <text x="320" y="272" text-anchor="middle" fill="#9aa2b5">si une fréquence est brouillée, l'autre continue : le son ne coupe pas</text>
+  </g>
+</svg>`
+  },
+
+  "eg-sm": {
+    caption: "Spectrum Manager : un scanner RF dédié, raccordé au réseau, qui surveille le spectre en continu",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <g font-size="11">
+    <text x="320" y="36" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Spectrum Manager : le scanner dédié</text>
+    <rect x="250" y="60" width="140" height="50" rx="8" fill="#0c2d3d" stroke="#38bdf8" stroke-width="2"/>
+    <text x="320" y="82" text-anchor="middle" font-weight="bold" fill="#38bdf8">🖥 WWB</text>
+    <text x="320" y="100" text-anchor="middle" font-size="9.5" fill="#9aa2b5">reçoit les scans</text>
+    <rect x="210" y="150" width="220" height="56" rx="8" fill="#1f2432" stroke="#f59e0b" stroke-width="2"/>
+    <text x="320" y="174" text-anchor="middle" font-weight="bold" fill="#f59e0b">📡 Spectrum Manager</text>
+    <text x="320" y="192" text-anchor="middle" font-size="9.5" fill="#9aa2b5">scanner dédié, raccordé au réseau</text>
+    <rect x="70" y="232" width="140" height="44" rx="8" fill="#1f2432" stroke="#2a3040"/>
+    <text x="140" y="258" text-anchor="middle" font-size="10" fill="#e8eaf0">📻 Récepteur 1</text>
+    <rect x="250" y="232" width="140" height="44" rx="8" fill="#1f2432" stroke="#2a3040"/>
+    <text x="320" y="258" text-anchor="middle" font-size="10" fill="#e8eaf0">📻 Récepteur 2</text>
+    <rect x="430" y="232" width="140" height="44" rx="8" fill="#1f2432" stroke="#2a3040"/>
+    <text x="500" y="258" text-anchor="middle" font-size="10" fill="#e8eaf0">📻 Récepteur 3</text>
+  </g>
+  <g stroke="#2a3040" stroke-width="2">
+    <line x1="320" y1="110" x2="320" y2="150"/>
+    <line x1="300" y1="206" x2="140" y2="232"/>
+    <line x1="320" y1="206" x2="320" y2="232"/>
+    <line x1="340" y1="206" x2="500" y2="232"/>
+  </g>
+  <text x="320" y="304" text-anchor="middle" font-size="10.5" fill="#9aa2b5">il scanne en continu, même pendant que les récepteurs jouent le show</text>
+</svg>`
+  },
+
+  "eg-omni": {
+    caption: "Antenne omnidirectionnelle : elle reçoit à 360°, sans viser — au prix d'une portée réduite",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <g font-size="11">
+    <text x="320" y="36" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Omni vs directionnelle</text>
+    <circle cx="170" cy="160" r="75" fill="#14532d" opacity="0.35" stroke="#22c55e" stroke-width="2"/>
+    <circle cx="170" cy="160" r="4" fill="#22c55e"/>
+    <rect x="168" y="118" width="4" height="34" fill="#9aa2b5"/>
+    <text x="170" y="165" text-anchor="middle" font-size="10" fill="#22c55e">360°</text>
+    <polygon points="410,160 565,115 585,160 565,205" fill="#0c2d3d" opacity="0.7" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="410" cy="160" r="4" fill="#38bdf8"/>
+    <rect x="408" y="122" width="4" height="30" fill="#9aa2b5"/>
+    <text x="170" y="272" text-anchor="middle" font-size="10.5" fill="#22c55e">omni : couvre tout autour</text>
+    <text x="500" y="272" text-anchor="middle" font-size="10.5" fill="#38bdf8">directionnelle : vise la scène</text>
+  </g>
+  <text x="320" y="304" text-anchor="middle" font-size="10.5" fill="#9aa2b5">l'omni simplifie la couverture, mais capte aussi les côtés et a une portée réduite</text>
+</svg>`
+  },
+
+  "eg-psm": {
+    caption: "La gamme PSM : émetteur P10T+ stéréo, récepteurs bodypack P10R+, canaux coordonnés dans WWB",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <g font-size="11">
+    <text x="320" y="36" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">La gamme PSM : les retours in-ear Shure</text>
+    <rect x="60" y="110" width="170" height="70" rx="8" fill="#1f2432" stroke="#22c55e" stroke-width="2"/>
+    <text x="145" y="138" text-anchor="middle" font-weight="bold" fill="#e8eaf0">🎚 P10T+</text>
+    <text x="145" y="158" text-anchor="middle" font-size="9.5" fill="#9aa2b5">émetteur stéréo</text>
+    <text x="145" y="172" text-anchor="middle" font-size="9.5" fill="#9aa2b5">2 canaux HF</text>
+    <rect x="410" y="110" width="170" height="70" rx="8" fill="#1f2432" stroke="#38bdf8" stroke-width="2"/>
+    <text x="495" y="138" text-anchor="middle" font-weight="bold" fill="#e8eaf0">📟 P10R+</text>
+    <text x="495" y="158" text-anchor="middle" font-size="9.5" fill="#9aa2b5">bodypack</text>
+    <text x="495" y="172" text-anchor="middle" font-size="9.5" fill="#9aa2b5">un par musicien</text>
+  </g>
+  <line x1="230" y1="145" x2="410" y2="145" stroke="#38bdf8" stroke-width="2"/>
+  <text x="320" y="135" text-anchor="middle" font-size="10" fill="#38bdf8">onde HF</text>
+  <g font-size="11">
+    <text x="320" y="222" text-anchor="middle" fill="#e8eaf0">🎧 intra-auriculaires : un mix personnalisé par musicien</text>
+    <text x="320" y="250" text-anchor="middle" fill="#9aa2b5">canaux coordonnés dans WWB au même titre que les micros</text>
+    <text x="320" y="275" text-anchor="middle" fill="#9aa2b5">PSM1000+ : tournées et grandes productions — PSM900 : salles et événements</text>
+  </g>
+</svg>`
+  },
+
+  "eg-save": {
+    caption: "Les sauvegardes .wwb : tout le show (inventaire, scans, coordination) se recharge tel quel",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <g font-size="11">
+    <text x="320" y="36" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Les sauvegardes (.wwb)</text>
+    <rect x="50" y="100" width="160" height="100" rx="8" fill="#1f2432" stroke="#2a3040"/>
+    <text x="130" y="126" text-anchor="middle" font-weight="bold" fill="#38bdf8">1. Préparation</text>
+    <text x="70" y="150" text-anchor="start" font-size="10" fill="#e8eaf0">• inventaire</text>
+    <text x="70" y="168" text-anchor="start" font-size="10" fill="#e8eaf0">• scans RF</text>
+    <text x="70" y="186" text-anchor="start" font-size="10" fill="#e8eaf0">• coordination</text>
+    <rect x="240" y="100" width="160" height="100" rx="8" fill="#0c2d3d" stroke="#22c55e" stroke-width="2"/>
+    <text x="320" y="126" text-anchor="middle" font-weight="bold" fill="#22c55e">2. Fichier .wwb</text>
+    <text x="320" y="152" text-anchor="middle" font-size="10" fill="#e8eaf0">sauvegarde complète</text>
+    <text x="320" y="170" text-anchor="middle" font-size="10" fill="#9aa2b5">show + inventaire</text>
+    <rect x="430" y="100" width="160" height="100" rx="8" fill="#1f2432" stroke="#2a3040"/>
+    <text x="510" y="126" text-anchor="middle" font-weight="bold" fill="#f59e0b">3. Show suivant</text>
+    <text x="510" y="152" text-anchor="middle" font-size="10" fill="#e8eaf0">rechargé tel quel</text>
+    <text x="510" y="170" text-anchor="middle" font-size="10" fill="#9aa2b5">prêt à redéployer</text>
+  </g>
+  <g stroke="#2a3040" stroke-width="2">
+    <line x1="210" y1="150" x2="240" y2="150"/>
+    <line x1="400" y1="150" x2="430" y2="150"/>
+  </g>
+  <text x="320" y="240" text-anchor="middle" font-size="11" fill="#9aa2b5">une sauvegarde par événement : reprise rapide, historique des fréquences</text>
+  <text x="320" y="262" text-anchor="middle" font-size="11" fill="#9aa2b5">sauvegarder avant de quitter la régie — et garder une copie du fichier</text>
+</svg>`
+  },
+
   "eg-squelch-gain": {
     caption: "Gain RF et squelch : régler la sensibilité du récepteur sans ouvrir la porte au bruit",
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
@@ -207,7 +389,7 @@ const GLOSSAIRE = [
     ]
   },
   {
-    id: "eg-deploiement", label: "déploiement", scope: ["coordination"],
+    id: "eg-deploiement", label: "déploiement", scope: ["decouverte", "coordination"],
     title: "Le déploiement (Deploy)", figure: "ww-coordination",
     body: [
       "Le <b>déploiement</b> envoie les fréquences calculées vers les appareils via le réseau : récepteurs puis émetteurs synchronisés (IR ou automatique selon les gammes).",
@@ -216,7 +398,7 @@ const GLOSSAIRE = [
     ]
   },
   {
-    id: "eg-monitor", label: "monitoring", scope: ["coordination"],
+    id: "eg-monitor", label: "monitoring", scope: ["decouverte", "coordination"],
     title: "Le monitoring temps réel", figure: "ww-monitor",
     body: [
       "Le <b>monitoring</b> affiche en direct l'état de chaque canal : <b>niveau RF reçu</b>, niveau audio, <b>batterie</b>, connexion réseau.",
@@ -225,7 +407,7 @@ const GLOSSAIRE = [
     ]
   },
   {
-    id: "eg-showmode", label: "Show Mode", scope: ["coordination"],
+    id: "eg-showmode", label: "Show Mode", aliases: ["Show Modes"], scope: ["decouverte", "coordination"],
     title: "Show Mode", figure: "ww-monitor",
     body: [
       "Le <b>Show Mode</b> est le mode « spectacle » de WWB : interface simplifiée et verrouillée, focalisée sur le monitoring.",
@@ -340,6 +522,87 @@ const GLOSSAIRE = [
       "Avantages : moins de câbles et d'antennes, niveau RF homogène sur tous les récepteurs, alimentation centralisée.",
       "Le coupleur est <b>actif</b> : il amplifie et distribue le signal proprement ; un simple T électrique n'en est pas un et dégrade le niveau et le bruit."
     ]
+  },
+  {
+    id: "eg-switch", label: "switch", scope: ["decouverte", "materiel"],
+    title: "Le switch réseau", figure: "eg-switch",
+    body: [
+      "Le <b>switch</b> est le point central du réseau HF : il relie le PC (WWB) à tous les récepteurs et antennes actives, et chaque appareil y occupe un port.",
+      "On choisit un switch de qualité, sur un <b>réseau dédié</b> à la HF : partager le réseau avec la vidéo ou l'accueil expose le déploiement et le monitoring à des coupures.",
+      "En version <b>PoE</b>, il alimente aussi les appareils par le câble : un seul câble par récepteur. Attention au budget de puissance : un switch surchargé déconnecte des appareils en pleine représentation."
+    ]
+  },
+  {
+    id: "eg-bande", label: "bande de fréquences", aliases: ["bande", "bandes"], scope: ["decouverte", "coordination"],
+    title: "Les bandes de fréquences (accès)", figure: "eg-bandes",
+    body: [
+      "Une <b>bande de fréquences</b> est la plage dans laquelle travaillent vos HF : en France, l'UHF 470–694 MHz (avec licence), plus les bandes secondaires 823–832 MHz, 863–865 MHz et 2,4 GHz.",
+      "Chaque appareil Shure possède un <b>accès</b> : la sous-bande dans laquelle il peut émettre. Un même show doit regrouper des appareils aux accès compatibles.",
+      "Dans WWB, la coordination ne propose des fréquences que dans les bandes réellement disponibles pour vos appareils et autorisées sur le lieu."
+    ]
+  },
+  {
+    id: "eg-lin", label: "non linéaire", scope: ["coordination"],
+    title: "Linéaire / non linéaire : d'où vient l'intermodulation", figure: "eg-lin",
+    body: [
+      "Un système <b>linéaire</b> amplifie sans déformer : à une entrée f₁ correspond une sortie f₁, plus forte mais identique.",
+      "Un système <b>non linéaire</b> déforme : plusieurs porteuses qui le traversent se mélangent et créent des fréquences nouvelles — les <b>produits d'intermodulation</b> (2f₁−f₂, 2f₂−f₁…).",
+      "Étages non linéaires typiques : sortie d'émetteur, entrée RF du récepteur, coupleur saturé, émetteur trop proche des antennes. D'où les règles : espacer les fréquences, limiter le gain, éloigner les émetteurs des antennes."
+    ]
+  },
+  {
+    id: "eg-calc", label: "Calculate Compatibility", scope: ["coordination"],
+    title: "Calculate Compatibility : le moteur de coordination", figure: "ww-coordination",
+    body: [
+      "<b>Calculate Compatibility</b> est le moteur de coordination de WWB : à partir du scan, des canaux TV, de l'inventaire et des exclusions, il calcule des <b>jeux de fréquences compatibles</b>.",
+      "On paramètre le nombre de canaux et les <b>marges de sécurité</b> : un jeu trop serré laisse le show sans réserve face aux aléas du terrain.",
+      "Le résultat se vérifie (niveaux RF, walk test) avant le <b>déploiement</b> : calculer n'est que la moitié du travail, le terrain confirme."
+    ]
+  },
+  {
+    id: "eg-sauvegarde", label: "sauvegardes", aliases: ["sauvegarde", ".wwb"], scope: ["decouverte", "coordination"],
+    title: "Les sauvegardes (.wwb)", figure: "eg-save",
+    body: [
+      "Les <b>sauvegardes</b> de WWB sont des fichiers <b>.wwb</b> : ils conservent l'inventaire, les scans, la coordination et les réglages du show.",
+      "Une sauvegarde par événement permet de <b>recharger le show suivant tel quel</b> : on vérifie le spectre, on ajuste si besoin, on redéploie.",
+      "Réflexe : sauvegarder avant de quitter la régie, et garder une copie du fichier (clé USB, dossier partagé) — comme un conducteur, le .wwb fait partie du dossier du show."
+    ]
+  },
+  {
+    id: "eg-fdiv", label: "frequency diversity", scope: ["materiel"],
+    title: "Frequency diversity (Axient Digital)", figure: "eg-fdiv",
+    body: [
+      "Le <b>frequency diversity</b> est la redondance signature d'Axient Digital : l'émetteur transmet <b>deux porteuses simultanées</b> pour un seul canal audio.",
+      "Le récepteur reçoit les deux : si une fréquence est brouillée ou perd en niveau, il <b>basculera sur l'autre sans coupure</b> audible.",
+      "En coordination, chaque canal en <b>frequency diversity</b> réserve deux fréquences : WWB les calcule et les surveille toutes les deux."
+    ]
+  },
+  {
+    id: "eg-sm", label: "Spectrum Manager", scope: ["materiel"],
+    title: "Spectrum Manager : le scanner dédié", figure: "eg-sm",
+    body: [
+      "Le <b>Spectrum Manager</b> est un scanner RF dédié de la gamme Axient : raccordé au réseau, il balaie le spectre en continu et envoie les résultats à WWB.",
+      "Contrairement à un scan ponctuel réalisé avec les récepteurs, il surveille <b>en permanence</b> : une nouvelle occupation (TV, autre production) remonte aussitôt.",
+      "Il alimente la coordination de données à jour et peut piloter un <b>changement de fréquence préventif</b> des canaux menacés, avant que le show ne soit perturbé."
+    ]
+  },
+  {
+    id: "eg-omni", label: "omnidirectionnelle", scope: ["materiel"],
+    title: "L'antenne omnidirectionnelle", figure: "eg-omni",
+    body: [
+      "Une antenne <b>omnidirectionnelle</b> reçoit à 360° : elle couvre tout autour d'elle, sans avoir à viser une zone.",
+      "Avantage : pas d'orientation à régler, couverture simple des scènes larges ou décentrées. Limite : <b>portée plus réduite</b>, et elle capte aussi tout ce qui vient des côtés (parasites, réflexions).",
+      "En régie HF, on la réserve aux configurations simples ; dès que la densité de canaux monte, une directionnelle (log-périodique) bien visée offre un signal plus propre."
+    ]
+  },
+  {
+    id: "eg-psm", label: "PSM1000+", aliases: ["PSM900", "PSM"], scope: ["decouverte", "materiel"],
+    title: "La gamme PSM (in-ear Shure)", figure: "eg-psm",
+    body: [
+      "<b>PSM1000+</b> est la gamme de retours in-ear haut de gamme de Shure : un émetteur stéréo <b>P10T+</b> (2 canaux HF) alimente plusieurs récepteurs bodypack <b>P10R+</b>.",
+      "Chaque musicien reçoit son <b>mix personnalisé</b> dans ses intra-auriculaires ; la gamme <b>PSM900</b> couvre les besoins plus compacts.",
+      "Dans WWB, les canaux PSM se coordonnent <b>au même titre que les micros</b> : leurs émetteurs occupent des fréquences et comptent dans Calculate Compatibility."
+    ]
   }
 ];
 
@@ -381,7 +644,7 @@ const HOTSPOTS = {
   "ww-coordination": [
     { label: "scan RF", term: "eg-scan" },
     { label: "canaux TV", term: "eg-tv" },
-    { label: "Calculate", term: "eg-compatible" },
+    { label: "Calculate", term: "eg-calc" },
     { label: "Deploy", term: "eg-deploiement" }
   ],
   "ww-monitor": [
@@ -419,11 +682,15 @@ const HOTSPOTS = {
   ],
   "ww-gammes": [
     { label: "Axient", term: "eg-axient" },
-    { label: "PSM1000+", term: "eg-inear" }
+    { label: "PSM1000+", term: "eg-psm" },
+    { label: "Spectrum", term: "eg-sm" },
+    { label: "Manager", term: "eg-sm" },
+    { label: "redondance", term: "eg-fdiv" }
   ],
   "ww-antennes": [
     { label: "Log-périodique", term: "eg-logper" },
-    { label: "Hélice", term: "eg-helice" }
+    { label: "Hélice", term: "eg-helice" },
+    { label: "Omni", term: "eg-omni" }
   ],
   "ww-coupleurs": [
     { label: "Coupleur d'antennes", term: "eg-coupleur" },
