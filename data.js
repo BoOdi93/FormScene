@@ -485,7 +485,7 @@ const MODULES = [
         title: "Accroche, pré-rig et sécurité mécanique",
         figure: "lumi-truss",
         body: [
-          "<b>Surette de sécurité (safety bond)</b> obligatoire sur tout projecteur accroché en hauteur : elle retient l'appareil si la fixation lâche.",
+          "<b>Élingue de sécurité (safety bond)</b> obligatoire sur tout projecteur accroché en hauteur : elle retient l'appareil si la fixation lâche.",
           "Les <b>colliers (clamps)</b> doivent être serrés à fond et adaptés au diamètre du tube (48 mm standard). Un collier desserré glisse et casse.",
           "<b>Charge</b> : respecter la charge admissible des trusses et perches. Les élingues et points d'accrochage relèvent de la prévention (souvent contre-visés par la sécurité du lieu).",
           "Vérifier les <b>grilles de protection</b> sur les projecteurs accessibles, et la <b>chaîne de levage</b> des ponts (manuel ou motorisé) avant toute montée de charge.",
@@ -520,7 +520,7 @@ const MODULES = [
       },
       {
         q: "Que place-t-on sur le dernier appareil d'une ligne DMX ?",
-        choices: ["Un splitteur", "Un bouchon de terminaison 120 Ω", "Un node Art-Net", "Une surette"],
+        choices: ["Un splitteur", "Un bouchon de terminaison 120 Ω", "Un node Art-Net", "Une élingue"],
         answer: 1,
         expl: "Le dernier appareil de la ligne reçoit un bouchon de terminaison 120 Ω : il absorbe le signal réfléchi en fin de ligne (impédance caractéristique du câble), qui sinon corrompt les données (scintillements, sauts)."
       },
@@ -544,9 +544,9 @@ const MODULES = [
       },
       {
         q: "Quelle sécurité est obligatoire sur un projecteur accroché en hauteur ?",
-        choices: ["Un fusible", "Une surette de sécurité (safety bond)", "Un disjoncteur dédié", "Un étiquetage NF"],
+        choices: ["Un fusible", "Une élingue de sécurité (safety bond)", "Un disjoncteur dédié", "Un étiquetage NF"],
         answer: 1,
-        expl: "La surette (safety bond) est obligatoire sur tout projecteur accroché en hauteur : si le collier lâche, elle retient l'appareil. Le collier seul ne suffit jamais — c'est vérifié en commission de sécurité."
+        expl: "L'élingue (safety bond) est obligatoire sur tout projecteur accroché en hauteur : si le collier lâche, elle retient l'appareil. Le collier seul ne suffit jamais — c'est vérifié en commission de sécurité."
       },
       {
         q: "Sur une LED à basse intensité qui « saute », quelle amélioration apporter ?",
