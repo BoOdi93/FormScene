@@ -253,7 +253,7 @@ Object.assign(DIAGRAMS, {
     <text x="570" y="103" font-size="11" fill="#9aa2b5">puissance</text>
     <rect x="470" y="180" width="120" height="56" rx="8" fill="#1f2432" stroke="#22c55e"/>
     <text x="530" y="204" fill="#e8eaf0">🔊 Enceintes</text>
-    <text x="530" y="224" font-size="11" fill="#9aa2b5">FA/FO + retours</text>
+    <text x="530" y="224" font-size="11" fill="#9aa2b5">FOH + retours</text>
   </g>
   <g stroke="#22c55e" stroke-width="2" fill="#22c55e">
     <line x1="120" y1="88" x2="146" y2="88"/><polygon points="150,88 142,84 142,92"/>
@@ -295,7 +295,7 @@ Object.assign(DIAGRAMS, {
   },
 
   "son-diffusion": {
-    caption: "Façade (FA/FO) vers le public, retours (wedges) vers les artistes",
+    caption: "Façade (FOH — front of house) vers le public, retours (wedges) vers les artistes",
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
   <rect x="40" y="40" width="560" height="240" rx="10" fill="none" stroke="#2a3040"/>
   <rect x="60" y="60" width="180" height="90" fill="#1f2432" stroke="#2a3040"/>
@@ -314,7 +314,7 @@ Object.assign(DIAGRAMS, {
     <rect x="204" y="170" width="36" height="60" rx="4"/>
   </g>
   <path d="M78 170 q30 -50 100 -55" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5 4"/>
-  <text x="150" y="252" font-size="11" fill="#3b82f6">diffusion principale FA/FO</text>
+  <text x="150" y="252" font-size="11" fill="#3b82f6">diffusion principale FOH</text>
   <rect x="300" y="60" width="280" height="200" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
     <text x="320" y="90" font-weight="bold" fill="#e8eaf0">Réflexes anti-larsen</text>

@@ -235,7 +235,7 @@ const MODULES = [
         title: "Diffusion et retours",
         figure: "son-diffusion",
         body: [
-          "Le <b>FA/FO (face/avant de scène)</b> désigne la diffusion principale vers le public. Les <b>retours de scène</b> (wedges) permettent aux artistes de s'entendre.",
+          "Le <b>FOH (front of house)</b> désigne la diffusion principale vers le public. Les <b>retours de scène</b> (wedges) permettent aux artistes de s'entendre.",
           "Les <b>enceintes actives</b> intègrent l'amplification ; les <b>passives</b> nécessitent un ampli externe et un câblage de puissance dimensionné (section en mm², impédance totale ≥ charge mini de l'ampli).",
           "La <b>balance retours / façade</b> : trop de retours = larsen et façade polluée. Les systèmes in-ear réduisent le volume sur scène.",
           "Le <b>larsen (feedback)</b> apparaît quand un micro capte sa propre diffusion : corriger par placement, EQ ciblé (couper la fréquence qui accroche) ou réduction de gain.",
@@ -328,10 +328,10 @@ const MODULES = [
         expl: "Un câble HP n'a pas de blindage : utilisé en micro, il capte les champs parasites (secteur, variateurs, éclairage) → ronflette 50 Hz et sifflements. Le câble micro est blindé, c'est précisément sa fonction."
       },
       {
-        q: "Que signifie FA/FO ?",
-        choices: ["Façade / Fond", "Face / Front de scène (diffusion principale)", "Faible / Fort", "Fréquence / Oscillation"],
-        answer: 1,
-        expl: "FA/FO = Front of House : la diffusion principale face au public. La console façade se place côté public ; la console retours (monitor) se place côté scène, dédiée aux mix des musiciens."
+        q: "Que signifie FOH (front of house) ?",
+        choices: ["La diffusion principale, face au public — et par extension la position de mixage façade", "La console retours côté scène", "Le fond de la salle", "Le front de scène des artistes"],
+        answer: 0,
+        expl: "FOH = Front of House : la diffusion principale face au public. La console façade (FOH) se place côté public ; la console retours (monitor) se place côté scène, dédiée aux mix des musiciens."
       },
       {
         q: "Un micro siffle en larsen. Première action logique ?",
