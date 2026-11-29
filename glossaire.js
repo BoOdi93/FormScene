@@ -1150,13 +1150,7 @@ GLOSSAIRE.push(
       "Physiquement, c'est le même phénomène qu'une corde dont l'onde revient : les réflexions s'additionnent au signal utile. Le bouchon (résistance 120 Ω entre Data+ et Data−) absorbe l'énergie résiduelle — obligatoire sur les longues lignes et les installations chargées."
     ]
   },
-  {
-    id: "a-artnet", label: "Art-Net", scope: [], title: "Art-Net et sACN", figure: "lumi-dmx",
-    definition: [
-      "<b>Art-Net</b> et <b>sACN</b> (E1.31) transportent les univers DMX sur Ethernet : un paquet UDP embarque 512 canaux, les nodes les reconvertissent en DMX physique.",
-      "Intérêt : dépasser la limite de l'univers unique et des longues lignes série — des milliers de canaux sur un seul câble réseau. sACN gère nativement le multi-cast et la priorité de sources ; Art-Net reste très répandu en consoles. Le principe reste le même : la trame DMX originelle voyage en IP."
-    ]
-  },
+
   {
     id: "a-triac", label: "triac", scope: [], title: "Le triac (gradateur)", figure: "a-triac",
     definition: [
@@ -1532,7 +1526,7 @@ const HOTSPOTS = {
     { label: "A009", term: "a-adresse-dmx" },
     { label: "A017", term: "a-adresse-dmx" },
     { label: "120 Ω", term: "a-termination" },
-    { label: "Art-Net", term: "a-artnet" }
+    { label: "Art-Net", term: "g-artnet" }
   ],
   "lumi-gradateur": [
     { label: "Découpage de phase", term: "g-gradateur" },
@@ -2334,3 +2328,100 @@ Object.assign(DIAGRAMS, {
   }
 
 });
+
+/* ---------------- Sous-fiches : Art-Net et sACN ---------------- */
+
+Object.assign(DIAGRAMS, {
+
+  "g-artnet": {
+    caption: "Art-Net : la console diffuse les univers DMX sur Ethernet ; chaque node les reconvertit en lignes DMX physiques",
+    svg: `<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="240" y="18" width="160" height="46" rx="8" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="320" y="37" text-anchor="middle" font-size="13" font-weight="bold" fill="#8b5cf6">CONSOLE</text>
+  <text x="320" y="55" text-anchor="middle" font-size="10" fill="#9aa2b5">serveur Art-Net</text>
+  <line x1="320" y1="64" x2="320" y2="96" stroke="#8b5cf6" stroke-width="2"/>
+  <polygon points="315,96 325,96 320,104" fill="#8b5cf6"/>
+  <rect x="250" y="104" width="140" height="36" rx="8" fill="#181c26" stroke="#2a3040" stroke-width="2"/>
+  <text x="320" y="127" text-anchor="middle" font-size="11" font-weight="bold" fill="#e8eaf0">SWITCH RJ45</text>
+  <g stroke="#4b5563" stroke-width="1.5">
+    <line x1="320" y1="140" x2="120" y2="172"/>
+    <line x1="320" y1="140" x2="320" y2="172"/>
+    <line x1="320" y1="140" x2="520" y2="172"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="40" y="175" width="180" height="52" rx="8" fill="#181c26" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="130" y="196" font-size="11" font-weight="bold" fill="#38bdf8">NODE ART-NET</text>
+    <text x="130" y="214" font-size="10" fill="#9aa2b5">univers 0-0 → lignes DMX</text>
+    <rect x="230" y="175" width="180" height="52" rx="8" fill="#181c26" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="320" y="196" font-size="11" font-weight="bold" fill="#38bdf8">NODE ART-NET</text>
+    <text x="320" y="214" font-size="10" fill="#9aa2b5">univers 0-1 → lignes DMX</text>
+    <rect x="420" y="175" width="180" height="52" rx="8" fill="#181c26" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="510" y="196" font-size="11" font-weight="bold" fill="#38bdf8">NODE ART-NET</text>
+    <text x="510" y="214" font-size="10" fill="#9aa2b5">univers 0-2 → lignes DMX</text>
+  </g>
+  <rect x="40" y="260" width="560" height="95" rx="10" fill="#181c26" stroke="#2a3040" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="320" y="287" font-size="12" font-weight="bold" fill="#e8eaf0">1 paquet UDP = 1 univers DMX complet (512 canaux)</text>
+    <text x="320" y="310" font-size="11" fill="#9aa2b5">Des milliers de canaux passent sur un seul câble réseau</text>
+    <text x="320" y="332" font-size="11" fill="#9aa2b5">Univers numérotés 0-0, 0-1, 0-2… — numérotation cohérente entre console et nodes</text>
+  </g>
+</svg>`
+  },
+
+  "g-sacn": {
+    caption: "sACN (E1.31) : les univers DMX voyagent en multicast sur le réseau, avec gestion de priorité entre consoles",
+    svg: `<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="50" y="18" width="170" height="50" rx="8" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="135" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#8b5cf6">CONSOLE 1</text>
+  <text x="135" y="56" text-anchor="middle" font-size="9.5" fill="#9aa2b5">priorité 100 (principale)</text>
+  <rect x="420" y="18" width="170" height="50" rx="8" fill="#1f2432" stroke="#f59e0b" stroke-width="2"/>
+  <text x="505" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#f59e0b">CONSOLE 2</text>
+  <text x="505" y="56" text-anchor="middle" font-size="9.5" fill="#9aa2b5">priorité 50 (secours)</text>
+  <line x1="135" y1="68" x2="295" y2="100" stroke="#8b5cf6" stroke-width="1.5"/>
+  <line x1="505" y1="68" x2="345" y2="100" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="250" y="100" width="140" height="36" rx="8" fill="#181c26" stroke="#2a3040" stroke-width="2"/>
+  <text x="320" y="123" text-anchor="middle" font-size="11" font-weight="bold" fill="#e8eaf0">SWITCH RJ45</text>
+  <g stroke="#4b5563" stroke-width="1.5">
+    <line x1="320" y1="136" x2="135" y2="172"/>
+    <line x1="320" y1="136" x2="505" y2="172"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="50" y="175" width="170" height="52" rx="8" fill="#181c26" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="135" y="196" font-size="11" font-weight="bold" fill="#38bdf8">NODE sACN</text>
+    <text x="135" y="214" font-size="10" fill="#9aa2b5">abonné à l'univers 1</text>
+    <rect x="420" y="175" width="170" height="52" rx="8" fill="#181c26" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="505" y="196" font-size="11" font-weight="bold" fill="#38bdf8">NODE sACN</text>
+    <text x="505" y="214" font-size="10" fill="#9aa2b5">abonné à l'univers 1</text>
+  </g>
+  <text x="320" y="252" text-anchor="middle" font-size="11" font-weight="bold" fill="#38bdf8">MULTICAST : un seul flux par univers, tous les récepteurs abonnés le reçoivent</text>
+  <rect x="40" y="270" width="560" height="95" rx="10" fill="#181c26" stroke="#2a3040" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="320" y="297" font-size="12" font-weight="bold" fill="#e8eaf0">Priorité : 2 consoles émettent le même univers → la plus prioritaire gagne</text>
+    <text x="320" y="320" font-size="11" fill="#9aa2b5">Si la console principale tombe, le secours prend le relais automatiquement</text>
+    <text x="320" y="342" font-size="11" fill="#9aa2b5">Norme ANSI E1.31 — apparaît souvent sous ce nom dans les menus des consoles</text>
+  </g>
+</svg>`
+  }
+
+});
+
+GLOSSAIRE.push(
+
+  {
+    id: "g-artnet", label: "Art-Net", scope: ["lumiere"], title: "Art-Net : DMX sur réseau Ethernet", figure: "g-artnet",
+    definition: [
+      "<b>Art-Net</b> est le protocole historique (Artistic Licence) qui transporte les <b>univers DMX sur un réseau Ethernet</b> : chaque paquet UDP embarque un univers complet de 512 canaux, là où il faudrait une ligne XLR par univers.",
+      "La console se branche sur un <b>switch</b> ; des <b>nodes</b> Art-Net reconvertissent le réseau en lignes DMX physiques vers les projecteurs. Les univers se numérotent (0-0, 0-1, 0-2…) : on dépasse largement la limite des 512 canaux — des dizaines de milliers de canaux sur un seul câble RJ45.",
+      "Sur le terrain : réseau dédié à la lumière (jamais partagé avec la vidéo), nodes placés près du plateau pour raccourcir les lignes DMX, et <b>numéro d'univers cohérent</b> entre console et chaque node. Art-Net fonctionne en <b>broadcast/unicast</b> : toutes les trames circulent sur le réseau — à découper en sous-réseaux (VLAN) quand le flux devient lourd."
+    ]
+  },
+  {
+    id: "g-sacn", label: "sACN", aliases: ["E1.31"], scope: ["lumiere"], title: "sACN (E1.31) : DMX en multicast", figure: "g-sacn",
+    definition: [
+      "<b>sACN</b> (Streaming ACN, norme <b>ANSI E1.31</b>) est le successeur « officiel » d'Art-Net : il transporte aussi les univers DMX sur IP, mais en <b>multicast</b> — chaque univers est diffusé sur une adresse de groupe, et seuls les récepteurs <b>abonnés</b> l'écoutent. Le réseau n'est pas saturé par des trames que personne ne lit.",
+      "Son atout majeur : la <b>priorité</b>. Deux consoles peuvent émettre le même univers (principale + secours) : chaque récepteur suit la source de plus haute priorité et bascule automatiquement si la principale disparaît. Indispensable sur les spectacles à redondance.",
+      "Dans les menus des consoles, sACN apparaît souvent sous le nom « <b>E1.31</b> ». Le réflexe terrain reste le même qu'en Art-Net : nodes bien configurés, univers cohérents, réseau lumière isolé."
+    ]
+  }
+
+);
