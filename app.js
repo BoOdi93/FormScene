@@ -269,15 +269,15 @@ function renderModule(mod) {
       </div>
     </header>
     <ol class="lesson-list">${lessons}</ol>
-    ${mod.cross ? `
-    <a class="cross-link" href="${mod.cross.href}" style="--cross-accent:${mod.cross.color}">
-      <span class="cross-link-icon">${mod.cross.icon}</span>
+    ${(mod.crosses || (mod.cross ? [mod.cross] : [])).map(c => `
+    <a class="cross-link" href="${c.href}" style="--cross-accent:${c.color}">
+      <span class="cross-link-icon">${c.icon}</span>
       <span class="cross-link-body">
-        <b>${mod.cross.title}</b>
-        <span class="cross-link-sub">${mod.cross.sub}</span>
+        <b>${c.title}</b>
+        <span class="cross-link-sub">${c.sub}</span>
       </span>
       <span class="cross-link-arrow">→</span>
-    </a>` : ""}
+    </a>`).join("")}
     <div class="quiz-cta">
       <h3>Quiz de validation</h3>
       <p>${mod.quiz.length} questions. Score minimum conseillé : 75 %.</p>
