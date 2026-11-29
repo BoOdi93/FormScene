@@ -1,6 +1,7 @@
 /* =====================================================================
    Formascène — Contenu pédagogique
    Technicien scène : électricité, son, lumière, vidéo / audiovisuel
+   Chaque fiche est illustrée par un schéma (voir diagrams.js / diagrams2.js)
    ===================================================================== */
 
 const MODULES = [
@@ -13,6 +14,7 @@ const MODULES = [
     lessons: [
       {
         title: "Grandeurs électriques fondamentales",
+        figure: "elec-ohm",
         body: [
           "La <b>tension (U)</b> se mesure en volts (V) : c'est la différence de potentiel entre deux points.",
           "Le <b>courant (I)</b> se mesure en ampères (A) : c'est le débit d'électrons dans un conducteur.",
@@ -23,6 +25,7 @@ const MODULES = [
       },
       {
         title: "Réseaux mono et triphasé",
+        figure: "elec-triphase",
         body: [
           "En <b>monophasé</b> : une phase + neutre + terre, 230 V entre phase et neutre. C'est le standard des prises de courant de puissance modérée.",
           "En <b>triphasé</b> : trois phases décalées de 120° + neutre + terre. 400 V entre deux phases, 230 V entre une phase et le neutre.",
@@ -33,23 +36,61 @@ const MODULES = [
       },
       {
         title: "Sécurité électrique : les règles d'or",
+        figure: "elec-differentiel",
         body: [
           "Le <b>disjoncteur différentiel 30 mA</b> protège les personnes : il coupe le circuit dès qu'une fuite de courant vers la terre est détectée.",
           "La <b>prise de terre</b> relie les masses métalliques des appareils au sol : elle permet au courant de défaut de s'écouler et de déclencher la protection.",
           "Avant toute intervention : <b>consignation</b> — séparation de la source, condamnation, VAT, mise à la terre si nécessaire.",
           "Ne jamais dépasser le calibre d'une ligne : un prolongateur de 10 A ne supporte pas 16 A, même si la prise « rentre ».",
-          "Règle du spectacle : un seul Distribution Boards / tableau par source, aucun cavalier entre deux sources différentes (risque de court-circuit entre régies).",
+          "Règle du spectacle : un seul tableau par source, aucun cavalier entre deux sources différentes (risque de court-circuit entre régies).",
           "Un choc électrique peut être mortel dès 30 mA à travers le corps. Le corps humain humide voit sa résistance chuter : jamais de manipulation pied nus, dans l'eau ou sur scène détrempée."
         ]
       },
       {
         title: "Distributions et coffrets de scène",
+        figure: "elec-distribution",
         body: [
           "Le <b>tableau de distribution</b> reçoit la puissance (souvent en triphasé 63 A ou 125 A) et la répartit en départs protégés.",
           "Chaque départ est protégé par un <b>disjoncteur</b> (protection des câbles contre les surcharges et courts-circuits).",
           "Calcul de charge : additionner la puissance de tous les appareils d'un départ, diviser par la tension, et garder une marge de sécurité (~20 %).",
           "Sur scène, les <b>barris de scène</b> et <b>coffrets de distribution</b> alimentent ponts, trusses et régies. Les câbles de puissance passent séparément des signaux pour éviter les parasites.",
           "Traçage : étiqueter chaque départ (source, calibre, usage). Un plan de distribution à jour fait partie du dossier technique du spectacle."
+        ]
+      },
+      {
+        title: "Disjoncteurs, fusibles et protections",
+        figure: "elec-disjoncteur",
+        body: [
+          "Le <b>disjoncteur</b> protège le câble, pas l'appareil. Sa courbe de déclenchement comporte deux zones : <b>thermique</b> (surcharge lente) et <b>magnétique</b> (court-circuit, coupure instantanée).",
+          "<b>Fusibles</b> : encore présents dans certains gradateurs et projecteurs. Toujours remplacer par un fusible de même type et même calibre (gG, tardif, rapide).",
+          "Calibre courant en spectacle : 16 A (≈ 3700 W en 230 V). Charge utile : garder ~20 % de marge, soit environ 12–13 A.",
+          "Le <b>différentiel</b> (30 mA) protège les <b>personnes</b> ; le disjoncteur protège les <b>câbles</b>. Les deux rôles sont complémentaires et obligatoires.",
+          "Les <b>parafoudres</b> protègent les électroniques sensibles (consoles, dimmers) contre les surtensions. En tournée, vérifier le régime de neutre du lieu (TT, TN-S, TN-C) avant de brancher son tableau.",
+          "Un disjoncteur qui « saute » répétitivement signale une surcharge ou un défaut : chercher la cause, ne jamais « remonter » le calibre."
+        ]
+      },
+      {
+        title: "Câbles, sections et pertes en ligne",
+        figure: "elec-cables",
+        body: [
+          "La <b>section (mm²)</b> du conducteur détermine l'intensité admissible : 1,5 mm² → 10 A, 2,5 mm² → 16 A, 4 mm² → 25 A, 6 mm² → 32 A (indicatif).",
+          "Un câble trop fin <b>chauffe</b> : perte d'énergie, chute de tension, risque d'incendie. Les pertes en ligne augmentent avec la longueur et l'intensité.",
+          "<b>Chute de tension</b> : sur une longue ligne, la tension arrive plus basse au bout — les gradateurs et amplis y sont sensibles.",
+          "Les rallonges et prolongateurs ont un calibre marqué sur la fiche ou la gaine. En spectacle, on préfère les <b>rouleaux déroulés entièrement</b> : un rouleau enroulé sous forte intensité surchauffe.",
+          "Rangement : enrouler les câbles « à la française » (over-under) pour éviter les torsions, contrôler les fiches et gaines avant chaque montage, retirer du parc tout câble endommagé.",
+          "Repérage couleur : bleu = neutre, vert/jaune = terre, phases selon la norme du lieu. Ne jamais se fier aux couleurs sans tester."
+        ]
+      },
+      {
+        title: "Connecteurs de puissance",
+        figure: "elec-connecteurs",
+        body: [
+          "<b>Schuko</b> : prise domestique 16 A, pas verrouillable — acceptable pour les petites puissances, à éviter pour les lignes de puissance mobiles.",
+          "<b>Powercon (NAC3)</b> : 16 à 20 A, verrouillable, très utilisé pour le son et les LED. Bleu = entrée (source), gris = sortie (vers l'appareil suivant).",
+          "<b>P17 / P19 (CEE)</b> : standards industriels du spectacle, de 16 A (P17) à 125 A (P19). Ils alimentent tableaux lumière et distributions de plateau.",
+          "Règle d'or : <b>jamais de connecteur dépassé en calibre</b>, jamais de disjoncteur dont le calibre dépasse celui du connecteur en aval.",
+          "<b>Powercon True1</b> : version débranchable sous charge, présente sur beaucoup d'appareils LED récents.",
+          "Contrôle avant branchement : état des fiches (brûlure, noircissement = contact oxydé), verrouillage complet, aucun adaptateur « bricolé »."
         ]
       }
     ],
@@ -95,18 +136,33 @@ const MODULES = [
         answer: 1
       },
       {
-        q: "À quoi sert la prise de terre ?",
+        q: "Que protège en priorité un disjoncteur de 16 A ?",
+        choices: ["L'appareil branché", "Le câble en aval", "La personne qui touche le câble", "Le transformateur du bâtiment"],
+        answer: 1
+      },
+      {
+        q: "Un disjoncteur disjoncte régulièrement. Que faire ?",
         choices: [
-          "À alimenter les appareils",
-          "À écouler le courant de défaut et déclencher la protection",
-          "À stabiliser la tension",
-          "À éviter les parasites audio"
+          "Remplacer par un 32 A",
+          "Maintenir avec du ruban adhésif",
+          "Chercher la cause : surcharge ou défaut",
+          "Le réarmer à distance"
+        ],
+        answer: 2
+      },
+      {
+        q: "Pourquoi dérouler entièrement un rouleau de câble sous forte intensité ?",
+        choices: [
+          "Pour mesurer sa longueur",
+          "Parce qu'enroulé il surchauffe (pas de refroidissement)",
+          "Pour éviter qu'il s'emmêle",
+          "Pour vérifier la section"
         ],
         answer: 1
       },
       {
-        q: "Un départ est protégé par un disjoncteur 16 A. Quelle charge maximale est raisonnable ?",
-        choices: ["16 A permanents, sans marge", "Environ 12–13 A en gardant une marge", "20 A pendant 1 h", "32 A si le câble chauffe peu"],
+        q: "Quel connecteur de puissance est verrouillable et courant sur les appareils LED ?",
+        choices: ["Schuko", "Powercon", "RCA", "Mini-DIN"],
         answer: 1
       }
     ]
@@ -121,6 +177,7 @@ const MODULES = [
     lessons: [
       {
         title: "La chaîne du son live",
+        figure: "son-chaine",
         body: [
           "Le parcours du signal : <b>source → micro/ligne → préamplificateur → console → traitement (EQ, compresseur) → amplification → enceintes</b>.",
           "Deux niveaux de signal coexistent : le niveau <b>micro</b> (très faible, quelques millivolts) et le niveau <b>ligne</b> (professionnel +4 dBu, grand public −10 dBV).",
@@ -131,31 +188,72 @@ const MODULES = [
       },
       {
         title: "Microphonie",
+        figure: "son-micros",
         body: [
           "<b>Micro dynamique</b> : robuste, tolère de forts niveaux (SM58 sur voix, SM57 sur caisse claire et amplis). Pas d'alimentation nécessaire.",
           "<b>Micro statique (à condensateur)</b> : plus sensible et plus détaillé (chœurs, prise de son, overheads). Nécessite une alimentation <b>phantom 48 V</b>.",
+          "Les <b>directivités</b> : cardioïde (voix, isolant), omnidirectionnel (cravate, ambiance), bidirectionnel (interviews). Une directivité mal choisie = larsens et prises de son parasites.",
           "Les <b>micros cravate</b> et <b>micros HF</b> (sans fil) sont omniprésents en théâtre : gérer les fréquences pour éviter les intermodulations, pile neuve chaque représentation.",
-          "<b>Techniques de placement</b> : proche (voix, isolant), lointain (prise d'ambiance, choeurs). La règle des 3 pour 1 : la distance entre deux micros doit être au moins 3 fois la distance micro-source pour limiter l'annulation de peigne.",
+          "<b>Techniques de placement</b> : proche (voix, isolant), lointain (prise d'ambiance, chœurs). La règle des 3 pour 1 : la distance entre deux micros doit être au moins 3 fois la distance micro-source pour limiter l'annulation de peigne.",
           "Toujours vérifier la <b>polarité</b> (phase) entre micros proches d'une même source : un micro inversé vide le son d'une source captée par deux."
         ]
       },
       {
         title: "Diffusion et retours",
+        figure: "son-diffusion",
         body: [
           "Le <b>FA/FO (face/avant de scène)</b> désigne la diffusion principale vers le public. Les <b>retours de scène</b> (wedges) permettent aux artistes de s'entendre.",
           "Les <b>enceintes actives</b> intègrent l'amplification ; les <b>passives</b> nécessitent un ampli externe et un câblage de puissance dimensionné (section en mm², impédance totale ≥ charge mini de l'ampli).",
           "La <b>balance retours / façade</b> : trop de retours = larsen et façade polluée. Les systèmes in-ear réduisent le volume sur scène.",
           "Le <b>larsen (feedback)</b> apparaît quand un micro capte sa propre diffusion : corriger par placement, EQ ciblé (couper la fréquence qui accroche) ou réduction de gain.",
-          "Le <b>son d'ambiance / délai</b> : dans les grandes salles, des enceintes décalées nécessitent un retard électronique pour rester synchronisées avec la façade."
+          "Le <b>son d'ambiance / délai</b> : dans les grandes salles, des enceintes décalées nécessitent un retard électronique pour rester synchronisées avec la façade.",
+          "<b>Impédance</b> : brancher deux enceintes 8 Ω en parallèle donne 4 Ω. Descendre sous la charge minimale de l'ampli le fait surchauffer ou se mettre en protection."
+        ]
+      },
+      {
+        title: "Niveaux et modulation (dBu, dBFS, headroom)",
+        figure: "son-niveaux",
+        body: [
+          "<b>dBu / dBV</b> mesurent des niveaux analogiques (références 0,775 V et 1 V). <b>dBFS</b> mesure le numérique : 0 dBFS = saturation absolue du convertisseur.",
+          "Zone utile : mixer avec les crêtes vers <b>−12 à −6 dBFS</b> et une moyenne autour de <b>−18 dBFS</b> (~0 VU) : assez fort, avec du <b>headroom</b> pour les crêtes.",
+          "Le <b>clipping</b> (0 dBFS) = distorsion, parfois inaudible mais irrécupérable en enregistrement. Sur scène : limiter la LED rouge du préamp aux crêtes réelles.",
+          "<b>VU-mètre / crête-mètre</b> : le VU suit la perception (moyenne), le crête-mètre suit les transitoires. Un son peut saturer les crêtes avec un VU tranquille.",
+          "En enregistrement multipiste, garder <b>12 dB de headroom</b> par piste : la place pour les traitements en post-production.",
+          "Automatisation de la console : mieux vaut automatiser les niveaux d'un mixage de théâtre que tout compresser."
+        ]
+      },
+      {
+        title: "Systèmes HF sans fil",
+        figure: "son-hf",
+        body: [
+          "Une chaîne HF = <b>émetteur</b> (sangle, cravate, micro-main) + <b>récepteur</b> en régie. La liaison radio (UHF) est sensible à l'environnement.",
+          "<b>Gestion des fréquences</b> : les bandes dépendent de la réglementation du pays et des licences. Coordonner tous les canaux pour éviter les <b>intermodulations</b> (fréquences parasites créées par combinaisons).",
+          "<b>Diversité d'antennes</b> : deux antennes + commutation automatique limitent les pertes de signal. Placer les antennes en vue directe de la scène, à hauteur correcte.",
+          "<b>Piles</b> : pile neuve à chaque représentation, gestion des indications de batterie en début de balance.",
+          "<b>Squelch</b> : seuil de réception — trop bas, on capte des parasites ; trop haut, le signal se coupe.",
+          "Scan des fréquences avant la balance : la bande est partagée avec la TV, les talkies-walkies et parfois d'autres événements à proximité."
+        ]
+      },
+      {
+        title: "Égalisation et dynamique",
+        figure: "son-eq",
+        body: [
+          "<b>Égaliser</b>, c'est modifier le niveau de bandes de fréquences : graves 20–250 Hz, médiums 250 Hz–4 kHz, aigus 4–20 kHz.",
+          "Règle de base : <b>couper avant de monter</b>. Retirer ce qui gêne (résonance, ronflette, son boîteux) est plus efficace et plus propre que tout surmonter.",
+          "EQ <b>paramétrique</b> : fréquence, gain, Q (largeur). Utilisé pour corriger ; EQ <b>graphique</b> (bandes fixes) pour les retours et la façade.",
+          "Le <b>compresseur</b> réduit la dynamique : au-dessus du <b>seuil</b>, le signal est atténué selon le <b>ratio</b> (3:1 à 4:1 pour voix et batterie). <b>Attaque</b> et <b>relâchement</b> contrôlent la rapidité de la réduction.",
+          "<b>Gate (expandeur)</b> : coupe le signal sous un seuil — utile pour isoler une caisse claire ou éliminer le souffle entre les phrases.",
+          "Ordre classique du traitement : <b>EQ correctif → compression → EQ créatif</b>. Compresser un signal avec un défaut amplifie le défaut."
         ]
       },
       {
         title: "Signaux, câbles et raccordements",
+        figure: "son-cables",
         body: [
           "<b>XLR</b> : symétrique, pour micro et ligne. <b>Jack 6,35</b> : mono (asymétrique) ou stéréo (TRS symétrique). <b>RCA</b> : grand public, asymétrique.",
           "Attention : un <b>câble HP</b> n'est pas un câble micro ! Le câble HP a deux gros conducteurs sans blindage ; utilisé en micro, il génère ronflette et pertes.",
           "Le <b>Dante / AES67 / AVB</b> : transport du son sur réseau IP. Une console + scène numérique se connecte via un simple câble RJ45 ou fibre, remplaçant des multiboîtiers analogiques.",
-          "<b>Boîtier de scène numérique</b> : placé côté plateau, il convertit les micros en flux réseau vers la régie. Toujours tester chaque ligne (signal generator + micro de test).",
+          "<b>Boîtier de scène numérique</b> : placé côté plateau, il convertit les micros en flux réseau vers la régie. Toujours tester chaque ligne (générateur de signal + micro de test).",
           "Bonne pratique : étiqueter les deux extrémités de chaque câble, tester les lignes avant la balance, garder un jeu de câbles de secours préparés."
         ]
       }
@@ -197,17 +295,32 @@ const MODULES = [
         answer: 1
       },
       {
-        q: "Quel niveau correspond au standard professionnel « ligne » ?",
-        choices: ["−10 dBV", "+4 dBu", "−60 dB", "0 dB SPL"],
+        q: "Où faut-il placer les crêtes sur un enregistreur numérique ?",
+        choices: ["À 0 dBFS", "Entre −12 et −6 dBFS", "À −40 dBFS", "Peu importe, on montera après"],
         answer: 1
       },
       {
-        q: "Pourquoi appliquer la règle des 3 pour 1 entre deux micros ?",
+        q: "Deux enceintes 8 Ω branchées en parallèle présentent une impédance de…",
+        choices: ["16 Ω", "8 Ω", "4 Ω", "2 Ω"],
+        answer: 2
+      },
+      {
+        q: "À quoi sert le squelch d'un récepteur HF ?",
         choices: [
-          "Pour économiser les câbles",
-          "Pour limiter l'annulation de phase entre micros",
-          "Pour respecter la réglementation",
-          "Pour équilibrer les retours"
+          "À régler le volume casque",
+          "À fixer le seuil de réception pour éviter les parasites",
+          "À choisir la fréquence",
+          "À tester la pile"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quel est le bon ordre de traitement d'une voix ?",
+        choices: [
+          "Compression puis EQ correctif",
+          "EQ correctif puis compression",
+          "Aucun traitement avant l'ampli",
+          "Gate puis EQ créatif directement"
         ],
         answer: 1
       }
@@ -223,43 +336,97 @@ const MODULES = [
     lessons: [
       {
         title: "Les projecteurs de spectacle",
+        figure: "lumi-projecteurs",
         body: [
           "<b>PCE / PAR</b> : projecteur simple, faisceau fixe, utilisé pour la couleur et la texture. Les PAR LED dominent aujourd'hui.",
           "<b>PC (Plano-Convexe)</b> : faisceau doux et homogène, historique du théâtre.",
-          "<b>Découpe (profile / source four)</b> : optique à lenses permettant de découper le faisceau (volets), projeter des formes (gobos) et obtenir une image nette. Standard du théâtre pour éclairer un comédien sans débordement.",
+          "<b>Découpe (profile / source four)</b> : optique à lentilles permettant de découper le faisceau (volets), projeter des formes (gobos) et obtenir une image nette. Standard du théâtre pour éclairer un comédien sans débordement.",
           "<b>DEC (Découpe elliptique)</b>, <b>Fresnel</b> (flou doux pour le théâtre), <b>cyclo</b> (éclairage fond de scène), <b>Followspot (suiveur)</b> : faisceau piloté à la main sur un interprète.",
           "Température de couleur : tungstène ≈ 3200 K, LED variable 2700–6500 K, lumière du jour ≈ 5600 K. Cohérence entre sources = couleur homogène sur scène."
         ]
       },
       {
         title: "Protocole DMX512",
+        figure: "lumi-dmx",
         body: [
           "Le <b>DMX512</b> est le protocole universel de pilotage des projecteurs : 512 canaux sur une liaison série 250 kbauds.",
           "Chaque appareil occupe un nombre de canaux selon son mode (ex. : PAR LED 7 canaux : intensité, R, G, B, W, strobe, macro).",
-          "Câblage en <b>bus/daisy-chain</b> : un câble DMX part de la console et traverse tous les appareils. Le dernier appareil reçoit une <b>bouchon de terminaison 120 Ω</b>.",
-          "Un <b>adresse DMX</b> (adresse de départ) est attribuée à chaque appareil : l'appareil consomme les canaux suivant son mode. Deux appareils sur la même adresse font la même chose (utile pour les symétries).",
+          "Câblage en <b>bus/daisy-chain</b> : un câble DMX part de la console et traverse tous les appareils. Le dernier appareil reçoit un <b>bouchon de terminaison 120 Ω</b>.",
+          "Une <b>adresse DMX</b> (adresse de départ) est attribuée à chaque appareil : l'appareil consomme les canaux suivant son mode. Deux appareils sur la même adresse font la même chose (utile pour les symétries).",
           "Câble DMX ≠ câble micro : la norme impose une impédance de 120 Ω. Un XLR audio « qui rentre » n'est pas un câble DMX conforme.",
           "Pour les gros systèmes : <b>RDM</b> (retour d'état et configuration), <b>Art-Net / sACN</b> (DMX sur réseau IP), <b>nodes</b> et <b>splitteurs</b> pour multiplier les univers."
         ]
       },
       {
-        title: "Gradation et circuit lumière",
+        title: "Gradateurs",
+        figure: "lumi-gradateur",
         body: [
-          "Les <b>gradateurs</b> (dimmers) varient l'intensité des projecteurs. En tungstène, la gradation fait baisser la température de couleur (le rouge ressort).",
+          "Un <b>gradateur (dimmer)</b> fait varier l'intensité en <b>découpant la phase</b> : un triac retarde l'allumage de chaque alternance. Moins de tension fournie = moins d'intensité.",
           "Chaque circuit gradé est protégé par un <b>disjoncteur</b> ; la charge maximale par circuit (ex. : 10 A ≈ 2300 W) doit être respectée.",
-          "Avec les LED, la gradation se fait directement dans l'appareil (courbe de dimming, 8-bit ou 16-bit pour éviter les sauts à basse intensité).",
-          "Le <b>préheat</b> évite l'apparition de filament à froid sur les tungstènes à très basse intensité.",
-          "Toujours vérifier le <b>mode de l'appareil</b> et l'adresse avant la conduite : 90 % des « projecteurs HS » en conduite sont des erreurs d'adresse ou de mode."
+          "Le gradateur est conçu pour une <b>charge inductive ou résistive</b> : tungstène OK, LED et fluos uniquement compatibles « dimmables ». Un appareil non dimmable sur un gradateur = grésillement, surchauffe, destruction.",
+          "Les <b>racks dimmers</b> de théâtre regroupent 6 à 48 circuits. Leur courbe de gradation (linéaire, S-curve) se choisit selon le projecteur.",
+          "Sur les gradateurs tungstène, la <b>charge minimale</b> compte aussi : un circuit prévu pour 1000 W avec une seule petite lampe peut rester « collé » à l'allumage.",
+          "En tournée, vérifier le <b>régime de neutre</b> du lieu avant de raccorder un rack : un neutre mal référencé détruit les cartes de gradation."
+        ]
+      },
+      {
+        title: "Préheat et lampes tungstène",
+        figure: "lumi-gradateur",
+        body: [
+          "Le <b>filament</b> d'une lampe tungstène est fragile à froid : à 0 % de gradation, un courant brutal peut faire « apparaître » le filament (cassure visible à l'allumage).",
+          "Le <b>préheat</b> maintient une tension résiduelle faible à 0 % de commande : le filament reste tiède, l'allumage est doux et la vie de la lampe allongée.",
+          "Le préheat se règle sur le gradateur ou dans la console (paramètre par circuit). Attention : le projecteur « éclaire très légèrement » même à 0 % — le connaître pour les noirs de scène.",
+          "Durée de vie des tungstènes : très sensible aux <b>à-coups d'allumage</b> et aux vibrations. Le préheat + montées douces (fade-in) les préservent.",
+          "<b>Manipulation</b> : ne jamais toucher une ampoule tungstène/halogène à mains nues (les traces de doigts créent des points chauds qui cassent la verrine). Utiliser un chiffon ou des gants.",
+          "Remplacement : lampe froide, calibre et culot identiques (GY9,5 ; G22 ; GY16…), contrôle du bon enclenchement avant remontée en puissance."
+        ]
+      },
+      {
+        title: "Couleur, gels et température de couleur",
+        figure: "lumi-kelvin",
+        body: [
+          "La <b>température de couleur</b> (Kelvin) décrit la teinte de la lumière : ~1900 K bougie, 3200 K tungstène, 5600 K lumière du jour.",
+          "Les <b>gels</b> (filtres colorés) se posent devant le projecteur : gels de <b>conversion</b> (CTB bleuit, CTO orangé — change la température), gels <b>saturés</b> (rouge, ambre, bleu profond) pour l'ambiance.",
+          "Les LED <b>RGB / RGBW</b> produisent les couleurs par mélange : plus besoin de gels, mais la saturation et le rendu des peaux diffèrent. Le <b>blanc</b> (W) améliore la fidélité.",
+          "L'<b>IRC (indice de rendu de couleur)</b> mesure la fidélité des couleurs rendues : ≥ 90 pour un éclairage de visage correct. Les LED bas de gamme (IRC 70) verdissent les visages.",
+          "Cohérence : mélanger tungstène (3200 K) et LED mal réglées crée des écarts visibles — caler les LED sur 3200 K dans les ambiances chaudes.",
+          "Les gels fondent près des sources chaudes : respecter les distances de sécurité et utiliser des gels haute température (HT) sur les découpes."
+        ]
+      },
+      {
+        title: "Projecteurs LED et courbes de gradation",
+        figure: "lumi-led",
+        body: [
+          "Avec les LED, la gradation se fait <b>dans l'appareil</b> (électronique de puissance), plus besoin de gradateur externe.",
+          "<b>Résolution 8 bits vs 16 bits</b> : en 8 bits, la faible intensité donne des <b>paliers visibles</b> (sauts). Le 16 bits lisse la courbe — indispensable pour les fondus lents de théâtre.",
+          "La <b>courbe de dimming</b> (linéaire, gamma, S-curve) se choisit dans le menu de l'appareil : elle définit la réponse entre la commande et la lumière réelle.",
+          "Une LED consomme peu mais son <b>adresse DMX est longue</b> : RGBW = 4 canaux minimum, jusqu'à 10+ avec strobe, macro, contrôle de fréquence.",
+          "Les LED <b>chauffent peu</b> mais leurs drivers électroniques craignent la poussière et l'humidité : entretien des filtres et ventilateurs.",
+          "Vérifier le <b>mode</b> de l'appareil et l'adresse avant la conduite : 90 % des « projecteurs HS » en conduite sont des erreurs d'adresse ou de mode."
         ]
       },
       {
         title: "Conduite et écriture lumière",
+        figure: "lumi-patch",
         body: [
           "La <b>console lumière</b> mémorise des états (cues). Conduire, c'est enchaîner les cues au signal du régisseur (« Go »).",
           "Le <b>pré-rig</b> : accrocher et câbler les projecteurs selon le plan d'accroche, brancher les circuits, adresser les appareils.",
           "Le <b>plan de feu (patch)</b> fait correspondre chaque projecteur à un circuit et un canal de commande : c'est le document de référence de toute l'équipe lumière.",
           "Notions d'écriture : <b>pools de couleur</b>, <b>ambiances</b>, <b>effets</b> (chases, strobes), <b>timing</b> des fondus (fade in/out).",
-          "Sécurité : surettes de sécurité (safety bonds) obligatoires sur tout projecteur en hauteur, gants pour les projecteurs chauds, vérification des grilles de protection."
+          "Répétitions : noter chaque modification de cue (papier ou console), sinon impossible de rejouer le rendu validé.",
+          "En cas de panne console : savoir conduire en <b>two-scene manuel</b> (deux rangées de potentiomètres) et garder le plan de feu imprimé en régie."
+        ]
+      },
+      {
+        title: "Accroche, pré-rig et sécurité mécanique",
+        figure: "lumi-truss",
+        body: [
+          "<b>Surette de sécurité (safety bond)</b> obligatoire sur tout projecteur accroché en hauteur : elle retient l'appareil si la fixation lâche.",
+          "Les <b>colliers (clamps)</b> doivent être serrés à fond et adaptés au diamètre du tube (48 mm standard). Un collier desserré glisse et casse.",
+          "<b>Charge</b> : respecter la charge admissible des trusses et perches. Les élingues et points d'accrochage relèvent de la prévention (souvent contre-visés par la sécurité du lieu).",
+          "Vérifier les <b>grilles de protection</b> sur les projecteurs accessibles, et la <b>chaîne de levage</b> des ponts (manuel ou motorisé) avant toute montée de charge.",
+          "<b>Travail en hauteur</b> : nacelle ou échelle stabilisée, jamais sur une table ou une chaise. Porter un casque au-dessus des personnes qui travaillent en hauteur.",
+          "Câblage suspendu : pas de câble qui pend en boucle sous un projecteur (poids + courants d'air) — fixer le câble au tube avec du velcro ou des serre-câbles."
         ]
       }
     ],
@@ -303,6 +470,31 @@ const MODULES = [
         q: "Sur une LED à basse intensité qui « saute », quelle amélioration apporter ?",
         choices: ["Ajouter du préheat", "Passer en gradation 16 bits", "Changer d'adresse", "Baisser le disjoncteur"],
         answer: 1
+      },
+      {
+        q: "À quoi sert le préheat sur un gradateur tungstène ?",
+        choices: [
+          "À préchauffer la salle",
+          "À garder le filament tiède à 0 % pour éviter sa cassure",
+          "À augmenter la puissance max",
+          "À refroidir le triac"
+        ],
+        answer: 1
+      },
+      {
+        q: "Pourquoi ne pas toucher une ampoule halogène à mains nues ?",
+        choices: [
+          "Pour ne pas se brûler",
+          "Les traces de doigts créent des points chauds et cassent la verrine",
+          "Parce que c'est interdit par la prévention",
+          "Pour ne pas dérégler le filament"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quelle valeur d'IRC minimum pour un éclairage correct des visages ?",
+        choices: ["50", "70", "90", "100"],
+        answer: 2
       }
     ]
   },
@@ -316,36 +508,76 @@ const MODULES = [
     lessons: [
       {
         title: "Chaîne de captation vidéo",
+        figure: "video-captation",
         body: [
           "Parcours du signal : <b>caméra → traitement/étalonnage → switch/mélangeur → diffusion (écrans, projection) + enregistrement</b>.",
           "Les résolutions courantes : HD (1920×1080), UHD/4K (3840×2160). Les cadences : 25i/p en Europe (50 Hz), 50p pour un rendu fluide.",
-          "<b>Exposition</b> : ouverture (diaphragme), vitesse d'obturation (règle : ≈ 2× la cadence, ex. 1/50 s en 25p), gain/ISO. En spectacle, la lumière change vite : surveiller le zébra et le scopes.",
+          "<b>Exposition</b> : ouverture (diaphragme), vitesse d'obturation (règle : ≈ 2× la cadence, ex. 1/50 s en 25p), gain/ISO. En spectacle, la lumière change vite : surveiller le zébra et les scopes.",
           "<b>Balance des blancs</b> : la scène mélange tungstène (3200 K) et LED variables. Étalonner sur une carte grise sous la lumière de la scène.",
           "Un <b>retour caméra</b> (viewfinder) et une <b>talkback</b> entre régie vidéo et caméramans sont indispensables en multi-caméras."
         ]
       },
       {
+        title: "Exposition : ouverture, obturation, ISO",
+        figure: "video-exposition",
+        body: [
+          "L'<b>ouverture</b> (f/x) contrôle la quantité de lumière et la <b>profondeur de champ</b> : grande ouverture (f/2.8) = beaucoup de lumière, fond flou ; petite ouverture (f/11) = tout net, moins de lumière.",
+          "La <b>vitesse d'obturation</b> : règle standard ≈ 2× la cadence (1/50 s en 25p). Plus rapide : image plus nette mais mouvement saccadé. Plus lente : flou de mouvement.",
+          "Le <b>gain/ISO</b> : amplifie électroniquement le signal. Monter l'ISO éclaircit mais ajoute du <b>bruit</b> (grain). En spectacle sombre, préférer ouvrir et stabiliser plutôt que pousser le gain.",
+          "Le <b>zébra</b> : sur-impression signalant les zones sur-exposées. Les <b>scopes</b> (waveform, histogramme) donnent une mesure objective.",
+          "Sur scène : la lumière change à chaque tableau. Faire un réglage par ambiance pendant les répétitions et le noter (feuille d'exposition).",
+          "Attention aux <b>projecteurs dans l'objectif</b> (contre-jour, flare) : utiles esthétiquement, dévastateurs pour l'exposition si non maîtrisés."
+        ]
+      },
+      {
         title: "Mélange et diffusion (switch)",
+        figure: "video-switch",
         body: [
           "Le <b>switch</b> (mélangeur vidéo) sélectionne la source diffusée : cut, fondu (mix), balayages (wipe), incrustations (key, title).",
           "Sources typiques : caméras 1-2-3, <b>PGM</b> (programme diffusé), <b>PVW</b> (prévisualisation), <b>playback</b> (bandes/vidéos projet), <b>graphismes</b> (cartons, sous-titres).",
           "<b>Sync et genlock</b> : en diffusion professionnelle, toutes les sources sont synchronisées pour éviter les sauts d'image au cut.",
-          "Les <b>écrans LED</b> et <b>video projecteurs</b> ont leurs contraintes : distance de projection (calcul du ratio image/distance), muaré entre écran LED et caméra (fréquences de rafraîchissement à harmoniser).",
+          "Les <b>écrans LED</b> et <b>vidéoprojecteurs</b> ont leurs contraintes : distance de projection (calcul du ratio image/distance), muaré entre écran LED et caméra (fréquences de rafraîchissement à harmoniser).",
           "Normes de câblage : <b>SDI</b> (professionnel, longue distance, 12G-SDI pour la 4K), <b>HDMI</b> (courte distance, fragile sur les longs câbles — utiliser des extender HDBaseT ou fibre)."
         ]
       },
       {
+        title: "Étalonnage et gestion de la couleur",
+        figure: "video-scopes",
+        body: [
+          "<b>Étalonner</b>, c'est harmoniser les caméras entre elles : même température de couleur, même gamma, mêmes niveaux. Une seule caméra décalée se voit immédiatement au cut.",
+          "Étalonner sur une <b>carte grise</b> (ou mires) sous la lumière réelle de la scène, caméra par caméra, à chaque changement de décor ou d'éclairage.",
+          "Le <b>waveform monitor</b> affiche la luminance (0–100 IRE) : il objective l'exposition — les visages doivent se situer autour de 50–70 IRE.",
+          "<b>Vectorscope</b> : visualise la saturation et les teintes. Les tons chair ont une direction caractéristique (ligne « peau »).",
+          "Post-production : étalonnage secondaire (par zones), <b>LUTs</b> (tables de correspondance) pour unifier un rendu, correction des LED (teinte verte parasite).",
+          "Sur le direct : un <b>ingénieur image (shading)</b> équilibre les caméras en temps réel depuis la régie — c'est lui qui garantit la cohérence du programme."
+        ]
+      },
+      {
+        title: "Écrans, projection et câblage vidéo",
+        figure: "video-ecran",
+        body: [
+          "<b>Projection</b> : la distance = largeur d'image × facteur de lentille (throw ratio). Calculer avant l'installation pour éviter les mauvaises surprises.",
+          "<b>Muaré</b> : motif ondulant quand une caméra filme un écran LED. Solution : harmoniser la fréquence de rafraîchissement de l'écran avec la cadence de la caméra (et régler la vitesse d'obturation).",
+          "<b>SDI</b> : le standard pro — coaxial 75 Ω, jusqu'à 100 m et plus, le 12G-SDI transporte la 4K. <b>HDMI</b> : pratique mais limité (~10–15 m), connecteurs fragiles.",
+          "<b>HDBaseT</b> : transmission HDMI + contrôle sur RJ45 jusqu'à 100 m — solution standard des salles équipées.",
+          "<b>Matrices et distributeurs</b> : router les sources vers plusieurs écrans. Toujours vérifier la boucle de synchronisation et les protocoles (EDID).",
+          "Contrôle avant représentation : tester chaque écran, chaque retour, chaque source — une image figée ou un écran noir en représentation est le classique de la régie vidéo."
+        ]
+      },
+      {
         title: "Enregistrement et flux",
+        figure: "video-workflow",
         body: [
           "<b>Enregistrement iso</b> : chaque caméra enregistrée séparément en plus du programme, pour un remontage en post-production.",
           "<b>ProRes / DNxHD</b> : codecs de montage de qualité ; <b>H.264/H.265</b> : codecs de diffusion et de web. Débit et espace disque à dimensionner avant le tournage.",
           "<b>Streaming</b> : encodage temps réel (OBS, matériel dédié), connexion Internet dédiée et filaire, débit montant suffisant (ex. : 6–10 Mbps pour du 1080p).",
-          "Le <b>son de la captation</b> se prend idéalement en double : mix console (propre) + micros d'ambiance (natation/room). Toujours synchroniser via timecode ou claquement (clap).",
+          "Le <b>son de la captation</b> se prend idéalement en double : mix console (propre) + micros d'ambiance (room). Toujours synchroniser via timecode ou claquement (clap).",
           "Sauvegardes : règle du <b>3-2-1</b> — 3 copies, 2 supports différents, 1 hors site. Vérifier la lecture des fichiers avant de démonter."
         ]
       },
       {
         title: "Sécurité et organisation plateau",
+        figure: "video-talkback",
         body: [
           "Les <b>caméras sur trépied/pied</b> : lester les pieds en contre-poids, sécuriser les passages de câbles (gaines, rampes) pour éviter les chutes du personnel et du matériel.",
           "Les <b>écrans LED suspendus</b> exigent une étude de charge, des élingues et surettes conformes, souvent validées par la régie technique et la prévention.",
@@ -406,8 +638,23 @@ const MODULES = [
         choices: [
           "En alignant à l'oreille",
           "Avec un timecode ou un clap au début de chaque prise",
-          "En enregistrent sur la carte SD de la caméra uniquement",
+          "En enregistrant sur la carte SD de la caméra uniquement",
           "En doublant la cadence"
+        ],
+        answer: 1
+      },
+      {
+        q: "Où doivent se situer les visages sur un waveform monitor ?",
+        choices: ["0–10 IRE", "Environ 50–70 IRE", "À 100 IRE", "Peu importe, on voit à l'œil"],
+        answer: 1
+      },
+      {
+        q: "Sur quoi étalonner les caméras en spectacle ?",
+        choices: [
+          "Sur l'image la plus jolie",
+          "Sur une carte grise sous la lumière réelle de la scène",
+          "Sur la lumière du jour",
+          "Sur le retour du switch"
         ],
         answer: 1
       }

@@ -90,6 +90,12 @@ function getModule() {
   return MODULES.find(m => m.id === state.moduleId);
 }
 
+function renderFigure(figureId) {
+  const d = typeof DIAGRAMS !== "undefined" ? DIAGRAMS[figureId] : null;
+  if (!d) return "";
+  return d.svg + `<figcaption>${d.caption}</figcaption>`;
+}
+
 function renderHome() {
   const pct = globalProgress();
   const cards = MODULES.map(m => {
@@ -172,6 +178,9 @@ function renderLesson(mod) {
       <span class="lesson-counter">Fiche ${i + 1} / ${total}</span>
       <h1>${lesson.title}</h1>
     </header>
+    <div class="lesson-figure" style="--accent:${mod.color}">
+      ${renderFigure(lesson.figure)}
+    </div>
     <div class="lesson-body">
       ${lesson.body.map(p => `<p>${p}</p>`).join("")}
     </div>
