@@ -106,6 +106,7 @@ function renderTerms(text, moduleId) {
   if (typeof GLOSSAIRE === "undefined" || !text) return text;
   const terms = GLOSSAIRE
     .filter(t => t.scope.includes(moduleId))
+    .flatMap(t => [t.label, ...(t.aliases || [])].map(label => ({ id: t.id, label })))
     .sort((a, b) => b.label.length - a.label.length);
   if (!terms.length) return text;
 

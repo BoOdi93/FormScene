@@ -174,6 +174,39 @@ Object.assign(DIAGRAMS, {
 </svg>`
   },
 
+  "a-ratio": {
+    caption: "Le ratio fixe la pente de réduction au-dessus du seuil : 4:1 = 4 dB d'excès en entrée sortent à 1 dB",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <line x1="80" y1="260" x2="300" y2="260" stroke="#2a3040" stroke-width="2"/>
+  <line x1="80" y1="260" x2="80" y2="50" stroke="#2a3040" stroke-width="2"/>
+  <text x="190" y="290" text-anchor="middle" font-size="11" fill="#9aa2b5">niveau d'entrée →</text>
+  <text x="55" y="160" text-anchor="middle" font-size="11" fill="#9aa2b5" transform="rotate(-90 55 160)">niveau de sortie →</text>
+  <line x1="170" y1="170" x2="170" y2="260" stroke="#2a3040" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="80" y1="170" x2="170" y2="170" stroke="#2a3040" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="178" y="202" text-anchor="start" font-size="11" font-weight="bold" fill="#f59e0b">seuil</text>
+  <line x1="80" y1="260" x2="170" y2="170" stroke="#22c55e" stroke-width="2.5"/>
+  <line x1="170" y1="170" x2="250" y2="90" stroke="#22c55e" stroke-width="2.5"/>
+  <text x="256" y="88" font-size="11" font-weight="bold" fill="#22c55e">1:1</text>
+  <line x1="170" y1="170" x2="300" y2="105" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="306" y="109" font-size="11" font-weight="bold" fill="#38bdf8">2:1</text>
+  <line x1="170" y1="170" x2="300" y2="138" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="306" y="142" font-size="11" font-weight="bold" fill="#f59e0b">4:1</text>
+  <line x1="170" y1="170" x2="300" y2="157" stroke="#ef4444" stroke-width="2.5"/>
+  <text x="306" y="161" font-size="11" font-weight="bold" fill="#ef4444">10:1</text>
+  <rect x="360" y="50" width="240" height="200" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <g font-size="12" fill="#9aa2b5">
+    <text x="375" y="75" font-weight="bold" fill="#e8eaf0">Lire les courbes</text>
+    <text x="375" y="100">• Sous le seuil : tout reste 1:1</text>
+    <text x="375" y="122">• 4:1 : +4 dB d'excès sortent</text>
+    <text x="375" y="140">  à +1 dB seulement</text>
+    <text x="375" y="166">• 2:1 doux : voix, bus</text>
+    <text x="375" y="188">• 10:1 et + : limiteur</text>
+    <text x="375" y="222" fill="#fca5a5">Ratio ≠ EQ : le ratio agit sur</text>
+    <text x="375" y="240" fill="#fca5a5">la dynamique, l'EQ sur le spectre</text>
+  </g>
+</svg>`
+  },
+
   "g-preheat": {
     caption: "Le préheat : une tension réduite appliquée aux lampes tungstène en veille pour prolonger leur vie",
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
@@ -409,7 +442,7 @@ const GLOSSAIRE = [
     ]
   },
   {
-    id: "g-compresseur", label: "compression", scope: ["son"], title: "Compresseur / dynamique", figure: "g-compresseur",
+    id: "g-compresseur", label: "compression", aliases: ["compresseur"], scope: ["son"], title: "Compresseur / dynamique", figure: "g-compresseur",
     definition: [
       "Le <b>compresseur</b> réduit automatiquement le niveau d'un signal <b>au-dessus d'un seuil</b> : il diminue l'écart entre les passages faibles et forts (la <b>dynamique</b>).",
       "Paramètres : <b>seuil</b> (déclenchement), <b>ratio</b> (réduction appliquée, ex. 4:1), <b>attack/release</b> (rapidité de réaction), <b>make-up gain</b> (rattraper le niveau perdu).",
@@ -893,7 +926,7 @@ GLOSSAIRE.push(
     ]
   },
   {
-    id: "a-ratio", label: "ratio", scope: [], title: "Ratio du compresseur", figure: "son-eq",
+    id: "a-ratio", label: "ratio", scope: ["son"], title: "Ratio du compresseur", figure: "a-ratio",
     definition: [
       "Le <b>ratio</b> exprime la pente de réduction : 4:1 signifie qu'au-delà du seuil, une augmentation d'entrée de 4 dB ne produit que 1 dB de sortie.",
       "Physiquement, la compression réduit la dynamique (écart entre forts et faibles). Ratio faible (2:1 à 4:1) : contrôle doux, naturel — voix, bus. Ratio élevé (8:1 et plus, limiteur) : protection dure des crêtes. La compression agit sur l'enveloppe, l'EQ agit sur le spectre : les deux ne se remplacent pas."
@@ -1273,6 +1306,9 @@ const HOTSPOTS = {
     { label: "diversité", term: "a-diversite" },
     { label: "Squelch", term: "a-squelch" },
     { label: "intermodulation", term: "a-intermodulation" }
+  ],
+  "a-ratio": [
+    { label: "seuil", term: "g-compresseur" }
   ],
   "son-eq": [
     { label: "EQ : creuser", term: "g-eq" },
