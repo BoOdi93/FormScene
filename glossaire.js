@@ -628,7 +628,7 @@ const GLOSSAIRE = [
     ]
   },
   {
-    id: "g-dmx", label: "DMX", scope: ["lumiere"], title: "DMX512", figure: "lumi-dmx",
+    id: "g-dmx", label: "DMX", scope: ["lumiere"], title: "DMX512", figure: "g-dmx-trame",
     definition: [
       "<b>DMX512</b> est le protocole universel de commande des projecteurs : une trame de 512 canaux, chaque canal de 0 à 255, transmise en continu.",
       "Chaque projecteur est configuré sur une <b>adresse de départ</b> et consomme un nombre de canaux (1 canal pour un dimmer simple, 10-30+ pour une découpe LED).",
@@ -2264,3 +2264,73 @@ GLOSSAIRE.push(
   }
 
 );
+
+/* ---------------- Sous-fiche : fonctionnement du DMX ---------------- */
+
+Object.assign(DIAGRAMS, {
+
+  "g-dmx-trame": {
+    caption: "La console renvoie en continu une trame de 512 canaux : chaque appareil ne lit que ses canaux, à partir de son adresse de départ",
+    svg: `<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="210" y="18" width="220" height="46" rx="8" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="320" y="37" text-anchor="middle" font-size="13" font-weight="bold" fill="#8b5cf6">CONSOLE</text>
+  <text x="320" y="55" text-anchor="middle" font-size="10" fill="#9aa2b5">renvoie la trame 44 fois par seconde</text>
+  <line x1="320" y1="64" x2="320" y2="84" stroke="#8b5cf6" stroke-width="2"/>
+  <polygon points="315,84 325,84 320,92" fill="#8b5cf6"/>
+  <text x="334" y="78" font-size="10" fill="#9aa2b5">1 trame = 512 valeurs</text>
+
+  <text x="40" y="88" font-size="11" font-weight="bold" fill="#e8eaf0">L'univers DMX : 512 canaux numérotés</text>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="40" y="92" width="130" height="40" fill="#8b5cf6"/>
+    <text x="105" y="117" fill="#ffffff">canaux 1 à 6</text>
+    <rect x="170" y="92" width="130" height="40" fill="#6d28d9"/>
+    <text x="235" y="117" fill="#ffffff">canaux 7 à 12</text>
+    <rect x="300" y="92" width="100" height="40" fill="#38bdf8"/>
+    <text x="350" y="117" fill="#0f1117">13 à 15</text>
+    <rect x="400" y="92" width="70" height="40" fill="#a3e635"/>
+    <text x="435" y="117" fill="#0f1117">16 à 17</text>
+    <rect x="470" y="92" width="130" height="40" fill="#2a3040"/>
+    <text x="535" y="117" fill="#9aa2b5">libres → 512</text>
+  </g>
+
+  <g stroke="#4b5563" stroke-width="1.5">
+    <line x1="105" y1="132" x2="105" y2="160"/>
+    <line x1="235" y1="132" x2="235" y2="160"/>
+    <line x1="350" y1="132" x2="350" y2="160"/>
+    <line x1="435" y1="132" x2="435" y2="160"/>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="42" y="160" width="126" height="48" rx="8" fill="#181c26" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="105" y="180" font-size="11" font-weight="bold" fill="#8b5cf6">PAR LED 1</text>
+    <text x="105" y="196" font-size="9.5" fill="#9aa2b5">adresse A001 · 6 can.</text>
+    <rect x="172" y="160" width="126" height="48" rx="8" fill="#181c26" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="235" y="180" font-size="11" font-weight="bold" fill="#8b5cf6">PAR LED 2</text>
+    <text x="235" y="196" font-size="9.5" fill="#9aa2b5">adresse A007 · 6 can.</text>
+    <rect x="302" y="160" width="96" height="48" rx="8" fill="#181c26" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="350" y="180" font-size="11" font-weight="bold" fill="#38bdf8">Découpe</text>
+    <text x="350" y="196" font-size="9.5" fill="#9aa2b5">A013 · 3 can.</text>
+    <rect x="402" y="160" width="66" height="48" rx="8" fill="#181c26" stroke="#a3e635" stroke-width="1.5"/>
+    <text x="435" y="180" font-size="10" font-weight="bold" fill="#a3e635">Dimmer</text>
+    <text x="435" y="196" font-size="9.5" fill="#9aa2b5">A016 · 2 can.</text>
+  </g>
+
+  <line x1="105" y1="208" x2="105" y2="240" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <rect x="40" y="240" width="560" height="110" rx="10" fill="#181c26" stroke="#2a3040" stroke-width="2"/>
+  <text x="320" y="262" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Zoom : le canal 3 — le rouge du PAR LED 1</text>
+  <rect x="80" y="286" width="241" height="22" fill="#ef4444"/>
+  <rect x="321" y="286" width="239" height="22" fill="#2a3040"/>
+  <line x1="321" y1="280" x2="321" y2="314" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="321" y="278" text-anchor="middle" font-size="10" font-weight="bold" fill="#ef4444">valeur 128 ≈ 50 %</text>
+  <g font-size="10" fill="#9aa2b5" text-anchor="middle">
+    <text x="80" y="324">0</text>
+    <text x="560" y="324">255</text>
+    <text x="320" y="342">chaque canal transporte 1 nombre de 0 à 255 (1 octet)</text>
+  </g>
+
+  <text x="320" y="380" text-anchor="middle" font-size="11" fill="#9aa2b5">Chaque projecteur ne lit que ses canaux, à partir de son adresse de départ — et ignore tout le reste.</text>
+</svg>`
+  }
+
+});
