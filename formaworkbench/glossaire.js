@@ -295,6 +295,51 @@ const GLOSSAIRE = [
       "En régie HF : switch PoE pour les récepteurs et antennes actives, un seul câble par appareil, moins de blocs secteur au rack.",
       "Vérifier le budget PoE du switch : chaque port fournit une puissance limitée, et un switch surchargé déconnecte des appareils en pleine représentation."
     ]
+  },
+  {
+    id: "eg-axient", label: "Axient", scope: ["materiel"],
+    title: "La gamme Axient Digital", figure: "ww-gammes",
+    body: [
+      "<b>Axient Digital</b> est la gamme haut de gamme de Shure : forte densité de canaux, large plage de réglage, récepteurs quad.",
+      "Elle apporte des fonctions de <b>redondance</b> uniques : <b>frequency diversity</b> (l'émetteur envoie deux porteuses simultanément, le récepteur bascule sans coupure) et <b>Spectrum Manager</b> (scanner dédié intégré au réseau).",
+      "Pour les grandes productions (30–100 canaux), c'est la référence ; les gammes ULX-D, QLX-D et SLX-D couvrent les besoins plus compacts."
+    ]
+  },
+  {
+    id: "eg-inear", label: "in-ear", scope: ["materiel"],
+    title: "Les systèmes in-ear (PSM)", figure: "ww-gammes",
+    body: [
+      "Les systèmes <b>in-ear</b> Shure (PSM1000+, PSM900…) remplacent les retours scène par des <b>intra-auriculaires</b> : un émetteur (P10T+) et des récepteurs bodypack (P10R+).",
+      "Ils sont gérés dans WWB comme les micros : leurs canaux se coordonnent avec les autres (deux émetteurs ne partagent jamais la même fréquence).",
+      "Avantages : niveau sonore contrôlé (protection auditive), mix personnalisé par musicien, moins de retour de scène (donc moins de larsen)."
+    ]
+  },
+  {
+    id: "eg-logper", label: "antenne directionnelle", scope: ["materiel"],
+    title: "L'antenne directionnelle (log-périodique)", figure: "ww-antennes",
+    body: [
+      "Une <b>antenne directionnelle</b> (log-périodique) concentre la réception dans une direction : on la pointe vers la zone de jeu depuis la régie.",
+      "En visant la scène, elle <b>rejette</b> les signaux qui viennent des côtés ou de la salle : moins de parasites, moins d'intermodulation captée.",
+      "Elle se monte sur pied, en hauteur, avec vue directe sur les artistes — et loin des racks métalliques."
+    ]
+  },
+  {
+    id: "eg-helice", label: "antenne hélice", scope: ["materiel"],
+    title: "L'antenne hélice (polarisation circulaire)", figure: "ww-antennes",
+    body: [
+      "L'<b>antenne hélice</b> émet et reçoit en <b>polarisation circulaire</b> : quel que soit l'angle du micro ou du bodypack, la réception reste constante.",
+      "Son autre force : elle <b>rejette les réflexions</b> (les ondes rebondies par le sol ou les murs arrivent en polarisation inversée). Dans une salle très réverbérante, elle réduit les drops.",
+      "Plus volumineuse et coûteuse qu'une log-périodique, on la réserve aux grosses configurations ou aux salles difficiles."
+    ]
+  },
+  {
+    id: "eg-coupleur", label: "coupleur", scope: ["materiel"],
+    title: "Le coupleur d'antennes", figure: "ww-coupleurs",
+    body: [
+      "Un <b>coupleur</b> (distributeur d'antennes) partage deux antennes entre tous les récepteurs d'un rack : chaque récepteur reçoit A et B, sans antennes propres.",
+      "Avantages : moins de câbles et d'antennes, niveau RF homogène sur tous les récepteurs, alimentation centralisée.",
+      "Le coupleur est <b>actif</b> : il amplifie et distribue le signal proprement ; un simple T électrique n'en est pas un et dégrade le niveau et le bruit."
+    ]
   }
 ];
 
@@ -371,5 +416,21 @@ const HOTSPOTS = {
   "eg-squelch-gain": [
     { label: "seuil squelch", term: "eg-squelch" },
     { label: "signal utile", term: "eg-gain" }
+  ],
+  "ww-gammes": [
+    { label: "Axient", term: "eg-axient" },
+    { label: "PSM1000+", term: "eg-inear" }
+  ],
+  "ww-antennes": [
+    { label: "Log-périodique", term: "eg-logper" },
+    { label: "Hélice", term: "eg-helice" }
+  ],
+  "ww-coupleurs": [
+    { label: "Coupleur d'antennes", term: "eg-coupleur" },
+    { label: "Récepteur 1", term: "eg-recepteur" }
+  ],
+  "ww-rack": [
+    { label: "Switch PoE", term: "eg-poe" },
+    { label: "Coupleur", term: "eg-coupleur" }
   ]
 };

@@ -208,8 +208,9 @@ Ouvrir [`formaworkbench/index.html`](formaworkbench/index.html) dans un navigate
 |---|---|
 | 📡 Prise en main de WWB | Présentation (gratuit, réseau), installation et connexion Ethernet/PoE, inventaire du parc, espaces de travail (Inventory, Coordination, Monitor, Show Modes) |
 | 📶 Coordination RF et show | Scan RF (canaux TV, plateau monté), intermodulation (2f₁−f₂…), Calculate Compatibility et Deploy, monitoring / walk test / Show Mode |
+| 📻 Parc HF : gammes et antennes | Gammes Shure (SLX-D, QLX-D, ULX-D, Axient Digital), in-ear PSM1000+, antennes (log-périodique, hélice, omni) et placement, coupleurs, rack HF |
 
-**8 fiches illustrées**, **20 questions de quiz** (toutes expliquées) et **19 sous-fiches de glossaire** en français.
+**12 fiches illustrées**, **30 questions de quiz** (toutes expliquées) et **24 sous-fiches de glossaire** en français.
 
 > ⚠️ **Support indépendant :** Wireless Workbench est édité par **Shure** — pour les téléchargements
 > et la documentation officielle : shure.com. Ce site est un support pédagogique de préparation.
