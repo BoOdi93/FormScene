@@ -452,9 +452,9 @@ Object.assign(DIAGRAMS, {
     <text x="250" y="84" font-size="11" fill="#9aa2b5">adaptation d'impédance</text>
     <text x="250" y="102" font-size="11" fill="#9aa2b5">asymétrique → symétrique</text>
     <text x="250" y="122" font-size="11" fill="#f59e0b">ground lift anti-ronflette</text>
-    <rect x="370" y="40" width="150" height="60" rx="8" fill="#1f2432" stroke="#2a3040"/>
-    <text x="445" y="63" fill="#e8eaf0">Console</text>
-    <text x="445" y="82" font-size="11" fill="#9aa2b5">entrée micro XLR</text>
+    <rect x="370" y="60" width="150" height="56" rx="8" fill="#1f2432" stroke="#2a3040"/>
+    <text x="445" y="84" fill="#e8eaf0">Console</text>
+    <text x="445" y="103" font-size="11" fill="#9aa2b5">entrée micro XLR</text>
     <rect x="170" y="190" width="160" height="56" rx="8" fill="#1f2432" stroke="#22c55e"/>
     <text x="250" y="213" fill="#e8eaf0">Ampli guitare</text>
     <text x="250" y="232" font-size="11" fill="#9aa2b5">le musicien garde son son</text>
@@ -463,13 +463,12 @@ Object.assign(DIAGRAMS, {
     <line x1="130" y1="88" x2="156" y2="88"/><polygon points="160,88 152,84 152,92"/>
   </g>
   <g stroke="#f59e0b" stroke-width="2" fill="#f59e0b">
-    <line x1="340" y1="70" x2="366" y2="70"/><polygon points="370,70 362,66 362,74"/>
+    <line x1="340" y1="88" x2="366" y2="88"/><polygon points="370,88 362,84 362,92"/>
     <line x1="250" y1="136" x2="250" y2="186"/><polygon points="250,190 246,182 254,182"/>
   </g>
   <text x="262" y="170" font-size="11" fill="#f59e0b">link (thru)</text>
-  <text x="445" y="118" font-size="11" fill="#9aa2b5">signal propre</text>
-  <text x="445" y="133" font-size="11" fill="#9aa2b5">sur 20–30 m</text>
-  <text x="80" y="134" font-size="10.5" fill="#9aa2b5">signal faible, fragile</text>
+  <text x="80" y="152" text-anchor="middle" font-size="10.5" fill="#9aa2b5">signal faible, fragile</text>
+  <text x="445" y="152" text-anchor="middle" font-size="11" fill="#9aa2b5">signal propre sur 20–30 m</text>
   <text x="320" y="278" text-anchor="middle" font-size="12" fill="#9aa2b5">Entrée DI : très haute impédance (~1 MΩ) • Sortie XLR : basse impédance symétrique</text>
   <text x="320" y="300" text-anchor="middle" font-size="12.5" fill="#e8eaf0">La DI rend le signal instrument compatible avec une entrée micro de console</text>
 </svg>`
