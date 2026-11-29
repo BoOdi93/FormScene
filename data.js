@@ -256,6 +256,17 @@ const MODULES = [
           "<b>Boîtier de scène numérique</b> : placé côté plateau, il convertit les micros en flux réseau vers la régie. Toujours tester chaque ligne (générateur de signal + micro de test).",
           "Bonne pratique : étiqueter les deux extrémités de chaque câble, tester les lignes avant la balance, garder un jeu de câbles de secours préparés."
         ]
+      },
+      {
+        title: "La numérisation du son",
+        figure: "num-son",
+        body: [
+          "Le son est une <b>variation de pression acoustique</b> continue : pour le traiter en informatique (console numérique, Dante, effets), il faut le convertir en nombres. C'est l'<b>échantillonnage</b> : on mesure la valeur du signal à intervalles réguliers, puis on arrondit chaque mesure à un niveau disponible : la <b>quantification</b>. Deux réglages pilotent tout : la fréquence de mesure et la finesse de l'arrondi.",
+          "La <b>fréquence d'échantillonnage</b> est le nombre de mesures par seconde, en Hz. Le théorème de <b>Shannon</b> (Nyquist) impose fs > 2 × fmax : à 48 kHz, on couvre jusqu'à 24 kHz, au-delà de l'oreille humaine. Usages : 44,1 kHz (CD), 48 kHz (vidéo, standard Dante), 96 kHz (haute définition).",
+          "La <b>profondeur en bits</b> fixe le nombre de niveaux de l'arrondi : 16 bits = 65 536 niveaux, 24 bits = 16,7 millions. Chaque bit supplémentaire gagne environ 6 dB de dynamique : 16 bits ≈ 96 dB, 24 bits ≈ 144 dB, ce qui couvre tout l'écart entre souffle de fond et cris dans un micro.",
+          "Les <b>limites</b> : si on échantillonne trop lentement, les hautes fréquences disparaissent et reviennent décalées : c'est le <b>repliement de spectre</b> (parasites étranges, inaudibles avant conversion mais bien audibles après) — d'où le filtre anti-repliement en entrée. L'arrondi crée un léger <b>bruit de quantification</b>, masqué par le <b>dither</b>. Au-delà de 0 dBFS, le signal sature (clipping) irrémédiablement. Débit binaire : 48 kHz × 24 bits × 2 canaux ≈ 1,15 Mbit/s en stéréo.",
+          "Sur scène : Dante transporte le son numérisé sur le réseau. Une seule fréquence d'échantillonnage doit être partagée par tous les appareils connectés (48 kHz le plus souvent). Passer à 96 kHz double le débit par canal et divise d'autant le nombre de canaux transportés par la même liaison."
+        ]
       }
     ],
     quiz: [
@@ -427,6 +438,17 @@ const MODULES = [
           "Vérifier les <b>grilles de protection</b> sur les projecteurs accessibles, et la <b>chaîne de levage</b> des ponts (manuel ou motorisé) avant toute montée de charge.",
           "<b>Travail en hauteur</b> : nacelle ou échelle stabilisée, jamais sur une table ou une chaise. Porter un casque au-dessus des personnes qui travaillent en hauteur.",
           "Câblage suspendu : pas de câble qui pend en boucle sous un projecteur (poids + courants d'air) — fixer le câble au tube avec du velcro ou des serre-câbles."
+        ]
+      },
+      {
+        title: "La numérisation de la lumière",
+        figure: "num-pwm",
+        body: [
+          "La lumière elle-même est analogique, mais sa commande est numérique : une console DMX envoie 512 canaux, chacun codé sur une valeur de 0 à 255, soit 8 <b>bits</b>. La numérisation est partout : dans la console, dans le pilote du projecteur, dans les échanges réseau (Art-Net, sACN).",
+          "La <b>profondeur</b> détermine le nombre de niveaux : 8 bits = 256 niveaux de 0 à 255. Sur un fondu lent, ces paliers peuvent se voir (sauts de luminosité visibles). Les projecteurs proposent donc des modes 16 bits qui utilisent deux canaux par fonction (65 536 niveaux) pour des fondus parfaitement lisses.",
+          "Pour varier l'intensité d'une LED, le pilote utilise la <b>PWM</b> (modulation de largeur d'impulsion) : la LED s'allume et s'éteint très vite, et le <b>rapport cyclique</b> (proportion du temps allumé) détermine l'intensité perçue par l'œil. Si la fréquence PWM est trop basse, une caméra montre du muaré ou des bandes sombres : passer le projecteur en mode PWM haute fréquence.",
+          "Les <b>limites</b> : un univers DMX = 512 canaux, vite insuffisant avec des LEDRGBW en 16 bits (une seule source peut consommer 10 canaux). On multiplie les univers via Art-Net ou sACN sur réseau. Et chaque bit de profondeur supplémentaire coûte des canaux et de la bande passante.",
+          "À retenir : adresse DMX, mode de l'appareil (8/16 bits, nombre de canaux) et courbe de réponse expliquent 90 % des « appareils HS » en réalité mal configurés. Vérifier ces trois réglages avant de suspecter le matériel."
         ]
       }
     ],
