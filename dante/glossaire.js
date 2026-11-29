@@ -214,3 +214,248 @@ const GLOSSAIRE = [
     ]
   }
 ];
+
+/* --------- Sous-fiches « schéma » : entrées du glossaire --------- */
+
+GLOSSAIRE.push(
+  {
+    id: "dh-switch", label: "switch", scope: [], title: "Le switch Gigabit", figure: "d1-dante",
+    definition: [
+      "Le <b>switch</b> est le cœur du réseau Dante : il reçoit chaque trame et l'aiguille uniquement vers le port de destination. Pour Dante, il doit être <b>Gigabit</b> (1000 Mbit/s) sur tous les ports.",
+      "Critères d'un switch Dante : ports Gigabit non négociés à 100 Mbit/s, pas de services « éco-énergie » (EEE) actifs, gestion IGMP pour le multicast. Un switch bureautique 100 Mbit/s sature dès quelques flux audio (1,5 Mbit/s par canal peut sembler peu, mais les rafales et l'IGMP changent la donne)."
+    ]
+  },
+  {
+    id: "dh-poe", label: "PoE", scope: [], title: "PoE — alimentation par Ethernet", figure: "d1-dante",
+    definition: [
+      "<b>PoE</b> (Power over Ethernet, IEEE 802.3af/at/bt) transporte l'alimentation électrique dans les mêmes 4 paires que les données : jusqu'à 15 W (af), 30 W (at) voire 90 W (bt) par port.",
+      "Intérêt Dante : un ampli, un point d'accès ou un panneau de contrôle peut être alimenté par son unique câble réseau — moins de prises secteur en scène. Vérifier que le switch (ou un injecteur PoE) fournit la classe nécessaire à l'appareil."
+    ]
+  },
+  {
+    id: "dh-echantillonnage", label: "échantillonnage", scope: [], title: "Échantillonnage audio", figure: "d1-audio",
+    definition: [
+      "L'<b>échantillonnage</b> mesure la valeur du signal analogique à intervalles réguliers : 48 000 fois par seconde en 48 kHz. Théorème de Shannon : la fréquence d'échantillonnage doit dépasser le double de la plus haute fréquence à transporter.",
+      "À 48 kHz, la bande passante atteint donc 24 kHz — au-delà de l'audition. Règle Dante : <b>tout le réseau à la même fréquence</b> (48 kHz par défaut), car deux domaines à des fréquences différentes ne peuvent pas échanger d'audio directement."
+    ]
+  },
+  {
+    id: "dh-quantification", label: "quantification", scope: [], title: "Quantification (profondeur de bits)", figure: "d1-audio",
+    definition: [
+      "La <b>quantification</b> mesure la finesse de chaque échantillon : 16 bits = 65 536 niveaux, 24 bits = ~16,7 millions. Chaque bit ajoute ~6 dB de plage dynamique.",
+      "En 24 bits, la dynamique théorique atteint ~144 dB — largement au-delà du bruit électronique réel des convertisseurs. C'est le standard Dante. Le « bruit de quantification » (erreur d'arrondi au niveau le plus proche) devient inaudible à cette profondeur, surtout avec le dither."
+    ]
+  },
+  {
+    id: "dh-jitter", label: "jitter", scope: [], title: "Jitter (gigue d'horloge)", figure: "d1-audio",
+    definition: [
+      "Le <b>jitter</b> est l'irrégularité temporelle de l'horloge : les échantillons ne tombent pas exactement à intervalles égaux.",
+      "Effet audible : un voile, des artefacts fins sur les aigus — l'erreur de timing modifie la valeur reconstruite du signal. Dans un système Dante, le jitter est absorbé par la synchronisation PTP (~1 µs) et les tampons : d'où l'importance d'une horloge stable et d'un réseau sain."
+    ]
+  },
+  {
+    id: "dh-tx-rx", label: "Tx / Rx", scope: [], title: "Émetteur (Tx) et récepteur (Rx)", figure: "d1-controller",
+    definition: [
+      "<b>Tx</b> (transmitter) = l'appareil qui publie des canaux audio sur le réseau (console, stagebox en entrée). <b>Rx</b> (receiver) = celui qui souscrit et les consomme (ampli, console en retour).",
+      "La route dans Dante Controller est toujours <b>Rx qui se connecte au Tx</b> : le récepteur souscrit à un canal publié. Vocabulaire utile en diagnostic : « souscription » côté Rx, « publication » côté Tx — un flux muet se débugge en vérifiant les deux extrémités et l'onglet Routing."
+    ]
+  },
+  {
+    id: "dh-convertisseur", label: "convertisseur", scope: [], title: "Convertisseurs A/N et N/A", figure: "d1-latency",
+    definition: [
+      "Le <b>convertisseur A/N</b> (ADC) transforme la tension du micro en échantillons numériques ; le <b>N/A</b> (DAC) fait l'inverse en sortie. Ce sont les frontières entre monde analogique et domaine Dante.",
+      "Chaque conversion ajoute de la latence (fenêtres d'anti-repliement, filtres) : c'est une composante de la latence totale en plus du réseau. Les convertisseurs de qualité déterminent aussi le bruit de fond et la distorsion du système complet."
+    ]
+  },
+  {
+    id: "dh-masque", label: "masque", scope: [], title: "Masque de sous-réseau (/24)", figure: "d2-ip",
+    definition: [
+      "Le <b>masque</b> (/24 = 255.255.255.0) découpe l'adresse IP en partie <b>réseau</b> et partie <b>hôte</b> : en 192.168.10.20/24, le réseau est 192.168.10 et l'hôte 20.",
+      "Deux appareils ne communiquent directement que s'ils sont dans le même sous-réseau ; sinon, il faut passer par un routeur. D'où la règle Dante : un sous-réseau unique et cohérent par VLAN audio (même masque partout, plages documentées)."
+    ]
+  },
+  {
+    id: "dh-stp", label: "STP", scope: [], title: "STP — Spanning Tree Protocol", figure: "d2-vlan",
+    definition: [
+      "<b>STP</b> (IEEE 802.1D) empêche les boucles réseau : quand plusieurs chemins existent entre switchs, il bloque certains ports pour garder une topologie en arbre.",
+      "Sans STP, une boucle provoque une tempête broadcast qui paralyse tout le réseau en quelques secondes. Attention Dante : la convergence STP (dizaines de secondes) coupe l'audio pendant les recalculs — on préfère des topologies simples et le RSTP (rapide) configuré avec connaissance de cause."
+    ]
+  },
+  {
+    id: "dh-broadcast", label: "broadcast", scope: [], title: "Broadcast et tempêtes", figure: "d2-vlan",
+    definition: [
+      "Un <b>broadcast</b> est une trame envoyée à tous les appareils du segment : indispensable pour la découverte (mDNS, ARP), mais répétée par tous les switchs.",
+      "Une boucle de switchs multiplie ces trames indéfiniment → <b>tempête broadcast</b> : 100 % du réseau utilisé pour répéter du bruit, audio muet. Protection : un seul chemin entre switchs (STP), un VLAN dédié au Dante (le broadcast reste confiné), jamais de boucle non gérée."
+    ]
+  },
+  {
+    id: "dh-non-bloquant", label: "non bloquant", scope: [], title: "Switch non bloquant", figure: "d2-flows",
+    definition: [
+      "Un switch <b>non bloquant</b> possède assez de capacité interne (backplane) pour traiter simultanément le plein débit de tous ses ports : 48 ports × 1 Gbit/s dans les deux sens sans congestion interne.",
+      "Pour Dante, c'est la garantie que deux flux traversant le même switch ne se gênent jamais — la seule congestion possible est sur les liens physiques eux-mêmes (d'où la vérification de la bande passante par lien dans Network Status)."
+    ]
+  },
+  {
+    id: "dh-bande-passante", label: "bande passante", scope: [], title: "Bande passante des liens", figure: "d2-flows",
+    definition: [
+      "La <b>bande passante</b> d'un lien est le débit qu'il peut transporter : 1 Gbit/s pour un lien Gigabit. Chaque flux audio consomme ~1,5 Mbit/s par canal (48 kHz/24 bits).",
+      "La bande passante s'additionne par flux actif sur chaque lien : 32 canaux en 8 flux unicast ≈ 48 Mbit/s — trivial pour 1 Gbit/s, mais tout se joue sur les liens partagés (uplinks, liaison vers un autre switch). Network Status de Dante Controller affiche l'occupation réelle de chaque port."
+    ]
+  },
+  {
+    id: "dh-event-log", label: "Event Log", scope: [], title: "Event Log de Dante Controller", figure: "d2-tools",
+    definition: [
+      "L'<b>Event Log</b> est le journal du réseau Dante : souscriptions réussies, élections d'horloge, avertissements de latence, ajouts de flux — horodatés.",
+      "C'est l'outil d'investigation n°1 : un dropout à 21 h 47 se relit le lendemain dans le log (« LATENCY RISING », « CLOCK LEADER CHANGED »…). En exploitation, exporter le log après chaque incident ; en formation, savoir le lire est une compétence du niveau 2."
+    ]
+  },
+  {
+    id: "dh-ptp-versions", label: "PTP v1 / v2", scope: [], title: "PTP v1 et PTP v2", figure: "d3-ptp",
+    definition: [
+      "<b>PTP v1</b> (IEEE 1588-2002) est le protocole d'horloge des premières générations Dante (appareils « Brooklyn »). <b>PTP v2</b> (IEEE 1588-2008) est la version actuelle, plus précise (Ultimo, Brooklyn3).",
+      "Point d'examen clé : les deux versions <b>ne se mélangent pas</b>. Sur un réseau mixte, deux horloges coexistent → conflit. Solution : isoler les anciens appareils ou forcer le maître sur un appareil v2 et vérifier Clock Status (un seul leader)."
+    ]
+  },
+  {
+    id: "dh-director", label: "Dante Director", scope: [], title: "Dante Director (cloud Audinate)", figure: "d3-cloud",
+    definition: [
+      "<b>Dante Director</b> (ex-Dante Managed) est la plateforme cloud d'Audinate : inventaire centralisé de tous les appareils Dante d'un parc, surveillance de santé, alertes, mises à jour et gestion multi-sites.",
+      "Il s'appuie sur DDM côté site et expose une <b>API</b> (REST + événements) pour automatiser : scripts de supervision, réservations, intégration aux systèmes du bâtiment. C'est la brique « exploitation à l'échelle » : un parc de salles se pilote sans VPN, depuis une seule console web."
+    ]
+  },
+  {
+    id: "dh-ports", label: "ports", scope: [], title: "Ports et pare-feu Dante", figure: "d3-security",
+    definition: [
+      "Les flux Dante utilisent des <b>ports UDP</b> précis : 5353 (découverte mDNS), 319-320 (PTP), 14336-14591 (audio). Le contrôle et DDM passent en HTTPS 443/8443.",
+      "Un pare-feu trop strict donne des symptômes trompeurs : appareils invisibles (5353 bloqué), horloge instable (319-320 bloqué), flux muets (14336-14591 bloqué). Règle : autoriser ces plages entre appareils du VLAN Dante — et documenter les exceptions dans le dossier technique."
+    ]
+  },
+  {
+    id: "dh-ru-ceu", label: "RU / CEU", scope: [], title: "Crédits RU (AVIXA) et CEU (CEDIA)", figure: "dx-exam",
+    definition: [
+      "Les certifications Dante rapportent des crédits de formation continue : <b>RU</b> (Renewal Units, AVIXA — maintien du CTS) et <b>CEU</b> (Continuing Education Units, CEDIA).",
+      "Valeurs officielles : Niveau 1 ≈ 5,5 RU / 3,25 CEU, Niveau 2 ≈ 8 RU / 4 CEU, Niveau 3 ≈ 6,25 RU / 3,5 CEU, DDM Administrator ≈ 2,75 RU. Le parcours : compte gratuit sur le portail Audinate, formation en ligne, examen QCM en ligne, certificat téléchargeable — chaque niveau est préréquis du suivant."
+    ]
+  }
+);
+
+/* --------- Carte des points cliquables des schémas --------- */
+
+const HOTSPOTS = {
+  "d1-dante": [
+    { label: "SWITCH Gigabit", term: "dh-switch" },
+    { label: "Horloge PTP", term: "dg-ptp" },
+    { label: "alimentation (PoE)", term: "dh-poe" }
+  ],
+  "d1-audio": [
+    { label: "Échantillonnage", term: "dh-echantillonnage" },
+    { label: "Quantification", term: "dh-quantification" },
+    { label: "Word clock", term: "dg-ptp" },
+    { label: "jitter", term: "dh-jitter" }
+  ],
+  "d1-network": [
+    { label: "Auto-IP", term: "dg-autoip" },
+    { label: "DHCP", term: "dg-dhcp" },
+    { label: "mDNS", term: "dg-mdns" }
+  ],
+  "d1-controller": [
+    { label: "Émetteurs", term: "dh-tx-rx" },
+    { label: "Récepteurs", term: "dh-tx-rx" },
+    { label: "Routing", term: "dg-flux" },
+    { label: "Clock Status", term: "dg-ptp" }
+  ],
+  "d1-clock": [
+    { label: "Clock Leader", term: "dg-ptp" },
+    { label: "élection", term: "dg-ptp" },
+    { label: "offset", term: "dg-ptp" }
+  ],
+  "d1-latency": [
+    { label: "Tampon", term: "dg-buffer" },
+    { label: "tampon de latence", term: "dg-buffer" },
+    { label: "latence totale", term: "dg-latence" },
+    { label: "convertisseur", term: "dh-convertisseur" }
+  ],
+  "d1-flows": [
+    { label: "Flux unicast", term: "dg-unicast" },
+    { label: "Flux multicast", term: "dg-multicast" },
+    { label: "IGMP", term: "dg-igmp" },
+    { label: "Fan-out", term: "dg-fanout" }
+  ],
+  "d2-ip": [
+    { label: "masque", term: "dh-masque" },
+    { label: "/24", term: "dh-masque" },
+    { label: "255.255.255.0", term: "dh-masque" },
+    { label: "Statique", term: "dg-dhcp" },
+    { label: "Auto-IP", term: "dg-autoip" },
+    { label: "DHCP", term: "dg-dhcp" }
+  ],
+  "d2-vlan": [
+    { label: "VLAN", term: "dg-vlan" },
+    { label: "STP", term: "dh-stp" },
+    { label: "broadcast", term: "dh-broadcast" }
+  ],
+  "d2-qos": [
+    { label: "DSCP", term: "dg-dscp" },
+    { label: "le plus urgent", term: "dg-ptp" }
+  ],
+  "d2-igmp": [
+    { label: "IGMP", term: "dg-igmp" },
+    { label: "Querier", term: "dg-igmp" },
+    { label: "multicast", term: "dg-multicast" }
+  ],
+  "d2-redundancy": [
+    { label: "PRIMAIRE", term: "dg-redundance" },
+    { label: "SECONDAIRE", term: "dg-redundance" },
+    { label: "basculement", term: "dg-redundance" }
+  ],
+  "d2-tools": [
+    { label: "Latency Monitor", term: "dg-latence" },
+    { label: "Event Log", term: "dh-event-log" },
+    { label: "FLOW ADDED", term: "dg-flux" },
+    { label: "CLOCK LEADER", term: "dg-ptp" }
+  ],
+  "d2-flows": [
+    { label: "unicast", term: "dg-unicast" },
+    { label: "multicast", term: "dg-multicast" },
+    { label: "non bloquant", term: "dh-non-bloquant" },
+    { label: "bande passante", term: "dh-bande-passante" }
+  ],
+  "d3-ptp": [
+    { label: "GRAND MAÎTRE", term: "dg-ptp" },
+    { label: "Preferred Master", term: "dg-ptp" },
+    { label: "PTP v1", term: "dh-ptp-versions" },
+    { label: "PTP v2", term: "dh-ptp-versions" }
+  ],
+  "d3-subnets": [
+    { label: "mDNS", term: "dg-mdns" },
+    { label: "UNICAST", term: "dg-unicast" },
+    { label: "Horloge PTP", term: "dg-ptp" },
+    { label: "IGMP/PIM", term: "dg-igmp" },
+    { label: "Solution propre", term: "dg-ddm" }
+  ],
+  "d3-ddm": [
+    { label: "SERVEUR DDM", term: "dg-ddm" },
+    { label: "Domaine", term: "dg-ddm" },
+    { label: "Rôles utilisateurs", term: "dg-ddm" }
+  ],
+  "d3-cloud": [
+    { label: "DANTE DIRECTOR", term: "dh-director" },
+    { label: "Managed API", term: "dh-director" },
+    { label: "Inventaire", term: "dh-director" }
+  ],
+  "d3-aes67": [
+    { label: "AES67", term: "dg-aes67" },
+    { label: "ST 2110", term: "dg-st2110" }
+  ],
+  "d3-security": [
+    { label: "VLAN", term: "dg-vlan" },
+    { label: "mDNS", term: "dg-mdns" },
+    { label: "PTP horloge", term: "dg-ptp" },
+    { label: "Ports", term: "dh-ports" },
+    { label: "Journalisation", term: "dg-ddm" }
+  ],
+  "dx-exam": [
+    { label: "RU AVIXA", term: "dh-ru-ceu" },
+    { label: "CEU CEDIA", term: "dh-ru-ceu" }
+  ]
+};

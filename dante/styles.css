@@ -437,3 +437,15 @@ button { font-family: inherit; cursor: pointer; }
 }
 .term-modal .lesson-header { margin-top: 12px; }
 .term-modal .btn { margin-top: 16px; }
+
+/* ---------------- Points cliquables des schémas ---------------- */
+
+svg text.hotspot { cursor: pointer; text-decoration: underline dotted; }
+svg text.hotspot:hover { opacity: 0.6; }
+
+.figure-hint {
+  font-size: 0.8rem;
+  color: #9aa2b5;
+  text-align: center;
+  margin-top: 8px;
+}
