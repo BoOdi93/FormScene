@@ -127,6 +127,14 @@ function renderHome() {
       </div>
     </section>
     <section class="module-grid">${cards}</section>
+    <a class="cross-link" href="../" style="--cross-accent:#f59e0b">
+      <span class="cross-link-icon">🎭</span>
+      <span class="cross-link-body">
+        <b>Formascène</b>
+        <span class="cross-link-sub">Formation des techniciens de scène — électricité, son, lumière, vidéo</span>
+      </span>
+      <span class="cross-link-arrow">→</span>
+    </a>
     <section class="safety-note">
       🎓 <b>Support de préparation :</b> ce site est un support pédagogique indépendant. Le contenu s'inspire des
       informations publiques de <b>getdante.com</b> et <b>audinate.com/certify</b> — pour la formation officielle et
