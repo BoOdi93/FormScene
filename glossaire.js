@@ -297,6 +297,66 @@ Object.assign(DIAGRAMS, {
 </svg>`
   },
 
+  "a-debit-video": {
+    caption: "Méthode rapide : la qualité fixe le débit, Go/h = débit × 0,45, total = Go/h × durée × caméras × 1,5",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="70" y="55" width="260" height="58" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="200" y="79" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">1. Qualité choisie → débit</text>
+  <text x="200" y="99" text-anchor="middle" font-size="11" fill="#9aa2b5">ex. H.264 1080p25 = 8 Mbits/s</text>
+  <line x1="200" y1="113" x2="200" y2="133" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M195 127 L200 135 L205 127 Z" fill="#38bdf8"/>
+  <rect x="70" y="137" width="260" height="58" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="200" y="161" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">2. Espace disque</text>
+  <text x="200" y="181" text-anchor="middle" font-size="11" fill="#38bdf8">Go/h = débit (Mbits/s) × 0,45</text>
+  <line x1="200" y1="195" x2="200" y2="215" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M195 209 L200 217 L205 209 Z" fill="#38bdf8"/>
+  <rect x="70" y="219" width="260" height="58" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="200" y="243" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">3. Total à prévoir</text>
+  <text x="200" y="263" text-anchor="middle" font-size="11" fill="#9aa2b5">Go/h × heures × caméras ISO × 1,5</text>
+  <rect x="360" y="50" width="240" height="200" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <g font-size="12" fill="#9aa2b5">
+    <text x="375" y="75" font-weight="bold" fill="#e8eaf0">Repères de débit</text>
+    <text x="375" y="100">• H.264 1080p25 : 6-10 Mbits/s</text>
+    <text x="375" y="122">• 4K H.264 : 25-45 Mbits/s</text>
+    <text x="375" y="144">• H.265 : débit ÷ 2</text>
+    <text x="375" y="166">• ProRes 422 : ≈ 147 Mbits/s</text>
+    <text x="375" y="188">• ISO : débit × nb de caméras</text>
+    <text x="375" y="222" fill="#fca5a5">Ex. : 8 Mbits/s = 3,6 Go/h ;</text>
+    <text x="375" y="240" fill="#fca5a5">2 h × 3 caméras ≈ 33 Go</text>
+  </g>
+</svg>`
+  },
+
+  "a-debit-audio": {
+    caption: "Débit audio : fréquence × bits × canaux ÷ 1000 — 48 kHz / 24 bits stéréo ≈ 1 Go par heure en WAV",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="70" y="55" width="260" height="58" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="200" y="79" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Formule du débit (kbits/s)</text>
+  <text x="200" y="99" text-anchor="middle" font-size="11" fill="#38bdf8">fréquence × bits × canaux ÷ 1000</text>
+  <line x1="200" y1="113" x2="200" y2="133" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M195 127 L200 135 L205 127 Z" fill="#38bdf8"/>
+  <rect x="70" y="137" width="260" height="58" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="200" y="161" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Ex. stéréo 48 kHz / 24 bits</text>
+  <text x="200" y="181" text-anchor="middle" font-size="11" fill="#9aa2b5">= 2,3 Mbits/s ≈ 17 Mo/min</text>
+  <line x1="200" y1="195" x2="200" y2="215" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M195 209 L200 217 L205 209 Z" fill="#38bdf8"/>
+  <rect x="70" y="219" width="260" height="58" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="200" y="243" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">WAV stéréo 1 h ≈ 1 Go</text>
+  <text x="200" y="263" text-anchor="middle" font-size="11" fill="#9aa2b5">diviser le débit par 8 = octets</text>
+  <rect x="360" y="50" width="240" height="200" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <g font-size="12" fill="#9aa2b5">
+    <text x="375" y="75" font-weight="bold" fill="#e8eaf0">Repères (1 h, stéréo)</text>
+    <text x="375" y="100">• WAV 48k/24b : ≈ 1 Go</text>
+    <text x="375" y="122">• WAV 96k/24b : ≈ 2 Go</text>
+    <text x="375" y="144">• MP3 320 kbits/s : ≈ 140 Mo</text>
+    <text x="375" y="166">• AAC 128 kbits/s : ≈ 55 Mo</text>
+    <text x="375" y="188">• WAV/BWF brut pour le mix</text>
+    <text x="375" y="222" fill="#fca5a5">MP3 = perte définitive : les</text>
+    <text x="375" y="240" fill="#fca5a5">bits perdus ne reviennent pas</text>
+  </g>
+</svg>`
+  },
+
   "g-preheat": {
     caption: "Le préheat : une tension réduite appliquée aux lampes tungstène en veille pour prolonger leur vie",
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
@@ -1299,6 +1359,23 @@ GLOSSAIRE.push(
     ]
   },
   {
+    id: "a-debit-video", label: "dimensionner le débit", scope: ["video"], title: "Dimensionner le débit vidéo", figure: "a-debit-video",
+    definition: [
+      "Méthode rapide en 3 étapes : <b>1)</b> la qualité choisie fixe le débit (H.264 1080p25 ≈ 8 Mbits/s, 4K ≈ 35 Mbits/s, ProRes 422 ≈ 147 Mbits/s) ; <b>2)</b> espace disque : <b>Go/h = débit (Mbits/s) × 0,45</b> ; <b>3)</b> total = Go/h × durée × nombre de caméras ISO, avec une marge × 1,5.",
+      "Exemple : tournage de 2 h avec 3 caméras en iso à 8 Mbits/s → 8 × 0,45 = 3,6 Go/h par caméra → 3,6 × 2 × 3 ≈ 22 Go, × 1,5 de marge ≈ <b>33 Go</b> de cartes à prévoir.",
+      "Repères : H.265 divise environ par 2 le débit à qualité égale. Le streaming n'occupe pas d'espace disque mais exige un débit montant stable (6-10 Mbits/s pour du 1080p)."
+    ]
+  },
+  {
+    id: "a-debit-audio", label: "dimensionner", scope: ["son"], title: "Dimensionner l'enregistrement audio", figure: "a-debit-audio",
+    definition: [
+      "Formule du débit audio brut : <b>débit (kbits/s) = fréquence d'échantillonnage × profondeur en bits × nombre de canaux ÷ 1000</b>. Exemple : 48 kHz × 24 bits × 2 (stéréo) = 2,3 Mbits/s.",
+      "Espace disque : on divise par 8 pour passer en octets — 2,3 Mbits/s ≈ 288 Ko/s ≈ <b>17 Mo par minute ≈ 1 Go par heure</b> en WAV stéréo 48 kHz / 24 bits.",
+      "En compressé : MP3 320 kbits/s ≈ 140 Mo/h, AAC 128 kbits/s (streaming) ≈ 55 Mo/h — mais la compression est définitive : on ne retrouve jamais les bits perdus.",
+      "Réflexe captation : enregistrer en WAV brut (ou BWF horodaté) pour le mix et la post-production ; réserver le MP3/AAC aux maquettes et aux retours."
+    ]
+  },
+  {
     id: "a-codec", label: "codec", scope: ["video"], title: "Comment fonctionne un codec", figure: "a-codec",
     definition: [
       "Un <b>codec</b> (coder-decoder) compresse la vidéo : <b>ProRes / DNxHD</b> sont des codecs « légers » (compression modérée, montage fluide), <b>H.264 / H.265</b> des codecs de diffusion (très compressés, débits faibles).",
@@ -1426,6 +1503,13 @@ const HOTSPOTS = {
   "a-num-video": [
     { label: "bits", term: "a-8-16-bits" },
     { label: "échantillonnage", term: "num-echantillonnage" }
+  ],
+  "a-debit-video": [
+    { label: "ProRes", term: "a-codec" },
+    { label: "H.264", term: "a-codec" }
+  ],
+  "a-debit-audio": [
+    { label: "fréquence", term: "num-frequence" }
   ],
   "son-eq": [
     { label: "EQ : creuser", term: "g-eq" },
