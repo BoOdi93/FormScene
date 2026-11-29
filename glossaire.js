@@ -2171,3 +2171,96 @@ Object.assign(HOTSPOTS, {
   ]
 
 });
+
+/* ---------------- Sous-fiche : le mode d'un projecteur ---------------- */
+
+Object.assign(DIAGRAMS, {
+
+  "g-mode": {
+    caption: "Le mode d'un projecteur définit ses fonctions et le nombre de canaux DMX qu'il consomme",
+    svg: `<svg viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="20" y="35" width="140" height="52" rx="8" fill="#1f2432" stroke="#2a3040" stroke-width="2"/>
+  <text x="90" y="57" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">CONSOLE DMX</text>
+  <text x="90" y="75" text-anchor="middle" font-size="10" fill="#9aa2b5">envoie les canaux</text>
+  <line x1="160" y1="61" x2="222" y2="61" stroke="#f59e0b" stroke-width="2"/>
+  <polygon points="222,56 232,61 222,66" fill="#f59e0b"/>
+  <text x="196" y="50" text-anchor="middle" font-size="10" fill="#9aa2b5">câble DMX</text>
+  <rect x="232" y="35" width="180" height="52" rx="8" fill="#181c26" stroke="#f59e0b" stroke-width="2"/>
+  <text x="322" y="57" text-anchor="middle" font-size="12" font-weight="bold" fill="#f59e0b">PAR LED RGBW</text>
+  <text x="322" y="75" text-anchor="middle" font-size="10" fill="#9aa2b5">adresse de départ : 001</text>
+  <text x="480" y="60" font-size="11" fill="#9aa2b5">Le même appareil</text>
+  <text x="480" y="77" font-size="11" fill="#9aa2b5">accepte plusieurs modes</text>
+
+  <rect x="40" y="110" width="260" height="255" rx="10" fill="#181c26" stroke="#f59e0b" stroke-width="2"/>
+  <text x="170" y="137" text-anchor="middle" font-size="13" font-weight="bold" fill="#f59e0b">MODE 4 CANAUX</text>
+  <line x1="60" y1="148" x2="280" y2="148" stroke="#2a3040"/>
+  <g font-size="11">
+    <rect x="70" y="156" width="26" height="18" rx="4" fill="#1f2432" stroke="#f59e0b"/>
+    <text x="83" y="169" text-anchor="middle" fill="#f59e0b" font-weight="bold">1</text>
+    <text x="108" y="169" fill="#e8eaf0">Rouge (R)</text>
+    <rect x="70" y="178" width="26" height="18" rx="4" fill="#1f2432" stroke="#f59e0b"/>
+    <text x="83" y="191" text-anchor="middle" fill="#f59e0b" font-weight="bold">2</text>
+    <text x="108" y="191" fill="#e8eaf0">Vert (G)</text>
+    <rect x="70" y="200" width="26" height="18" rx="4" fill="#1f2432" stroke="#f59e0b"/>
+    <text x="83" y="213" text-anchor="middle" fill="#f59e0b" font-weight="bold">3</text>
+    <text x="108" y="213" fill="#e8eaf0">Bleu (B)</text>
+    <rect x="70" y="222" width="26" height="18" rx="4" fill="#1f2432" stroke="#f59e0b"/>
+    <text x="83" y="235" text-anchor="middle" fill="#f59e0b" font-weight="bold">4</text>
+    <text x="108" y="235" fill="#e8eaf0">Blanc (W)</text>
+  </g>
+  <text x="170" y="282" text-anchor="middle" font-size="11" fill="#9aa2b5">4 fonctions simples</text>
+  <text x="170" y="300" text-anchor="middle" font-size="11" fill="#9aa2b5">idéal quand les canaux</text>
+  <text x="170" y="318" text-anchor="middle" font-size="11" fill="#9aa2b5">sont rares sur la ligne DMX</text>
+  <text x="170" y="350" text-anchor="middle" font-size="12" font-weight="bold" fill="#f59e0b">Emprise : canaux 1 à 4</text>
+
+  <rect x="340" y="110" width="260" height="255" rx="10" fill="#181c26" stroke="#38bdf8" stroke-width="2"/>
+  <text x="470" y="137" text-anchor="middle" font-size="13" font-weight="bold" fill="#38bdf8">MODE 8 CANAUX</text>
+  <line x1="360" y1="148" x2="580" y2="148" stroke="#2a3040"/>
+  <g font-size="11">
+    <rect x="370" y="156" width="26" height="18" rx="4" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="383" y="169" text-anchor="middle" fill="#38bdf8" font-weight="bold">1</text>
+    <text x="408" y="169" fill="#e8eaf0">Intensité (dim)</text>
+    <rect x="370" y="178" width="26" height="18" rx="4" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="383" y="191" text-anchor="middle" fill="#38bdf8" font-weight="bold">2</text>
+    <text x="408" y="191" fill="#e8eaf0">Rouge (R)</text>
+    <rect x="370" y="200" width="26" height="18" rx="4" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="383" y="213" text-anchor="middle" fill="#38bdf8" font-weight="bold">3</text>
+    <text x="408" y="213" fill="#e8eaf0">Vert (G)</text>
+    <rect x="370" y="222" width="26" height="18" rx="4" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="383" y="235" text-anchor="middle" fill="#38bdf8" font-weight="bold">4</text>
+    <text x="408" y="235" fill="#e8eaf0">Bleu (B)</text>
+    <rect x="370" y="244" width="26" height="18" rx="4" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="383" y="257" text-anchor="middle" fill="#38bdf8" font-weight="bold">5</text>
+    <text x="408" y="257" fill="#e8eaf0">Blanc (W)</text>
+    <rect x="370" y="266" width="26" height="18" rx="4" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="383" y="279" text-anchor="middle" fill="#38bdf8" font-weight="bold">6</text>
+    <text x="408" y="279" fill="#e8eaf0">Strobe</text>
+    <rect x="370" y="288" width="26" height="18" rx="4" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="383" y="301" text-anchor="middle" fill="#38bdf8" font-weight="bold">7</text>
+    <text x="408" y="301" fill="#e8eaf0">Macro</text>
+    <rect x="370" y="310" width="26" height="18" rx="4" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="383" y="323" text-anchor="middle" fill="#38bdf8" font-weight="bold">8</text>
+    <text x="408" y="323" fill="#e8eaf0">Courbe de dim</text>
+  </g>
+  <text x="470" y="350" text-anchor="middle" font-size="12" font-weight="bold" fill="#38bdf8">Emprise : canaux 1 à 8</text>
+
+  <text x="320" y="400" text-anchor="middle" font-size="12" font-weight="bold" fill="#fca5a5">⚠ Changer de mode change le nombre de canaux consommés</text>
+  <text x="320" y="419" text-anchor="middle" font-size="11" fill="#9aa2b5">Après un changement de mode : mettre à jour l'adresse ET le patch de la console</text>
+</svg>`
+  }
+
+});
+
+GLOSSAIRE.push(
+
+  {
+    id: "g-mode", label: "mode", aliases: ["modes"], scope: ["lumiere"], title: "Le mode d'un projecteur (mode DMX)", figure: "g-mode",
+    definition: [
+      "Le <b>mode</b> d'un projecteur (parfois appelé « personnalité » ou « mode DMX ») définit <b>quelles fonctions l'appareil expose et combien de canaux DMX il consomme</b>. Un même PAR LED RGBW propose par exemple un mode 4 canaux (R, G, B, W) et un mode 8 canaux (intensité, R, G, B, W, strobe, macro, courbe de dim).",
+      "Plus le mode est riche, plus l'appareil offre de fonctions… mais plus il occupe de canaux et d'adresses : sur une ligne DMX de 512 canaux, bien choisir ses modes permet de faire tenir tous les projecteurs. Les modes <b>16 bits</b> doublent les canaux des fonctions principales (65 536 niveaux au lieu de 256) pour des fondus parfaitement lisses.",
+      "Certains modes réglent aussi des paramètres techniques : <b>fréquence PWM</b> (mode haute fréquence pour éviter le muaré en captation vidéo), ventilation, réponses de courbe… Chaque fabricant documente ses modes dans la notice du projecteur.",
+      "<b>Règle d'or</b> : le mode sélectionné sur l'appareil doit être <b>identique à celui du patch de la console</b>. Un appareil en mode 8 canaux piloté par un patch 4 canaux répond de travers (le strobe bouge quand on pilote la couleur…). Adresse mal réglée ou mauvais mode = 90 % des « projecteurs HS » en conduite : vérifier les deux au menu de l'appareil avant la conduite."
+    ]
+  }
+
+);
