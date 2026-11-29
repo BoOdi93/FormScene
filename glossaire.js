@@ -174,6 +174,189 @@ Object.assign(DIAGRAMS, {
 </svg>`
   },
 
+  "a-ratio": {
+    caption: "Le ratio fixe la pente de réduction au-dessus du seuil : 4:1 = 4 dB d'excès en entrée sortent à 1 dB",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <line x1="80" y1="260" x2="300" y2="260" stroke="#2a3040" stroke-width="2"/>
+  <line x1="80" y1="260" x2="80" y2="50" stroke="#2a3040" stroke-width="2"/>
+  <text x="190" y="290" text-anchor="middle" font-size="11" fill="#9aa2b5">niveau d'entrée →</text>
+  <text x="55" y="160" text-anchor="middle" font-size="11" fill="#9aa2b5" transform="rotate(-90 55 160)">niveau de sortie →</text>
+  <line x1="170" y1="170" x2="170" y2="260" stroke="#2a3040" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="80" y1="170" x2="170" y2="170" stroke="#2a3040" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="178" y="202" text-anchor="start" font-size="11" font-weight="bold" fill="#f59e0b">seuil</text>
+  <line x1="80" y1="260" x2="170" y2="170" stroke="#22c55e" stroke-width="2.5"/>
+  <line x1="170" y1="170" x2="250" y2="90" stroke="#22c55e" stroke-width="2.5"/>
+  <text x="256" y="88" font-size="11" font-weight="bold" fill="#22c55e">1:1</text>
+  <line x1="170" y1="170" x2="300" y2="105" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="306" y="109" font-size="11" font-weight="bold" fill="#38bdf8">2:1</text>
+  <line x1="170" y1="170" x2="300" y2="138" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="306" y="142" font-size="11" font-weight="bold" fill="#f59e0b">4:1</text>
+  <line x1="170" y1="170" x2="300" y2="157" stroke="#ef4444" stroke-width="2.5"/>
+  <text x="306" y="161" font-size="11" font-weight="bold" fill="#ef4444">10:1</text>
+  <rect x="360" y="50" width="240" height="200" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <g font-size="12" fill="#9aa2b5">
+    <text x="375" y="75" font-weight="bold" fill="#e8eaf0">Lire les courbes</text>
+    <text x="375" y="100">• Sous le seuil : tout reste 1:1</text>
+    <text x="375" y="122">• 4:1 : +4 dB d'excès sortent</text>
+    <text x="375" y="140">  à +1 dB seulement</text>
+    <text x="375" y="166">• 2:1 doux : voix, bus</text>
+    <text x="375" y="188">• 10:1 et + : limiteur</text>
+    <text x="375" y="222" fill="#fca5a5">Ratio ≠ EQ : le ratio agit sur</text>
+    <text x="375" y="240" fill="#fca5a5">la dynamique, l'EQ sur le spectre</text>
+  </g>
+</svg>`
+  },
+
+  "g-gate": {
+    caption: "Le gate coupe tout ce qui passe sous le seuil : le bruit de fond disparaît dès que la source s'arrête",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <text x="195" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Entrée : signal + bruit de fond</text>
+  <path d="M95 150 Q115 66 135 150" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M175 150 Q195 66 215 150" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M255 150 Q275 66 295 150" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="60" y1="100" x2="330" y2="100" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="63" y="92" font-size="11" font-weight="bold" fill="#f59e0b">seuil</text>
+  <line x1="60" y1="150" x2="330" y2="150" stroke="#9aa2b5" stroke-width="1.5"/>
+  <text x="195" y="168" text-anchor="middle" font-size="10" fill="#9aa2b5">bruit de fond</text>
+  <text x="195" y="186" text-anchor="middle" font-size="11" fill="#e8eaf0">après le gate ↓</text>
+  <text x="195" y="212" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Sortie : le bruit est coupé</text>
+  <path d="M95 270 Q115 186 135 270" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M175 270 Q195 186 215 270" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M255 270 Q275 186 295 270" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="60" y1="270" x2="330" y2="270" stroke="#2a3040" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="195" y="290" text-anchor="middle" font-size="10" fill="#9aa2b5">silence : le bruit ne passe plus</text>
+  <rect x="360" y="50" width="240" height="200" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <g font-size="12" fill="#9aa2b5">
+    <text x="375" y="75" font-weight="bold" fill="#e8eaf0">Le gate en pratique</text>
+    <text x="375" y="100">• Seuil : en dessous, on coupe</text>
+    <text x="375" y="122">• Attack / Release : vitesse</text>
+    <text x="375" y="144">• Range : atténuation (pas zéro)</text>
+    <text x="375" y="170">• Usages : toms, souffle HF,</text>
+    <text x="375" y="188">  plateau entre deux répliques</text>
+    <text x="375" y="222" fill="#fca5a5">Le gate coupe le bruit ; la</text>
+    <text x="375" y="240" fill="#fca5a5">compression réduit la dynamique</text>
+  </g>
+</svg>`
+  },
+
+  "a-num-video": {
+    caption: "La vidéo numérique sépare chaque image en luminance (Y) et chrominance (Cb/Cr), puis sous-échantillonne la couleur",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="70" y="60" width="260" height="44" rx="6" fill="#3f4655" stroke="#2a3040"/>
+  <text x="200" y="87" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Y — Luminance : le détail, N&amp;B</text>
+  <rect x="70" y="120" width="260" height="44" rx="6" fill="#1e4fa3" stroke="#2a3040"/>
+  <text x="200" y="147" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Cb — Chrominance bleue</text>
+  <rect x="70" y="180" width="260" height="44" rx="6" fill="#a32020" stroke="#2a3040"/>
+  <text x="200" y="207" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Cr — Chrominance rouge</text>
+  <text x="200" y="255" text-anchor="middle" font-size="11" fill="#9aa2b5">échantillonnage puis quantification</text>
+  <text x="200" y="280" text-anchor="middle" font-size="11" fill="#9aa2b5">4:2:2 broadcast • 4:2:0 web • 4:4:4 étalonnage</text>
+  <rect x="360" y="50" width="240" height="200" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <g font-size="12" fill="#9aa2b5">
+    <text x="375" y="75" font-weight="bold" fill="#e8eaf0">Pourquoi Y / Cb / Cr ?</text>
+    <text x="375" y="100">• Y : la lumière (le détail)</text>
+    <text x="375" y="122">• Cb / Cr : la couleur</text>
+    <text x="375" y="144">• 8 ou 10 bits par composante</text>
+    <text x="375" y="166">• L'œil voit mieux la lumière</text>
+    <text x="375" y="184">  que la couleur : chroma réduite</text>
+    <text x="375" y="222" fill="#fca5a5">1080p 10 bits 4:2:2 brut :</text>
+    <text x="375" y="240" fill="#fca5a5">plus de 1 Gbps → codec requis</text>
+  </g>
+</svg>`
+  },
+
+  "a-codec": {
+    caption: "Un codec ne code que ce qui change : images I (clés), P (différences) et B (interpolées), organisées en GOP",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <g font-size="14" font-weight="bold" text-anchor="middle">
+    <rect x="70" y="70" width="40" height="40" rx="6" fill="#14532d" stroke="#2a3040"/>
+    <text x="90" y="96" fill="#e8eaf0">I</text>
+    <rect x="120" y="70" width="40" height="40" rx="6" fill="#3a3560" stroke="#2a3040"/>
+    <text x="140" y="96" fill="#e8eaf0">B</text>
+    <rect x="170" y="70" width="40" height="40" rx="6" fill="#3a3560" stroke="#2a3040"/>
+    <text x="190" y="96" fill="#e8eaf0">B</text>
+    <rect x="220" y="70" width="40" height="40" rx="6" fill="#0c2d3d" stroke="#2a3040"/>
+    <text x="240" y="96" fill="#e8eaf0">P</text>
+    <rect x="270" y="70" width="40" height="40" rx="6" fill="#14532d" stroke="#2a3040"/>
+    <text x="290" y="96" fill="#e8eaf0">I</text>
+  </g>
+  <text x="190" y="140" text-anchor="middle" font-size="11" fill="#9aa2b5">un GOP = le cycle entre deux images I</text>
+  <text x="190" y="170" text-anchor="middle" font-size="11" fill="#e8eaf0">I : codée en entier (image clé)</text>
+  <text x="190" y="190" text-anchor="middle" font-size="11" fill="#e8eaf0">P : différences avec la précédente</text>
+  <text x="190" y="210" text-anchor="middle" font-size="11" fill="#e8eaf0">B : interpolée entre deux images</text>
+  <text x="190" y="245" text-anchor="middle" font-size="11" fill="#9aa2b5">Intra (ProRes) = tout en I • long-GOP (H.264) = très léger</text>
+  <rect x="360" y="50" width="240" height="200" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <g font-size="12" fill="#9aa2b5">
+    <text x="375" y="75" font-weight="bold" fill="#e8eaf0">Le choix du codec</text>
+    <text x="375" y="100">• ProRes / DNxHD : montage</text>
+    <text x="375" y="122">• H.264 / H.265 : diffusion</text>
+    <text x="375" y="144">• Long-GOP : débit faible,</text>
+    <text x="375" y="162">  décodage plus exigeant</text>
+    <text x="375" y="222" fill="#fca5a5">Trop compressé = blocages</text>
+    <text x="375" y="240" fill="#fca5a5">et artefacts dans les mouvements</text>
+  </g>
+</svg>`
+  },
+
+  "a-debit-video": {
+    caption: "Méthode rapide : la qualité fixe le débit, Go/h = débit × 0,45, total = Go/h × durée × caméras × 1,5",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="70" y="55" width="260" height="58" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="200" y="79" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">1. Qualité choisie → débit</text>
+  <text x="200" y="99" text-anchor="middle" font-size="11" fill="#9aa2b5">ex. H.264 1080p25 = 8 Mbits/s</text>
+  <line x1="200" y1="113" x2="200" y2="133" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M195 127 L200 135 L205 127 Z" fill="#38bdf8"/>
+  <rect x="70" y="137" width="260" height="58" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="200" y="161" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">2. Espace disque</text>
+  <text x="200" y="181" text-anchor="middle" font-size="11" fill="#38bdf8">Go/h = débit (Mbits/s) × 0,45</text>
+  <line x1="200" y1="195" x2="200" y2="215" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M195 209 L200 217 L205 209 Z" fill="#38bdf8"/>
+  <rect x="70" y="219" width="260" height="58" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="200" y="243" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">3. Total à prévoir</text>
+  <text x="200" y="263" text-anchor="middle" font-size="11" fill="#9aa2b5">Go/h × heures × caméras ISO × 1,5</text>
+  <rect x="360" y="50" width="240" height="200" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <g font-size="12" fill="#9aa2b5">
+    <text x="375" y="75" font-weight="bold" fill="#e8eaf0">Repères de débit</text>
+    <text x="375" y="100">• H.264 1080p25 : 6-10 Mbits/s</text>
+    <text x="375" y="122">• 4K H.264 : 25-45 Mbits/s</text>
+    <text x="375" y="144">• H.265 : débit ÷ 2</text>
+    <text x="375" y="166">• ProRes 422 : ≈ 147 Mbits/s</text>
+    <text x="375" y="188">• ISO : débit × nb de caméras</text>
+    <text x="375" y="222" fill="#fca5a5">Ex. : 8 Mbits/s = 3,6 Go/h ;</text>
+    <text x="375" y="240" fill="#fca5a5">2 h × 3 caméras ≈ 33 Go</text>
+  </g>
+</svg>`
+  },
+
+  "a-debit-audio": {
+    caption: "Débit audio : fréquence × bits × canaux ÷ 1000 — 48 kHz / 24 bits stéréo ≈ 1 Go par heure en WAV",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="70" y="55" width="260" height="58" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="200" y="79" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Formule du débit (kbits/s)</text>
+  <text x="200" y="99" text-anchor="middle" font-size="11" fill="#38bdf8">fréquence × bits × canaux ÷ 1000</text>
+  <line x1="200" y1="113" x2="200" y2="133" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M195 127 L200 135 L205 127 Z" fill="#38bdf8"/>
+  <rect x="70" y="137" width="260" height="58" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="200" y="161" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">Ex. stéréo 48 kHz / 24 bits</text>
+  <text x="200" y="181" text-anchor="middle" font-size="11" fill="#9aa2b5">= 2,3 Mbits/s ≈ 17 Mo/min</text>
+  <line x1="200" y1="195" x2="200" y2="215" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M195 209 L200 217 L205 209 Z" fill="#38bdf8"/>
+  <rect x="70" y="219" width="260" height="58" rx="8" fill="#1f2432" stroke="#2a3040"/>
+  <text x="200" y="243" text-anchor="middle" font-size="12" font-weight="bold" fill="#e8eaf0">WAV stéréo 1 h ≈ 1 Go</text>
+  <text x="200" y="263" text-anchor="middle" font-size="11" fill="#9aa2b5">diviser le débit par 8 = octets</text>
+  <rect x="360" y="50" width="240" height="200" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <g font-size="12" fill="#9aa2b5">
+    <text x="375" y="75" font-weight="bold" fill="#e8eaf0">Repères (1 h, stéréo)</text>
+    <text x="375" y="100">• WAV 48k/24b : ≈ 1 Go</text>
+    <text x="375" y="122">• WAV 96k/24b : ≈ 2 Go</text>
+    <text x="375" y="144">• MP3 320 kbits/s : ≈ 140 Mo</text>
+    <text x="375" y="166">• AAC 128 kbits/s : ≈ 55 Mo</text>
+    <text x="375" y="188">• WAV/BWF brut pour le mix</text>
+    <text x="375" y="222" fill="#fca5a5">MP3 = perte définitive : les</text>
+    <text x="375" y="240" fill="#fca5a5">bits perdus ne reviennent pas</text>
+  </g>
+</svg>`
+  },
+
   "g-preheat": {
     caption: "Le préheat : une tension réduite appliquée aux lampes tungstène en veille pour prolonger leur vie",
     svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
@@ -409,12 +592,21 @@ const GLOSSAIRE = [
     ]
   },
   {
-    id: "g-compresseur", label: "compression", scope: ["son"], title: "Compresseur / dynamique", figure: "g-compresseur",
+    id: "g-compresseur", label: "compression", aliases: ["compresseur"], scope: ["son"], title: "Compresseur / dynamique", figure: "g-compresseur",
     definition: [
       "Le <b>compresseur</b> réduit automatiquement le niveau d'un signal <b>au-dessus d'un seuil</b> : il diminue l'écart entre les passages faibles et forts (la <b>dynamique</b>).",
       "Paramètres : <b>seuil</b> (déclenchement), <b>ratio</b> (réduction appliquée, ex. 4:1), <b>attack/release</b> (rapidité de réaction), <b>make-up gain</b> (rattraper le niveau perdu).",
       "Utilisations live : maintenir une voix régulière dans le mix, contrôler les pointes d'une caisse claire, protéger un système (limiteur en sortie).",
       "Excès typique : compression trop forte = son « écrasé », perte de punch, respiration audible (pumping). On y va doucement et à l'oreille."
+    ]
+  },
+  {
+    id: "g-gate", label: "gate", aliases: ["porte de bruit"], scope: ["son"], title: "Gate (porte de bruit)", figure: "g-gate",
+    definition: [
+      "Le <b>gate</b> (porte de bruit) coupe ou atténue fortement le signal <b>sous un seuil</b> : dès que la source s'arrête, le bruit de fond disparaît.",
+      "Paramètres : <b>seuil</b> (niveau de coupure), <b>attack / release</b> (vitesse d'ouverture et de fermeture), <b>range</b> (niveau d'atténuation appliqué).",
+      "Usages live : isoler la caisse claire, couper le souffle des micros HF entre deux répliques, rendre un plateau silencieux dès qu'on ne parle plus.",
+      "Réglage : fermeture trop rapide = claquement sec ; trop lente = la fin des mots est mangée. Le gate coupe le bruit sous le seuil, la compression réduit ce qui dépasse : deux outils complémentaires."
     ]
   },
   {
@@ -893,7 +1085,7 @@ GLOSSAIRE.push(
     ]
   },
   {
-    id: "a-ratio", label: "ratio", scope: [], title: "Ratio du compresseur", figure: "son-eq",
+    id: "a-ratio", label: "ratio", scope: ["son"], title: "Ratio du compresseur", figure: "a-ratio",
     definition: [
       "Le <b>ratio</b> exprime la pente de réduction : 4:1 signifie qu'au-delà du seuil, une augmentation d'entrée de 4 dB ne produit que 1 dB de sortie.",
       "Physiquement, la compression réduit la dynamique (écart entre forts et faibles). Ratio faible (2:1 à 4:1) : contrôle doux, naturel — voix, bus. Ratio élevé (8:1 et plus, limiteur) : protection dure des crêtes. La compression agit sur l'enveloppe, l'EQ agit sur le spectre : les deux ne se remplacent pas."
@@ -1158,10 +1350,37 @@ GLOSSAIRE.push(
     ]
   },
   {
-    id: "a-codec", label: "codec", scope: [], title: "Codecs vidéo", figure: "video-workflow",
+    id: "a-num-video", label: "numérisation", aliases: ["luminance", "chrominance"], scope: ["video"], title: "Numérisation vidéo : Y, Cb, Cr", figure: "a-num-video",
+    definition: [
+      "Numériser une image : chaque pixel est mesuré puis codé en nombres. La vidéo sépare le signal en <b>luminance</b> (Y : la lumière, le détail en noir et blanc) et en <b>chrominance</b> (Cb et Cr : l'information couleur).",
+      "Physique de la vision : l'œil distingue beaucoup mieux les variations de luminosité que de teinte. On peut donc réduire la résolution de la couleur sans que cela se voie — c'est le sous-échantillonnage <b>4:2:2</b> (une valeur de couleur pour deux pixels, standard broadcast) ou <b>4:2:0</b> (une pour quatre pixels, web). Le <b>4:4:4</b> garde tout (infographie, étalonnage pointu).",
+      "Profondeur : chaque composante est codée sur <b>8 bits</b> (256 niveaux) ou <b>10 bits</b> (1024 niveaux) — plus de bits = dégradés plus doux, précieux en étalonnage.",
+      "Une fois échantillonnée et quantifiée, l'image devient un flux énorme (une 1080p 10 bits 4:2:2 non compressée dépasse 1 Gbps) : c'est là qu'intervient le <b>codec</b>."
+    ]
+  },
+  {
+    id: "a-debit-video", label: "dimensionner le débit", scope: ["video"], title: "Dimensionner le débit vidéo", figure: "a-debit-video",
+    definition: [
+      "Méthode rapide en 3 étapes : <b>1)</b> la qualité choisie fixe le débit (H.264 1080p25 ≈ 8 Mbits/s, 4K ≈ 35 Mbits/s, ProRes 422 ≈ 147 Mbits/s) ; <b>2)</b> espace disque : <b>Go/h = débit (Mbits/s) × 0,45</b> ; <b>3)</b> total = Go/h × durée × nombre de caméras ISO, avec une marge × 1,5.",
+      "Exemple : tournage de 2 h avec 3 caméras en iso à 8 Mbits/s → 8 × 0,45 = 3,6 Go/h par caméra → 3,6 × 2 × 3 ≈ 22 Go, × 1,5 de marge ≈ <b>33 Go</b> de cartes à prévoir.",
+      "Repères : H.265 divise environ par 2 le débit à qualité égale. Le streaming n'occupe pas d'espace disque mais exige un débit montant stable (6-10 Mbits/s pour du 1080p)."
+    ]
+  },
+  {
+    id: "a-debit-audio", label: "dimensionner", scope: ["son"], title: "Dimensionner l'enregistrement audio", figure: "a-debit-audio",
+    definition: [
+      "Formule du débit audio brut : <b>débit (kbits/s) = fréquence d'échantillonnage × profondeur en bits × nombre de canaux ÷ 1000</b>. Exemple : 48 kHz × 24 bits × 2 (stéréo) = 2,3 Mbits/s.",
+      "Espace disque : on divise par 8 pour passer en octets — 2,3 Mbits/s ≈ 288 Ko/s ≈ <b>17 Mo par minute ≈ 1 Go par heure</b> en WAV stéréo 48 kHz / 24 bits.",
+      "En compressé : MP3 320 kbits/s ≈ 140 Mo/h, AAC 128 kbits/s (streaming) ≈ 55 Mo/h — mais la compression est définitive : on ne retrouve jamais les bits perdus.",
+      "Réflexe captation : enregistrer en WAV brut (ou BWF horodaté) pour le mix et la post-production ; réserver le MP3/AAC aux maquettes et aux retours."
+    ]
+  },
+  {
+    id: "a-codec", label: "codec", scope: ["video"], title: "Comment fonctionne un codec", figure: "a-codec",
     definition: [
       "Un <b>codec</b> (coder-decoder) compresse la vidéo : <b>ProRes / DNxHD</b> sont des codecs « légers » (compression modérée, montage fluide), <b>H.264 / H.265</b> des codecs de diffusion (très compressés, débits faibles).",
-      "Physique de la compression : les codecs modernes suppriment les redondances temporelles (frames entre images qui ne changent pas) et spatiales (zones uniformes). Plus la compression est forte, plus la complexité de décodage et les artefacts (blocages) augmentent — d'où le choix : tout encoder en ProRes pour monter, puis exporter en H.264 pour diffuser."
+      "Comment ça marche : la vidéo ne code presque que ce qui change. Images <b>I</b> (clés, codées en entier), images <b>P</b> (différences avec la précédente), images <b>B</b> (interpolées entre deux) : l'ensemble forme un <b>GOP</b> (cycle entre deux images I). Le codec supprime aussi les redondances spatiales (zones uniformes d'une même image).",
+      "En captation : codecs <b>intra</b> (ProRes, DNxHD — chaque image complète, robuste au montage) ou <b>long-GOP</b> (H.264/H.265, XAVC — flux très léger). Plus la compression est forte, plus les artefacts (blocages) apparaissent dans les mouvements — d'où la règle : encoder en ProRes pour monter, exporter en H.264 pour diffuser."
     ]
   },
   {
@@ -1273,6 +1492,24 @@ const HOTSPOTS = {
     { label: "diversité", term: "a-diversite" },
     { label: "Squelch", term: "a-squelch" },
     { label: "intermodulation", term: "a-intermodulation" }
+  ],
+  "a-ratio": [
+    { label: "seuil", term: "g-compresseur" }
+  ],
+  "g-gate": [
+    { label: "seuil", term: "g-compresseur" },
+    { label: "compression", term: "g-compresseur" }
+  ],
+  "a-num-video": [
+    { label: "bits", term: "a-8-16-bits" },
+    { label: "échantillonnage", term: "num-echantillonnage" }
+  ],
+  "a-debit-video": [
+    { label: "ProRes", term: "a-codec" },
+    { label: "H.264", term: "a-codec" }
+  ],
+  "a-debit-audio": [
+    { label: "fréquence", term: "num-frequence" }
   ],
   "son-eq": [
     { label: "EQ : creuser", term: "g-eq" },
