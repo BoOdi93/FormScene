@@ -200,13 +200,22 @@ const MODULES = [
     title: "Son",
     subtitle: "Chaîne audio, microphonie et mixage live",
     color: "#22c55e",
-    cross: {
-      href: "dante/",
-      icon: "🎧",
-      title: "DantePrep — Certification Dante",
-      sub: "Préparation à la certification Audinate : Niveaux 1, 2, 3, DDM &amp; examen",
-      color: "#38bdf8"
-    },
+    crosses: [
+      {
+        href: "dante/",
+        icon: "🎧",
+        title: "DantePrep — Certification Dante",
+        sub: "Préparation à la certification Audinate : Niveaux 1, 2, 3, DDM &amp; examen",
+        color: "#38bdf8"
+      },
+      {
+        href: "formaworkbench/",
+        icon: "📡",
+        title: "FormaWorkbench — Wireless Workbench",
+        sub: "Maîtriser le logiciel Shure : inventaire, scan RF, coordination des fréquences, monitoring",
+        color: "#a855f7"
+      }
+    ],
     lessons: [
       {
         title: "La chaîne du son live",

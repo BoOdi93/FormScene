@@ -14,6 +14,10 @@ Application web de formation pour **techniciens de scène** — électricité, s
 > 🦺 **FormaHab** — un cinquième site, inclus dans [`formahab/`](formahab/) :
 > préparation aux **habilitations B0 / B0V / BS (NF C 18-510)** — accessible depuis le module **Électricité** —
 > et aux **autorisations ATEX et AIPR** — accessibles depuis le module **Sécurité & organisation**.
+>
+> 📡 **FormaWorkbench** — un sixième site, inclus dans [`formaworkbench/`](formaworkbench/) :
+> maîtriser **Wireless Workbench (Shure)** — inventaire, scan RF, intermodulation, coordination des
+> fréquences, monitoring — accessible depuis le module **Son**.
 
 ## Contenu
 
@@ -33,7 +37,7 @@ Chaque module contient des **fiches de cours illustrées** (schémas techniques 
 - **Sous-fiches de glossaire** : les notions clés de chaque fiche sont cliquables (soulignées) et ouvrent une fenêtre dédiée avec définition claire et schéma explicatif (163 sous-fiches au total, bouton retour)
 - **Schémas interactifs** : dans chaque fiche, les éléments du schéma sont cliquables (272 points d'explication) — chaque élément ouvre une sous-fiche avec définition et explication scientifique
 - Quiz à choix multiples : aucune indication pendant le quiz — au récapitulatif final, chaque réponse (✔ verte ou ✘ rouge) est un lien cliquable qui ouvre une fenêtre « Corrigé » rappelant la bonne réponse et l'expliquant (93 questions expliquées sur les 9 modules)
-- **Liens croisés** : DantePrep s'ouvre depuis le module Son, FormaElec et FormaHab (B0/B0V/BS) depuis le module Électricité, FormaCaces et FormaHab (ATEX/AIPR) depuis le module Sécurité (et les quatre renvoient vers Formascène)
+- **Liens croisés** : DantePrep et FormaWorkbench (Wireless Workbench) s'ouvrent depuis le module Son, FormaElec et FormaHab (B0/B0V/BS) depuis le module Électricité, FormaCaces et FormaHab (ATEX/AIPR) depuis le module Sécurité (et les cinq renvoient vers Formascène)
 - Progression sauvegardée localement (localStorage) — aucun compte, aucun serveur
 - Interface responsive (ordinateur, tablette, mobile)
 - 100 % hors ligne : aucun framework, aucune dépendance
@@ -187,3 +191,27 @@ Ouvrir [`formahab/index.html`](formahab/index.html) dans un navigateur (ou en Gi
 > à la partie théorique : la formation ne vaut pas habilitation.
 
 La progression FormaHab est sauvegardée séparément (clé `formahab-progress-v1` du localStorage).
+
+---
+
+# FormaWorkbench 📡 — Maîtriser Wireless Workbench (Shure)
+
+Un site de formation au logiciel **Wireless Workbench** de Shure (gratuit) : gestion des systèmes HF
+sans fil — inventaire du parc, scan RF, intermodulation, coordination des fréquences, déploiement,
+monitoring temps réel et Show Mode.
+
+Ouvrir [`formaworkbench/index.html`](formaworkbench/index.html) dans un navigateur (ou en GitHub Pages : `…/FormScene/formaworkbench/`).
+
+## Contenu FormaWorkbench
+
+| Module | Fiches |
+|---|---|
+| 📡 Prise en main de WWB | Présentation (gratuit, réseau), installation et connexion Ethernet/PoE, inventaire du parc, espaces de travail (Inventory, Coordination, Monitor, Show Modes) |
+| 📶 Coordination RF et show | Scan RF (canaux TV, plateau monté), intermodulation (2f₁−f₂…), Calculate Compatibility et Deploy, monitoring / walk test / Show Mode |
+
+**8 fiches illustrées**, **20 questions de quiz** (toutes expliquées) et **19 sous-fiches de glossaire** en français.
+
+> ⚠️ **Support indépendant :** Wireless Workbench est édité par **Shure** — pour les téléchargements
+> et la documentation officielle : shure.com. Ce site est un support pédagogique de préparation.
+
+La progression FormaWorkbench est sauvegardée séparément (clé `formaworkbench-progress-v1` du localStorage).
