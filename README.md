@@ -7,6 +7,9 @@ Application web de formation pour **techniciens de scène** — électricité, s
 >
 > ⚡ **FormaElec** — un troisième site, inclus dans [`formaelec/`](formaelec/) :
 > préparation à la **formation théorique aux habilitations électriques (NF C 18-510)** — accessible depuis le module **Électricité**.
+>
+> 🏗️ **FormaCaces** — un quatrième site, inclus dans [`formacaces/`](formacaces/) :
+> préparation aux **CACES engins et levage (R486, R489, R483/R490)** — accessible depuis le module **Sécurité & organisation**.
 
 ## Contenu
 
@@ -26,7 +29,7 @@ Chaque module contient des **fiches de cours illustrées** (schémas techniques 
 - **Sous-fiches de glossaire** : les notions clés de chaque fiche sont cliquables (soulignées) et ouvrent une fenêtre dédiée avec définition claire et schéma explicatif (163 sous-fiches au total, bouton retour)
 - **Schémas interactifs** : dans chaque fiche, les éléments du schéma sont cliquables (272 points d'explication) — chaque élément ouvre une sous-fiche avec définition et explication scientifique
 - Quiz à choix multiples : aucune indication pendant le quiz — au récapitulatif final, chaque réponse (✔ verte ou ✘ rouge) est un lien cliquable qui ouvre une fenêtre « Corrigé » rappelant la bonne réponse et l'expliquant (93 questions expliquées sur les 9 modules)
-- **Liens croisés** : DantePrep s'ouvre depuis le module Son, FormaElec depuis le module Électricité (et les deux renvoient vers Formascène)
+- **Liens croisés** : DantePrep s'ouvre depuis le module Son, FormaElec depuis le module Électricité, FormaCaces depuis le module Sécurité (et les trois renvoient vers Formascène)
 - Progression sauvegardée localement (localStorage) — aucun compte, aucun serveur
 - Interface responsive (ordinateur, tablette, mobile)
 - 100 % hors ligne : aucun framework, aucune dépendance
@@ -130,3 +133,28 @@ Ouvrir [`formaelec/index.html`](formaelec/index.html) dans un navigateur (ou en 
 > ni la formation, ni le titre.
 
 La progression FormaElec est sauvegardée séparément (clé `formaelec-progress-v1` du localStorage).
+
+# FormaCaces 🏗️ — Engins & levage
+
+Un quatrième site, même modèle, pour préparer les **CACES engins et manutention** :
+nacelles **R486**, chariots **R489**, grues mobiles **R483** et grues auxiliaires **R490**.
+
+Ouvrir [`formacaces/index.html`](formacaces/index.html) dans un navigateur (ou en GitHub Pages : `…/FormScene/formacaces/`).
+
+## Contenu FormaCaces
+
+| Module | Sujets couverts |
+|---|---|
+| 🪢 Bases du levage et élingage | CMU (marquage, maillon le plus faible), élingues et règle des angles (60° = 100 %, max 120°), manille / crochet / palan, organisation d'un levage (chef de manœuvre, essai à faible hauteur) |
+| 🚧 Nacelles PEMP — R486 | Catégories A (mât) / B (bras articulé), vérifications journalières et périodiques, sol et vent, harnais / longe / ancrage au point constructeur |
+| 🚜 Chariots élévateurs — R489 | Catégories 1A/1B/2A/2B/3/4/5/7, triangle de stabilité et porte-à-faux, circulation et piétons, fin de service |
+| 🏗️ Grues mobiles et auxiliaires — R483/R490 | Référentiels A treillis / B télescopique / R490, stabilisateurs et plaques, tables de charges, élingage et signaux, zone de danger |
+
+**16 fiches illustrées**, **40 questions de quiz** (toutes expliquées) et **28 sous-fiches de glossaire** en français.
+
+> ⚠️ **Important :** le CACES est un **certificat délivré par le Cnam** (test théorique + pratique,
+> validité 5 ans). Il **atteste d'une capacité** mais n'autorise pas la conduite à lui seul :
+> c'est l'**employeur** qui autorise, par l'autorisation de conduite. FormaCaces est un support
+> de préparation — il ne remplace ni la formation, ni le test.
+
+La progression FormaCaces est sauvegardée séparément (clé `formacaces-progress-v1` du localStorage).
