@@ -127,6 +127,14 @@ function renderHome() {
       </div>
     </section>
     <section class="module-grid">${cards}</section>
+    <a class="cross-link" href="dante/" style="--cross-accent:#38bdf8">
+      <span class="cross-link-icon">🎧</span>
+      <span class="cross-link-body">
+        <b>DantePrep — Certification Dante</b>
+        <span class="cross-link-sub">Préparation à la certification Audinate : Niveaux 1, 2, 3, DDM &amp; examen</span>
+      </span>
+      <span class="cross-link-arrow">→</span>
+    </a>
     <section class="safety-note">
       ⚠️ <b>Rappel sécurité :</b> cette formation est un support pédagogique. Sur le terrain, suivez toujours
       les consignes du régisseur général et la réglementation en vigueur (consignation, EPI, habilitations).
