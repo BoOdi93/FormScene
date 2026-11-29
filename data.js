@@ -98,17 +98,20 @@ const MODULES = [
       {
         q: "Quelle formule donne la puissance active en courant alternatif ?",
         choices: ["P = U × I", "P = U × I × cos φ", "P = U / I", "P = R × I"],
-        answer: 1
+        answer: 1,
+        expl: "En alternatif, la puissance active vaut P = U × I × cos φ. Le facteur de puissance (cos φ) mesure le déphasage tension/courant : plus il est faible, plus il faut de courant pour la même puissance utile — d'où les condensateurs de compensation."
       },
       {
         q: "Un projecteur de 1000 W alimenté en 230 V consomme environ…",
         choices: ["0,23 A", "2,3 A", "4,35 A", "43,5 A"],
-        answer: 2
+        answer: 2,
+        expl: "I = P / U = 1000 / 230 ≈ 4,35 A. C'est le réflexe de base du technicien : on calcule l'intensité pour choisir la section des câbles et le calibre des protections."
       },
       {
         q: "À partir de quelle intensité traversant le corps le risque devient-il mortel ?",
         choices: ["1 mA", "10 mA", "30 mA", "1 A"],
-        answer: 2
+        answer: 2,
+        expl: "Le seuil de fibrillation cardiaque se situe autour de 30 mA traversant le corps. C'est pourquoi les différentiels 30 mA (haute sensibilité) protègent les personnes : ils coupent en quelques millisecondes, bien avant le danger."
       },
       {
         q: "Que signifie consigner un circuit avant intervention ?",
@@ -118,12 +121,14 @@ const MODULES = [
           "Mettre un ruban de signalisation",
           "Baisser le disjoncteur général"
         ],
-        answer: 1
+        answer: 1,
+        expl: "Consigner = 3 étapes obligatoires : séparer la source (ouvrir le circuit), condamner (cadenas + pancarte « ne pas manœuvrer »), puis vérifier l'absence de tension avec un VAT avant de toucher quoi que ce soit."
       },
       {
         q: "Quelle est la tension entre deux phases d'un réseau triphasé standard en France ?",
         choices: ["110 V", "230 V", "400 V", "1000 V"],
-        answer: 2
+        answer: 2,
+        expl: "En triphasé standard : 230 V entre phase et neutre, 400 V entre deux phases (= 230 × √3 ≈ 400 V). Les grosses charges et les lignes de puissance utilisent ces 400 V."
       },
       {
         q: "Pourquoi ne jamais créer de cavalier entre deux sources de courant différentes ?",
@@ -133,12 +138,14 @@ const MODULES = [
           "Cela fait sauter les variateurs",
           "Cela dérègle les DMX"
         ],
-        answer: 1
+        answer: 1,
+        expl: "Deux régimes de neutre différents (TT, IT, TN…) peuvent avoir des potentiels de référence distincts : les relier crée un court-circuit par la terre, avec des courants de défaut incontrôlables. Chaque régime garde sa distribution."
       },
       {
         q: "Que protège en priorité un disjoncteur de 16 A ?",
         choices: ["L'appareil branché", "Le câble en aval", "La personne qui touche le câble", "Le transformateur du bâtiment"],
-        answer: 1
+        answer: 1,
+        expl: "Un disjoncteur protège le câble en aval contre surcharges et courts-circuits : sa courbe de déclenchement suit la limite thermique de la section du câble. Il ne protège pas l'appareil branché au bout."
       },
       {
         q: "Un disjoncteur disjoncte régulièrement. Que faire ?",
@@ -148,7 +155,8 @@ const MODULES = [
           "Chercher la cause : surcharge ou défaut",
           "Le réarmer à distance"
         ],
-        answer: 2
+        answer: 2,
+        expl: "Un déclenchement répété signale un problème : surcharge (trop de puissance sur la ligne) ou défaut (fuite, court-circuit). On cherche la cause et on corrige ; remplacer par un calibre plus fort supprime la protection et risque l'échauffement jusqu'à l'incendie."
       },
       {
         q: "Pourquoi dérouler entièrement un rouleau de câble sous forte intensité ?",
@@ -158,12 +166,14 @@ const MODULES = [
           "Pour éviter qu'il s'emmêle",
           "Pour vérifier la section"
         ],
-        answer: 1
+        answer: 1,
+        expl: "Un câble enroulé se refroidit mal : l'échauffement par effet Joule (P = R × I²) s'accumule entre les spires et peut faire fondre l'isolant. On déroule toujours entièrement un câble sous forte intensité."
       },
       {
         q: "Quel connecteur de puissance est verrouillable et courant sur les appareils LED ?",
         choices: ["Schuko", "Powercon", "RCA", "Mini-DIN"],
-        answer: 1
+        answer: 1,
+        expl: "Le powerCON (Neutrik) est verrouillable par baïonnette, supporte 16 à 32 A et est devenu le standard d'alimentation des appareils LED — le XLR restant réservé à la commande (DMX)."
       }
     ]
   },
@@ -273,27 +283,32 @@ const MODULES = [
       {
         q: "Quel connecteur correspond à une liaison symétrique professionnelle ?",
         choices: ["RCA", "Jack mono", "XLR", "Mini-jack 3,5"],
-        answer: 2
+        answer: 2,
+        expl: "Le XLR est la liaison symétrique professionnelle : deux conducteurs en inversion de phase + blindage, les parasites captés identiquement sur les deux fils s'annulent (rejet de mode commun). C'est le standard micro et ligne."
       },
       {
         q: "Quelle tension d'alimentation phantom est nécessaire aux micros statiques ?",
         choices: ["9 V", "12 V", "24 V", "48 V"],
-        answer: 3
+        answer: 3,
+        expl: "L'alimentation phantom standard est de 48 V (norme DIN), envoyée sur les deux fils chaud/froid via des résistances d'appairage : elle alimente les micros à condensateur sans perturber les micros dynamiques."
       },
       {
         q: "Quel micro choisir pour une voix de chanteur sur scène, robuste et insensible aux larsens ?",
         choices: ["Statique à large membrane", "Dynamique type SM58", "Micro cravate HF", "Micro canon"],
-        answer: 1
+        answer: 1,
+        expl: "Le micro dynamique (type SM58) est robuste, tient la pression sonore de la scène, et son cardioïde plus sa sensibilité modérée le rendent peu sujet au larsen. Le statique, plus précis, reste réservé au studio ou aux sources calmes."
       },
       {
         q: "Que risque-t-on en utilisant un câble HP comme câble micro ?",
         choices: ["Rien", "Perte de niveau sonore uniquement", "Ronflette et parasites", "Destruction du préampli"],
-        answer: 2
+        answer: 2,
+        expl: "Un câble HP n'a pas de blindage : utilisé en micro, il capte les champs parasites (secteur, variateurs, éclairage) → ronflette 50 Hz et sifflements. Le câble micro est blindé, c'est précisément sa fonction."
       },
       {
         q: "Que signifie FA/FO ?",
         choices: ["Façade / Fond", "Face / Front de scène (diffusion principale)", "Faible / Fort", "Fréquence / Oscillation"],
-        answer: 1
+        answer: 1,
+        expl: "FA/FO = Front of House : la diffusion principale face au public. La console façade se place côté public ; la console retours (monitor) se place côté scène, dédiée aux mix des musiciens."
       },
       {
         q: "Un micro siffle en larsen. Première action logique ?",
@@ -303,17 +318,20 @@ const MODULES = [
           "Ajouter un compresseur",
           "Baisser la console en ligne"
         ],
-        answer: 1
+        answer: 1,
+        expl: "Le larsen vient d'une boucle micro → HP → micro qui se referme sur une fréquence précise. On coupe cette fréquence à l'EQ (filtre fin) ou on change la géométrie : micro plus près de la source, HP moins face au micro."
       },
       {
         q: "Où faut-il placer les crêtes sur un enregistreur numérique ?",
         choices: ["À 0 dBFS", "Entre −12 et −6 dBFS", "À −40 dBFS", "Peu importe, on montera après"],
-        answer: 1
+        answer: 1,
+        expl: "En numérique, au-delà de 0 dBFS tout est écrêté et perdu irrémédiablement. On garde les crêtes entre −12 et −6 dBFS pour laisser de la marge (headroom) : les transitoires ne saturent pas."
       },
       {
         q: "Deux enceintes 8 Ω branchées en parallèle présentent une impédance de…",
         choices: ["16 Ω", "8 Ω", "4 Ω", "2 Ω"],
-        answer: 2
+        answer: 2,
+        expl: "En parallèle : 1/Z = 1/8 + 1/8, donc Z = 4 Ω. Attention à l'amplificateur : sous 4 Ω le courant monte, l'échauffement aussi, et les protections thermiques entrent en jeu."
       },
       {
         q: "À quoi sert le squelch d'un récepteur HF ?",
@@ -323,7 +341,8 @@ const MODULES = [
           "À choisir la fréquence",
           "À tester la pile"
         ],
-        answer: 1
+        answer: 1,
+        expl: "Le squelch fixe le seuil de réception du récepteur HF : en dessous, la sortie se coupe. Ça évite d'entendre les parasites du canal quand l'émetteur s'éloigne, s'éteint ou change de position."
       },
       {
         q: "Quel est le bon ordre de traitement d'une voix ?",
@@ -333,7 +352,8 @@ const MODULES = [
           "Aucun traitement avant l'ampli",
           "Gate puis EQ créatif directement"
         ],
-        answer: 1
+        answer: 1,
+        expl: "On corrige d'abord (EQ : enlever ce qui gêne), puis on dynamise (compresseur : égaliser les niveaux). L'inverse fait travailler le compresseur sur un spectre encore faux : résultat moins propre."
       }
     ]
   },
@@ -456,42 +476,50 @@ const MODULES = [
       {
         q: "Combien de canaux contient un univers DMX512 ?",
         choices: ["128", "256", "512", "1024"],
-        answer: 2
+        answer: 2,
+        expl: "Un univers DMX512 = 512 canaux, une valeur de 0 à 255 par canal, trame rafraîchie environ 44 fois par seconde. Au-delà, on ajoute des univers via Art-Net ou sACN sur réseau."
       },
       {
         q: "Quel projecteur permet de découper le faisceau avec des volets et de projeter des gobos ?",
         choices: ["PAR", "PC", "Découpe (profile)", "Cyclo"],
-        answer: 2
+        answer: 2,
+        expl: "La découpe (profile) a un axe optique à lentilles conjuguées : volets pour découper le faisceau, porte-gobos pour projeter des motifs. Le PAR (faisceau fixe) et le PC (fresnel flou) n'ont pas cet axe."
       },
       {
         q: "Que place-t-on sur le dernier appareil d'une ligne DMX ?",
         choices: ["Un splitteur", "Un bouchon de terminaison 120 Ω", "Un node Art-Net", "Une surette"],
-        answer: 1
+        answer: 1,
+        expl: "Le dernier appareil de la ligne reçoit un bouchon de terminaison 120 Ω : il absorbe le signal réfléchi en fin de ligne (impédance caractéristique du câble), qui sinon corrompt les données (scintillements, sauts)."
       },
       {
         q: "Deux projecteurs réglés sur la même adresse DMX…",
         choices: ["entrent en conflit et clignotent", "font exactement la même chose", "ne s'allument pas", "consomment deux univers"],
-        answer: 1
+        answer: 1,
+        expl: "Deux appareils à la même adresse lisent les mêmes données : ils font exactement la même chose, à l'unison. C'est voulu quand on double des appareils (salle symétrique), un bug partout ailleurs."
       },
       {
         q: "Un câble XLR audio peut-il servir de câble DMX ?",
         choices: ["Oui, identique", "Oui si court", "Non, impédance non conforme (120 Ω requis)", "Oui avec un adaptateur"],
-        answer: 2
+        answer: 2,
+        expl: "Non : même connecteur, mais les câbles audio ne sont pas calibrés 120 Ω. Les réflexions en fin de ligne corrompent la trame DMX : scintillements, sauts d'adresses, appareils perdus. Utiliser un vrai câble DMX."
       },
       {
         q: "Quelle est la température de couleur approximative du tungstène ?",
         choices: ["2700 K", "3200 K", "5600 K", "6500 K"],
-        answer: 1
+        answer: 1,
+        expl: "Le filament tungstène rayonne vers 3200 K (blanc chaud). En gradant, il rougit (loi de Planck : un corps chaud moins chaud rayonne plus rouge) : à 50 % on est déjà vers 2900 K."
       },
       {
         q: "Quelle sécurité est obligatoire sur un projecteur accroché en hauteur ?",
         choices: ["Un fusible", "Une surette de sécurité (safety bond)", "Un disjoncteur dédié", "Un étiquetage NF"],
-        answer: 1
+        answer: 1,
+        expl: "La surette (safety bond) est obligatoire sur tout projecteur accroché en hauteur : si le collier lâche, elle retient l'appareil. Le collier seul ne suffit jamais — c'est vérifié en commission de sécurité."
       },
       {
         q: "Sur une LED à basse intensité qui « saute », quelle amélioration apporter ?",
         choices: ["Ajouter du préheat", "Passer en gradation 16 bits", "Changer d'adresse", "Baisser le disjoncteur"],
-        answer: 1
+        answer: 1,
+        expl: "Un « saut » à basse intensité = les paliers 8 bits (256 niveaux, trop grossiers en bas de course). Le mode 16 bits (2 canaux, 65 536 niveaux) lisse le fondu. Suivant le projecteur, on peut aussi adoucir la courbe."
       },
       {
         q: "À quoi sert le préheat sur un gradateur tungstène ?",
@@ -501,7 +529,8 @@ const MODULES = [
           "À augmenter la puissance max",
           "À refroidir le triac"
         ],
-        answer: 1
+        answer: 1,
+        expl: "Le préheat maintient un léger préchauffage du filament à 0 % : moins de choc thermique à l'allumage (le filament casse au démarrage, pas en régime), durée de vie accrue sur les allumages fréquents."
       },
       {
         q: "Pourquoi ne pas toucher une ampoule halogène à mains nues ?",
@@ -511,12 +540,14 @@ const MODULES = [
           "Parce que c'est interdit par la prévention",
           "Pour ne pas dérégler le filament"
         ],
-        answer: 1
+        answer: 1,
+        expl: "Les doigts déposent du gras sur la verrine : au chauffage, ce point surchauffe (différence de dilatation locale) et la verrine éclate. Gants ou chiffon propre obligatoires pour manipuler une lampe halogène."
       },
       {
         q: "Quelle valeur d'IRC minimum pour un éclairage correct des visages ?",
         choices: ["50", "70", "90", "100"],
-        answer: 2
+        answer: 2,
+        expl: "L'IRC (indice de rendu des couleurs) mesure la fidélité de restitution des teintes. IRC ≥ 90 : visages et costumes paraissent naturels. En dessous, peaux cireuses et couleurs fausses — c'est le critère d'achat d'un projecteur LED."
       }
     ]
   },
@@ -613,17 +644,20 @@ const MODULES = [
       {
         q: "Quel câble est le standard professionnel longue distance pour la vidéo ?",
         choices: ["HDMI", "SDI", "RCA", "VGA"],
-        answer: 1
+        answer: 1,
+        expl: "Le SDI (coaxial 75 Ω) est le standard professionnel : longue distance sans compression, temps réel, verrouillage sur référence de studio. Le HDMI reste un lien court-couronne, grand public, fragile sur longues distances."
       },
       {
         q: "Quelle vitesse d'obturation est conseillée en 25p ?",
         choices: ["1/25 s", "1/50 s", "1/200 s", "1/1000 s"],
-        answer: 1
+        answer: 1,
+        expl: "En 25p, la règle de l'angle de obturation 180° donne 1/50 s : flou de mouvement naturel. Une obturation plus rapide fige trop (image saccadée), plus lente = flou excessif."
       },
       {
         q: "Que signifie PGM en régie vidéo ?",
         choices: ["Le programme diffusé", "Le preview", "Le playback", "Le prompteur"],
-        answer: 0
+        answer: 0,
+        expl: "PGM = programme : ce qui est réellement diffusé ou enregistré. PVW (preview) = la source préparée sur le « next ». La switch fait passer une source de PVW à PGM par la transition (cut, fondu, mix)."
       },
       {
         q: "À quoi servent les enregistrements iso ?",
@@ -633,17 +667,20 @@ const MODULES = [
           "À améliorer le son",
           "À compresser le programme"
         ],
-        answer: 1
+        answer: 1,
+        expl: "Les enregistrements ISO gardent chaque caméra séparée : au montage, on peut recadrer, refaire la coupe, rattraper une erreur de switch. Coût : débit et supports multipliés par le nombre de caméras."
       },
       {
         q: "Quel problème apparaît quand on filme un écran LED mal réglé ?",
         choices: ["Du bruit de fond", "Du muaré / bandes de balayage", "Une perte de couleur", "Un décalage audio"],
-        answer: 1
+        answer: 1,
+        expl: "Filmer un écran LED dont la fréquence de rafraîchissement ne correspond pas à l'obturation → muaré et bandes de balayage. On règle la shutter en multiple de la fréquence de l'écran, ou on synchronise (genlock)."
       },
       {
         q: "Quel est le débit montant minimal raisonnable pour un stream 1080p ?",
         choices: ["0,5 Mbps", "2 Mbps", "6–10 Mbps", "100 Mbps"],
-        answer: 2
+        answer: 2,
+        expl: "Pour du 1080p, 6 à 10 Mbps montant est un plancher raisonnable : en dessous, artefacts et images perdues. Toujours tester la connexion du lieu en conditions réelles avant l'événement."
       },
       {
         q: "Que dit la règle du 3-2-1 pour les sauvegardes ?",
@@ -653,7 +690,8 @@ const MODULES = [
           "3 caméras, 2 micros, 1 switch",
           "3 cadences, 2 codecs, 1 résolution"
         ],
-        answer: 1
+        answer: 1,
+        expl: "3-2-1 : 3 copies du contenu, sur 2 types de supports différents, dont 1 hors site (cloud ou autre bâtiment). Une seule copie = pas de sauvegarde, juste un espoir."
       },
       {
         q: "Comment synchroniser proprement le son d'une captation avec l'image ?",
@@ -663,12 +701,14 @@ const MODULES = [
           "En enregistrant sur la carte SD de la caméra uniquement",
           "En doublant la cadence"
         ],
-        answer: 1
+        answer: 1,
+        expl: "Un timecode partagé (ou un clap au début de chaque prise) donne un point de synchronisation commun : en post, on aligne les pistes au sample près. Sans ça, synchro à l'oreille = des heures perdues."
       },
       {
         q: "Où doivent se situer les visages sur un waveform monitor ?",
         choices: ["0–10 IRE", "Environ 50–70 IRE", "À 100 IRE", "Peu importe, on voit à l'œil"],
-        answer: 1
+        answer: 1,
+        expl: "Sur le waveform monitor, les visages se placent vers 50-70 IRE : c'est là que l'œil attend une peau correctement exposée. Trop haut = brûlé (irrécupérable), trop bas = visages sombres."
       },
       {
         q: "Sur quoi étalonner les caméras en spectacle ?",
@@ -678,7 +718,8 @@ const MODULES = [
           "Sur la lumière du jour",
           "Sur le retour du switch"
         ],
-        answer: 1
+        answer: 1,
+        expl: "On étalonne toutes les caméras sur une carte grise éclairée par la lumière réelle de la scène : même référence = même couleur entre caméras. Étalonner sur une image « jolie » ne garantit pas l'homogénéité au montage."
       }
     ]
   },
@@ -787,7 +828,8 @@ const MODULES = [
           "Refuser une tâche désagréable",
           "Partir plus tôt si la journée est finie"
         ],
-        answer: 1
+        answer: 1,
+        expl: "Le droit de retrait (Code du travail) permet de cesser le travail face à un <b>danger grave et imminent</b>, sans sanction ni retenue de salaire, à condition de le signaler au chef d'équipe ou au référent sécurité."
       },
       {
         q: "Le DUERP doit être…",
@@ -797,7 +839,8 @@ const MODULES = [
           "Réservé au BTP",
           "Rédigé uniquement pour les grands festivals"
         ],
-        answer: 1
+        answer: 1,
+        expl: "Le DUERP (document unique) est obligatoire pour tout employeur, même un seul salarié, et se met à jour <b>au moins une fois par an</b>, plus à chaque changement notable de poste, d'organisation ou après accident."
       },
       {
         q: "Quel est l'ordre correct du réflexe de secours ?",
@@ -807,7 +850,8 @@ const MODULES = [
           "Protéger, Alerter, Secourir",
           "Protéger, Secourir, Alerter"
         ],
-        answer: 2
+        answer: 2,
+        expl: "L'ordre Protéger → Alerter → Secourir : on ne touche pas à une victime avant d'avoir supprimé le danger (tension, circulation, chute d'objets), et l'alerte se fait avec les bons éléments (adresse exacte, nature, nombre de victimes)."
       },
       {
         q: "Quel est le dernier recours dans la hiérarchie de prévention ?",
@@ -817,12 +861,14 @@ const MODULES = [
           "L'organisation du travail",
           "Les EPI (harnais, casque…)"
         ],
-        answer: 3
+        answer: 3,
+        expl: "La hiérarchie de prévention commence par supprimer le risque et finit par les EPI : un collectif (garde-corps, filet) protège même celui qui est fatigué ou distrait, un EPI dépend de la personne à chaque instant."
       },
       {
         q: "Quelle est la durée de repos minimum entre deux prises de poste ?",
         choices: ["6 h", "8 h", "11 h", "14 h"],
-        answer: 2
+        answer: 2,
+        expl: "11 h de repos quotidien minimum entre deux prises de poste (Code du travail). En festival, les nuits enchaînées se planifient : rotations, jours off protégés, aménagement des retours de soirée."
       },
       {
         q: "Qui peut tirer les effets pyrotechniques devant le public ?",
@@ -832,7 +878,8 @@ const MODULES = [
           "Un artificier habilité",
           "Le responsable du lieu"
         ],
-        answer: 2
+        answer: 2,
+        expl: "Les effets pyrotechniques sont réservés à un <b>artificier habilité</b> : certification, déclaration préfectorale, plan de tir, distances de sécurité calculées, essais répétés sans public. Aucune improvisation, même « juste une gerbe »."
       },
       {
         q: "Le classement M1 / M2 concerne :",
@@ -842,7 +889,8 @@ const MODULES = [
           "Les indices de protection IP des projecteurs",
           "La puissance sonore maximale"
         ],
-        answer: 1
+        answer: 1,
+        expl: "M1/M2 classe la <b>réaction au feu</b> des matériaux : M1 = incombustible, M2 = difficilement inflammable. Décors, tentures et toiles doivent être traités et classés, certificat à l'appui — premier point contrôlé par la commission de sécurité."
       },
       {
         q: "À quoi sert la fosse (safety pit) devant la scène ?",
@@ -852,7 +900,8 @@ const MODULES = [
           "Ranger les câbles de façade",
           "Isoler les vibrations de la scène"
         ],
-        answer: 1
+        answer: 1,
+        expl: "La fosse (safety pit) surélevée + le barrièrage à T-bar créent un espace de travail pour les stewards : extraire un spectateur en difficulté, raffermir la première ligne, évacuer sans fouler la foule compacte."
       },
       {
         q: "Que contient la feuille de route ?",
@@ -862,7 +911,8 @@ const MODULES = [
           "Le plan de feu uniquement",
           "Les fiches de paie de l'équipe"
         ],
-        answer: 1
+        answer: 1,
+        expl: "La feuille de route centralise horaires, contacts, adresses et repères de la journée : chacun sait qui appeler pour chaque problème. Les informations qui restent à l'oral se perdent au changement d'équipe."
       },
       {
         q: "Face à des signaux d'effet de foule (compression de la première ligne), on :",
@@ -872,7 +922,8 @@ const MODULES = [
           "Applique la procédure préparée (consigne publique, show stop si besoin)",
           "Demande au public de faire attention"
         ],
-        answer: 2
+        answer: 2,
+        expl: "Face à une compression de première ligne, on applique la procédure préparée : consigne au micro (souvent portée par l'artiste), ouverture des flancs, show stop si besoin. C'est une décision répétée, jamais improvisée."
       }
     ]
   }

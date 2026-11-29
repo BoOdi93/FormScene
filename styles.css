@@ -449,3 +449,18 @@ svg text.hotspot:hover { opacity: 0.6; }
   text-align: center;
   margin-top: 8px;
 }
+
+.choice.correct {
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+.expl-answer {
+  color: #22c55e;
+  font-size: 1.05rem;
+}
+
+.expl-hint {
+  font-size: 0.85rem;
+  color: #9aa2b5;
+}

@@ -12,7 +12,8 @@ let state = {
   quizScore: 0,
   quizAnswers: [],
   lastResult: null,
-  term: null
+  term: null,
+  quizExpl: false
 };
 
 /* ------------------------- Progression ------------------------- */
@@ -65,6 +66,7 @@ function go(view, moduleId, index) {
   state.view = view;
   state.moduleId = moduleId || null;
   state.term = null;
+  state.quizExpl = false;
   if (view === "lesson") state.lessonIndex = index || 0;
   if (view === "quiz") {
     state.quizIndex = 0;
@@ -87,6 +89,7 @@ function render() {
   else if (state.view === "quiz") html = renderQuiz(getModule());
   else if (state.view === "result") html = renderResult(getModule());
   if (state.term) html += renderTermModal();
+  if (state.quizExpl) html += renderExplModal();
   app.innerHTML = html;
   bindEvents();
 }
@@ -157,6 +160,30 @@ function renderTermModal() {
   `;
 }
 
+function renderExplModal() {
+  const mod = getModule();
+  if (!mod) return "";
+  const q = mod.quiz[state.quizIndex];
+  if (!q || !q.expl) return "";
+  return `
+    <div class="term-overlay">
+      <div class="term-modal" role="dialog" aria-modal="true" style="--accent:${mod.color}">
+        <button class="back-btn" data-action="close-expl">← Retour au quiz</button>
+        <header class="lesson-header" style="--accent:${mod.color}">
+          <span class="lesson-counter">Corrigé</span>
+          <h2>${q.q}</h2>
+        </header>
+        <div class="lesson-body">
+          <p class="expl-answer">✅ Bonne réponse : <b>${q.choices[q.answer]}</b></p>
+          <p>${q.expl}</p>
+          <p class="expl-hint">💡 Cliquez sur une mauvaise réponse pour rouvrir ce corrigé.</p>
+        </div>
+        <button class="btn primary" data-action="close-expl">← Retour au quiz</button>
+      </div>
+    </div>
+  `;
+}
+
 function renderFigure(figureId) {
   const d = typeof DIAGRAMS !== "undefined" ? DIAGRAMS[figureId] : null;
   if (!d) return "";
@@ -221,9 +248,9 @@ function renderHome() {
       <span class="cross-link-arrow">→</span>
     </a>
     <section class="safety-note">
-      🎓 <b>Support de préparation :</b> ce site est un support pédagogique indépendant. Le contenu s'inspire des
+      🎓 <b>Support de préparation :</b> ce site est un support pédagogique indépendant. Le contenu s’inspire des
       informations publiques de <b>getdante.com</b> et <b>audinate.com/certify</b> — pour la formation officielle et
-      l'inscription aux examens, rendez-vous sur le portail de certification Audinate.
+      l’inscription aux examens, rendez-vous sur le portail de certification Audinate.
     </section>
   `;
 }
@@ -301,9 +328,10 @@ function renderQuiz(mod) {
     <div class="quiz-question">
       <h2>${q.q}</h2>
       <div class="quiz-choices">
-        ${q.choices.map((c, ci) => `
-          <button class="choice ${chosen === ci ? "selected" : ""}" data-action="answer" data-choice="${ci}">${c}</button>
-        `).join("")}
+        ${q.choices.map((c, ci) => {
+          const cls = chosen === ci ? "selected" : (chosen !== undefined && ci === q.answer ? "correct" : "");
+          return `<button class="choice ${cls}" data-action="answer" data-choice="${ci}">${c}</button>`;
+        }).join("")}
       </div>
     </div>
     ${chosen !== undefined ? `
@@ -354,6 +382,7 @@ function bindEvents() {
       const action = el.dataset.action;
 
       if (action === "open-term") { state.term = el.dataset.term; render(); return; }
+      if (action === "close-expl") { state.quizExpl = false; render(); return; }
       if (action === "close-term") { state.term = null; render(); return; }
 
       if (action === "home") { go("home"); return; }
@@ -377,11 +406,13 @@ function bindEvents() {
       else if (action === "answer") {
         state.term = null;
         state.quizAnswers[state.quizIndex] = parseInt(el.dataset.choice, 10);
+        state.quizExpl = state.quizAnswers[state.quizIndex] !== mod.quiz[state.quizIndex].answer;
         render();
       }
       else if (action === "next-question") {
         const correct = mod.quiz[state.quizIndex].answer;
         state.term = null;
+        state.quizExpl = false;
         if (state.quizAnswers[state.quizIndex] === correct) state.quizScore++;
         if (state.quizIndex === mod.quiz.length - 1) finishQuiz(mod);
         else { state.quizIndex++; render(); window.scrollTo({ top: 0 }); }
