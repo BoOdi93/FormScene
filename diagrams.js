@@ -467,7 +467,8 @@ Object.assign(DIAGRAMS, {
     <line x1="250" y1="136" x2="250" y2="186"/><polygon points="250,190 246,182 254,182"/>
   </g>
   <text x="262" y="170" font-size="11" fill="#f59e0b">link (thru)</text>
-  <text x="605" y="118" text-anchor="end" font-size="11" fill="#9aa2b5">signal propre sur 20–30 m</text>
+  <text x="445" y="118" font-size="11" fill="#9aa2b5">signal propre</text>
+  <text x="445" y="133" font-size="11" fill="#9aa2b5">sur 20–30 m</text>
   <text x="80" y="134" font-size="10.5" fill="#9aa2b5">signal faible, fragile</text>
   <text x="320" y="278" text-anchor="middle" font-size="12" fill="#9aa2b5">Entrée DI : très haute impédance (~1 MΩ) • Sortie XLR : basse impédance symétrique</text>
   <text x="320" y="300" text-anchor="middle" font-size="12.5" fill="#e8eaf0">La DI rend le signal instrument compatible avec une entrée micro de console</text>
