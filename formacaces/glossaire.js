@@ -257,7 +257,8 @@ Object.assign(DIAGRAMS, {
     <text x="515" y="162" text-anchor="middle" fill="#9aa2b5">pendant toute la manœuvre</text>
     <rect x="420" y="182" width="190" height="44" rx="8" fill="#181c26" stroke="#22c55e"/>
     <text x="515" y="202" text-anchor="middle" fill="#22c55e">✔ Zone levée à la fin</text>
-    <text x="515" y="218" text-anchor="middle" fill="#9aa2b5">le balisage ne reste pas « pour rien »</text>
+    <text x="515" y="218" text-anchor="middle" fill="#9aa2b5">le balisage ne reste</text>
+  <text x="515" y="234" text-anchor="middle" fill="#9aa2b5">pas « pour rien »</text>
   </g>
   <text x="320" y="290" text-anchor="middle" font-size="11" fill="#e8eaf0">Un balisage non respecté, c'est une zone de danger ouverte : on le rétablit immédiatement</text>
 </svg>`

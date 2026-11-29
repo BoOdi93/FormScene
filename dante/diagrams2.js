@@ -41,7 +41,8 @@ Object.assign(DIAGRAMS, {
     <text x="50" y="292" fill="#9aa2b5">Périphériques Brooklyn (Dante origine)</text>
     <rect x="330" y="252" width="270" height="52" rx="8" fill="#181c26" stroke="#a855f7"/>
     <text x="340" y="272" font-weight="bold" fill="#a855f7">PTP v2 (IEEE 1588-2008)</text>
-    <text x="340" y="292" fill="#9aa2b5">Ultimo &amp; Brooklyn3 — v1 et v2 ne se mélangent pas</text>
+    <text x="340" y="292" fill="#9aa2b5">Ultimo &amp; Brooklyn3 — v1</text>
+  <text x="340" y="308" fill="#9aa2b5">et v2 ne se mélangent pas</text>
   </g>
 </svg>`
   },
@@ -66,7 +67,7 @@ Object.assign(DIAGRAMS, {
     <text x="430" y="113" fill="#e8eaf0">Amplis</text>
     <rect x="495" y="90" width="90" height="36" rx="6" fill="#1f2432" stroke="#2a3040"/>
     <text x="540" y="113" fill="#e8eaf0">Enceintes DSP</text>
-    <text x="485" y="158" fill="#9aa2b5">Multicast + mDNS ✔ (local)</text>
+    <text x="485" y="158" fill="#9aa2b5" font-size="10.6">Multicast + mDNS ✔ (local)</text>
     <text x="485" y="176" fill="#9aa2b5">Horloge PTP locale ✔</text>
   </g>
   <rect x="285" y="95" width="70" height="40" rx="8" fill="#1f2432" stroke="#22c55e" stroke-width="2"/>
@@ -102,14 +103,15 @@ Object.assign(DIAGRAMS, {
     <text x="125" y="174" fill="#9aa2b5">Horloge unifiée du domaine</text>
     <rect x="430" y="120" width="170" height="60" rx="8" fill="#181c26" stroke="#a855f7" stroke-width="1.5"/>
     <text x="515" y="142" font-weight="bold" fill="#a855f7">Domaine « Studio »</text>
-    <text x="515" y="160" fill="#9aa2b5">Interface audio, DVS</text>
-    <text x="515" y="174" fill="#9aa2b5">Politiques distinctes</text>
+    <text x="515" y="158" fill="#9aa2b5">Interface audio, DVS</text>
+    <text x="515" y="176" fill="#9aa2b5">Politiques distinctes</text>
   </g>
   <g stroke="#2a3040" stroke-width="2">
     <line x1="270" y1="80" x2="125" y2="120"/>
     <line x1="370" y1="80" x2="515" y2="120"/>
   </g>
-  <text x="320" y="105" text-anchor="middle" font-size="11" fill="#9aa2b5">Enrôlement des appareils (authentification du fabricant + certificat)</text>
+  <text x="320" y="98" text-anchor="middle" font-size="11" fill="#9aa2b5">Enrôlement des appareils</text>
+  <text x="320" y="114" text-anchor="middle" font-size="11" fill="#9aa2b5">(authentification + certificat)</text>
   <g font-size="11">
     <rect x="40" y="215" width="560" height="85" rx="8" fill="#181c26" stroke="#2a3040"/>
     <text x="55" y="238" font-weight="bold" fill="#e8eaf0">Rôles utilisateurs (contrôle d'accès par domaine)</text>
@@ -137,7 +139,8 @@ Object.assign(DIAGRAMS, {
     <text x="320" y="160" fill="#9aa2b5">Inventaire + santé</text>
     <rect x="440" y="120" width="160" height="58" rx="8" fill="#181c26" stroke="#2a3040"/>
     <text x="520" y="142" fill="#e8eaf0">🏢 Site 3 — Studios</text>
-    <text x="520" y="160" fill="#9aa2b5">Alertes + mises à jour</text>
+    <text x="520" y="160" fill="#9aa2b5">Alertes +</text>
+  <text x="520" y="176" fill="#9aa2b5">mises à jour</text>
   </g>
   <g stroke="#22c55e" stroke-width="1.5" stroke-dasharray="5 4">
     <line x1="120" y1="120" x2="270" y2="80"/>
@@ -155,8 +158,9 @@ Object.assign(DIAGRAMS, {
   <g font-size="11" fill="#9aa2b5">
     <text x="345" y="238" font-weight="bold" fill="#f59e0b">Managed API (Dante API)</text>
     <text x="345" y="258">• API REST / événements pour piloter le parc</text>
-    <text x="345" y="275">• Automatisation : scripts, réservations, monitoring</text>
-    <text x="345" y="292">• Intégration avec les systèmes de contrôle du bâtiment</text>
+    <text x="345" y="275" font-size="10.2">• Automatisation : scripts, réservations, monitoring</text>
+    <text x="345" y="292">• Intégration avec les systèmes</text>
+  <text x="345" y="308">de contrôle du bâtiment</text>
   </g>
 </svg>`
   },
@@ -196,7 +200,7 @@ Object.assign(DIAGRAMS, {
       <text x="435" y="152" font-weight="bold" fill="#f59e0b">Dante ↔ 2110-30/31</text>
     </g>
   </g>
-  <text x="320" y="312" text-anchor="middle" font-size="12" fill="#9aa2b5">À retenir : Dante reste le hub — les équipements AES67/2110 s'y connectent via leurs modes de compatibilité</text>
+  <text x="320" y="312" text-anchor="middle" font-size="10.6" fill="#9aa2b5">À retenir : Dante reste le hub — les équipements AES67/2110 s'y connectent via leurs modes de compatibilité</text>
 </svg>`
   },
 
@@ -222,15 +226,15 @@ Object.assign(DIAGRAMS, {
     <text x="350" y="78">• mDNS découverte : UDP <tspan fill="#e8eaf0" font-weight="bold">5353</tspan></text>
     <text x="350" y="99">• PTP horloge : UDP <tspan fill="#e8eaf0" font-weight="bold">319 – 320</tspan></text>
     <text x="350" y="120">• Audio Dante : UDP <tspan fill="#e8eaf0" font-weight="bold">14336 – 14591</tspan></text>
-    <text x="350" y="141">• Contrôle / DDM : HTTPS <tspan fill="#e8eaf0" font-weight="bold">443 / 8443</tspan> (selon service)</text>
+    <text x="350" y="141">• Contrôle / DDM : HTTPS <tspan fill="#e8eaf0" font-weight="bold">443 / 8443</tspan></text>
     <text x="350" y="170" fill="#fca5a5">Un pare-feu trop zélé = appareils invisibles,</text>
     <text x="350" y="188" fill="#fca5a5">flux muets, horloge instable</text>
   </g>
   <rect x="30" y="220" width="580" height="80" rx="8" fill="#181c26" stroke="#2a3040"/>
   <g font-size="11" fill="#9aa2b5">
     <text x="45" y="242" font-weight="bold" fill="#e8eaf0">Boni de sécurité</text>
-    <text x="45" y="262">• Désactiver les ports switch inutilisés • Accès physique au régit contrôlé • Mots de passe DDM forts et rôles limités</text>
-    <text x="45" y="280">• Journalisation DDM (qui a fait quoi, quand) • Mises à jour firmware suivies • Pas de réseau Dante exposé à Internet</text>
+    <text x="45" y="262" font-size="9.1">• Désactiver les ports switch inutilisés • Accès physique au régit contrôlé • Mots de passe DDM forts et rôles limités</text>
+    <text x="45" y="280" font-size="9.2">• Journalisation DDM (qui a fait quoi, quand) • Mises à jour firmware suivies • Pas de réseau Dante exposé à Internet</text>
   </g>
 </svg>`
   },
@@ -247,12 +251,12 @@ Object.assign(DIAGRAMS, {
     <rect x="205" y="70" width="130" height="110" rx="10" fill="#1f2432" stroke="#a855f7" stroke-width="2"/>
     <text x="270" y="95" font-weight="bold" fill="#a855f7">NIVEAU 2</text>
     <text x="270" y="115" fill="#e8eaf0">Réseaux avancés</text>
-    <text x="270" y="131" fill="#e8eaf0">switchs, QoS, redondance</text>
+    <text x="270" y="131" fill="#e8eaf0">QoS, redondance</text>
     <text x="270" y="158" font-size="10" fill="#9aa2b5">8 RU AVIXA · 4 CEU CEDIA</text>
     <rect x="375" y="70" width="130" height="110" rx="10" fill="#1f2432" stroke="#f97316" stroke-width="2"/>
     <text x="440" y="95" font-weight="bold" fill="#f97316">NIVEAU 3</text>
     <text x="440" y="115" fill="#e8eaf0">Expert : DDM,</text>
-    <text x="440" y="131" fill="#e8eaf0">multi-sous-réseaux, 2110</text>
+    <text x="440" y="131" fill="#e8eaf0">multi-réseaux, 2110</text>
     <text x="440" y="158" font-size="10" fill="#9aa2b5">6,25 RU AVIXA · 3,5 CEU CEDIA</text>
     <rect x="545" y="70" width="80" height="110" rx="10" fill="#181c26" stroke="#22c55e" stroke-width="2"/>
     <text x="585" y="95" font-weight="bold" fill="#22c55e">DDM</text>
@@ -269,7 +273,8 @@ Object.assign(DIAGRAMS, {
     <text x="50" y="238" font-weight="bold" fill="#e8eaf0">Comment ça se passe (audinate.com → Certification / getdante.com)</text>
     <text x="50" y="258">1. Créez un compte gratuit sur le portail de formation Audinate (Audinate Certification Portal).</text>
     <text x="50" y="275">2. Suivez la formation en ligne du niveau, puis passez l'examen en ligne (QCM, à votre rythme).</text>
-    <text x="50" y="292">3. Score suffisant = certificat téléchargeable + crédits RU/CEU enregistrés. Chaque niveau est un prérequis du suivant.</text>
+    <text x="50" y="292">3. Score suffisant = certificat téléchargeable + crédits</text>
+  <text x="50" y="308">RU/CEU enregistrés. Chaque niveau est un prérequis du suivant.</text>
   </g>
 </svg>`
   }

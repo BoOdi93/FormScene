@@ -14,14 +14,16 @@ Object.assign(DIAGRAMS, {
   <rect x="150" y="100" width="40" height="60" fill="#2a3040"/>
   <rect x="205" y="100" width="40" height="60" fill="#2a3040"/>
   <text x="170" y="195" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="bold">TABLEAU INTERDIT</text>
-  <text x="170" y="265" text-anchor="middle" fill="#9aa2b5" font-size="11">disjoncteurs, porte-fusibles, differential : réservés au B2V / BR</text>
+  <text x="170" y="258" text-anchor="middle" fill="#9aa2b5" font-size="11">disjoncteurs, porte-fusibles, differentiels :</text>
+  <text x="170" y="274" text-anchor="middle" fill="#9aa2b5" font-size="11">réservés au B2V / BR</text>
   <rect x="360" y="60" width="220" height="180" rx="10" fill="#1f2432" stroke="#22c55e"/>
   <circle cx="440" cy="120" r="30" fill="none" stroke="#22c55e" stroke-width="2"/>
   <circle cx="440" cy="120" r="8" fill="#22c55e"/>
   <circle cx="520" cy="120" r="30" fill="none" stroke="#22c55e" stroke-width="2"/>
   <circle cx="520" cy="120" r="8" fill="#22c55e"/>
   <text x="470" y="195" text-anchor="middle" fill="#22c55e" font-size="12" font-weight="bold">PRISES AUTORISEES</text>
-  <text x="470" y="265" text-anchor="middle" fill="#9aa2b5" font-size="11">brancher / debrancher une fiche sous tension si materiel en bon etat</text>
+  <text x="470" y="258" text-anchor="middle" fill="#9aa2b5" font-size="11">brancher / debrancher une fiche sous tension</text>
+  <text x="470" y="274" text-anchor="middle" fill="#9aa2b5" font-size="11">si materiel en bon etat</text>
 </svg>`,
   },
   "b0-voisinage": {
@@ -115,7 +117,7 @@ Object.assign(DIAGRAMS, {
   <rect x="350" y="60" width="250" height="220" rx="10" fill="#1f2432" stroke="#ef4444"/>
   <text x="365" y="88" fill="#ef4444" font-size="12" font-weight="bold">A NE PAS FAIRE</text>
   <text x="365" y="115" fill="#e8eaf0" font-size="11">- telephone non ATEX en zone 0/1</text>
-  <text x="365" y="140" fill="#e8eaf0" font-size="11">- ouvrir / reparer du materiel Ex sous tension</text>
+  <text x="365" y="140" fill="#e8eaf0" font-size="11">- ouvrir un materiel Ex sous tension</text>
   <text x="365" y="165" fill="#e8eaf0" font-size="11">- generer des poussieres par brossage sec</text>
   <text x="365" y="190" fill="#e8eaf0" font-size="11">- retirer un capot protecteur Ex</text>
   <text x="365" y="215" fill="#e8eaf0" font-size="11">- fumer / flamme nue</text>

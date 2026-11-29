@@ -22,9 +22,10 @@ Object.assign(DIAGRAMS, {
   <line x1="150" y1="240" x2="455" y2="240" stroke="#e8eaf0" stroke-width="3"/>
   <rect x="180" y="262" width="280" height="36" rx="6" fill="#181c26" stroke="#38bdf8"/>
   <text x="320" y="285" text-anchor="middle" font-size="14" font-weight="bold" fill="#38bdf8">U = R × I</text>
-  <text x="560" y="130" font-size="11" fill="#9aa2b5">le corps humain</text>
+  <text x="560" y="130" font-size="9.2" fill="#9aa2b5">le corps humain</text>
   <text x="560" y="146" font-size="11" fill="#9aa2b5">≈ 1 000 Ω :</text>
-  <text x="560" y="162" font-size="11" fill="#ef4444">230 V → 230 mA</text>
+  <text x="560" y="162" font-size="11" fill="#ef4444">230 V →</text>
+  <text x="560" y="177" font-size="11" fill="#ef4444">230 mA</text>
 </svg>`
   },
 
@@ -209,7 +210,8 @@ Object.assign(DIAGRAMS, {
     <text x="520" y="202" font-size="11" fill="#9aa2b5">par l'employeur</text>
     <rect x="440" y="240" width="160" height="70" rx="10" fill="#181c26" stroke="#f59e0b"/>
     <text x="520" y="270" font-weight="bold" fill="#f59e0b">Recyclage</text>
-    <text x="520" y="292" font-size="11" fill="#9aa2b5">≈ tous les 3 ans (MAC)</text>
+    <text x="520" y="292" font-size="11" fill="#9aa2b5">≈ tous les</text>
+  <text x="520" y="307" font-size="11" fill="#9aa2b5">3 ans (MAC)</text>
   </g>
   <text x="200" y="170" text-anchor="middle" font-size="12" fill="#e8eaf0">Sans recyclage dans les délais,</text>
   <text x="200" y="192" text-anchor="middle" font-size="12" fill="#ef4444">le titre n'est plus valable</text>
@@ -583,7 +585,7 @@ const HOTSPOTS = {
   ],
   "ep-distances": [
     { label: "CONDUCTEUR SOUS TENSION", term: "eg-tension" },
-    { label: "≈ 0,3 m : BT jusqu'à 1 kV", term: "eg-distances" }
+    { label: "≈ 0,3 m : BT", term: "eg-distances" }
   ],
   "ep-urgence": [
     { label: "PSC1 / SST : bilan, PLS, RCP", term: "eg-secours" },

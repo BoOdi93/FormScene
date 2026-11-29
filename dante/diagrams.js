@@ -16,7 +16,8 @@ Object.assign(DIAGRAMS, {
     <rect x="40" y="30" width="130" height="50" rx="8" fill="#1f2432" stroke="#2a3040"/>
     <text x="105" y="60" fill="#e8eaf0">🎛 Console</text>
     <rect x="470" y="30" width="130" height="50" rx="8" fill="#1f2432" stroke="#2a3040"/>
-    <text x="535" y="60" fill="#e8eaf0">🔊 Amplificateur</text>
+    <text x="535" y="60" fill="#e8eaf0">🔊</text>
+  <text x="535" y="76" fill="#e8eaf0">Amplificateur</text>
     <rect x="40" y="230" width="130" height="50" rx="8" fill="#1f2432" stroke="#2a3040"/>
     <text x="105" y="252" fill="#e8eaf0">💻 PC (DVS)</text>
     <text x="105" y="270" font-size="11" fill="#9aa2b5">Virtual Soundcard</text>
@@ -44,7 +45,7 @@ Object.assign(DIAGRAMS, {
     <text x="490" y="160">• 100 % interopérable</text>
     <text x="490" y="178">• Toutes marques</text>
   </g>
-  <text x="320" y="305" text-anchor="middle" font-size="12" fill="#9aa2b5">Un seul câble Ethernet par appareil : audio, timing, contrôle et alimentation (PoE) le cas échéant</text>
+  <text x="320" y="305" text-anchor="middle" font-size="11.5" fill="#9aa2b5">Un seul câble Ethernet par appareil : audio, timing, contrôle et alimentation (PoE) le cas échéant</text>
 </svg>`
   },
 
@@ -79,9 +80,9 @@ Object.assign(DIAGRAMS, {
     <text x="368" y="116">Word clock : l'échantillon « quand »</text>
   </g>
   <g font-size="12" fill="#9aa2b5">
-    <text x="360" y="150">Le <tspan fill="#e8eaf0">word clock</tspan> est la clé : tous les appareils</text>
-    <text x="360" y="170">doivent traiter les échantillons au même instant.</text>
-    <text x="360" y="194" fill="#38bdf8">Dante distribue ce timing via PTP (IEEE 1588)</text>
+    <text x="360" y="150">Le <tspan fill="#e8eaf0">word clock</tspan> synchronise tous</text>
+    <text x="360" y="170" font-size="10.2">les appareils au même instant.</text>
+    <text x="360" y="194" fill="#38bdf8" font-size="11.2">Dante distribue ce timing via PTP (IEEE 1588)</text>
     <text x="360" y="214" fill="#38bdf8">sur le réseau, sans horloge externe.</text>
   </g>
   <text x="320" y="300" text-anchor="middle" font-size="12" fill="#9aa2b5">Bruit de quantification et jitter : quasi inaudibles dans un système Dante bien synchronisé</text>
@@ -204,9 +205,10 @@ Object.assign(DIAGRAMS, {
   <rect x="40" y="240" width="560" height="60" rx="10" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
     <text x="60" y="266" font-weight="bold" fill="#e8eaf0">À retenir</text>
-    <text x="60" y="286">• Synchronisation PTP : précision ~1 µs entre deux appareils, sans horloge externe</text>
-    <text x="380" y="266">• Vérifier dans Clock Status : 1 seul leader,</text>
-    <text x="380" y="286">  plusieurs leaders = mauvaise configuration réseau</text>
+    <text x="60" y="286">• PTP : précision ~1 µs, sans horloge externe</text>
+    <text x="380" y="266" font-size="10.3">• Vérifier dans Clock Status : 1 seul leader,</text>
+    <text x="380" y="286">plusieurs leaders = mauvaise</text>
+  <text x="380" y="302">configuration réseau</text>
   </g>
 </svg>`
   },
@@ -227,7 +229,7 @@ Object.assign(DIAGRAMS, {
     <text x="430" y="178" font-size="11" fill="#9aa2b5">tampon de latence</text>
     <circle cx="560" cy="150" r="8" fill="#22c55e"/>
     <text x="560" y="128" fill="#22c55e">Lecture</text>
-    <text x="560" y="178" font-size="11" fill="#9aa2b5">convertisseur Rx</text>
+    <text x="560" y="178" font-size="8.6" fill="#9aa2b5">convertisseur Rx</text>
   </g>
   <line x1="90" y1="200" x2="560" y2="200" stroke="#f59e0b" stroke-width="2"/>
   <line x1="90" y1="192" x2="90" y2="208" stroke="#f59e0b" stroke-width="2"/>
@@ -284,7 +286,7 @@ Object.assign(DIAGRAMS, {
     <text x="350" y="198" fill="#f59e0b">• Max 8 canaux / flux</text>
     <text x="350" y="218" fill="#f59e0b">• Nécessite IGMP au-delà de 5 récepteurs</text>
   </g>
-  <text x="320" y="270" text-anchor="middle" font-size="13" fill="#38bdf8">Quand le même canal part vers &gt; 5 récepteurs : avertissement « Fan-out » → passer en multicast</text>
+  <text x="320" y="270" text-anchor="middle" font-size="12.1" fill="#38bdf8">Quand le même canal part vers &gt; 5 récepteurs : avertissement « Fan-out » → passer en multicast</text>
   <text x="320" y="294" text-anchor="middle" font-size="12" fill="#9aa2b5">Chaque canal 48 kHz / 24 bits ≈ 1,5 Mbps</text>
 </svg>`
   },
@@ -318,13 +320,15 @@ Object.assign(DIAGRAMS, {
   <rect x="60" y="150" width="540" height="60" rx="8" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
     <text x="80" y="176" font-weight="bold" fill="#e8eaf0">Bonnes pratiques</text>
-    <text x="80" y="196">• Un sous-réseau unique et dédié par VLAN Dante · plages documentées · jamais deux VLAN sur le même sous-réseau</text>
+    <text x="80" y="196">• Un sous-réseau unique et dédié par VLAN Dante · plages</text>
+  <text x="80" y="212">documentées · jamais deux VLAN sur le même sous-réseau</text>
   </g>
   <rect x="60" y="230" width="540" height="70" rx="8" fill="#181c26" stroke="#2a3040"/>
   <g font-size="12" fill="#9aa2b5">
     <text x="80" y="256" font-weight="bold" fill="#e8eaf0">Pièges</text>
     <text x="80" y="276">• Deux interfaces du même appareil dans le même sous-réseau = routage indéterminé</text>
-    <text x="80" y="294">• La découverte mDNS (niveau 1) ne traverse pas les sous-réseaux — voir Dante Domain Manager (niveau 3)</text>
+    <text x="80" y="294">• La découverte mDNS (niveau 1) ne traverse pas les</text>
+  <text x="80" y="310">sous-réseaux — voir Dante Domain Manager (niveau 3)</text>
   </g>
 </svg>`
   },
@@ -357,8 +361,9 @@ Object.assign(DIAGRAMS, {
     <text x="60" y="282">• Sécurité et diagnostic facilités</text>
     <text x="420" y="220" font-weight="bold" fill="#e8eaf0">STP</text>
     <text x="420" y="242">• Prévient les boucles (tempêtes</text>
-    <text x="420" y="262">  broadcast) sur architectures redondantes</text>
-    <text x="420" y="282">• À configurer avec connaissance de cause</text>
+    <text x="420" y="262" font-size="9.8">  broadcast) sur architectures redondantes</text>
+    <text x="420" y="282">• À configurer avec</text>
+  <text x="420" y="298">connaissance de cause</text>
   </g>
 </svg>`
   },
@@ -462,7 +467,7 @@ Object.assign(DIAGRAMS, {
   <g font-size="12" fill="#9aa2b5">
     <text x="80" y="256" font-weight="bold" fill="#e8eaf0">Règles</text>
     <text x="80" y="278">• Les deux réseaux ne doivent jamais se rejoindre (pas de lien primaire↔secondaire)</text>
-    <text x="80" y="296">• Le secondaire transporte la même audio : basculement instantané si le primaire tombe</text>
+    <text x="80" y="296" font-size="11.5">• Le secondaire transporte la même audio : basculement instantané si le primaire tombe</text>
   </g>
 </svg>`
   },
@@ -488,7 +493,7 @@ Object.assign(DIAGRAMS, {
     <text x="375" y="198">• Filtres d'affichage des appareils</text>
     <text x="375" y="216">• Débit et vitesse négociée des ports</text>
   </g>
-  <text x="320" y="252" text-anchor="middle" font-size="13" fill="#38bdf8">Diagnostic : Clock Status (dérive PTP), Network Status (bande passante), Events (historique)</text>
+  <text x="320" y="252" text-anchor="middle" font-size="12.7" fill="#38bdf8">Diagnostic : Clock Status (dérive PTP), Network Status (bande passante), Events (historique)</text>
   <text x="320" y="276" text-anchor="middle" font-size="12" fill="#9aa2b5">Renommer les appareils et canaux (Device Config) pour des souscriptions lisibles</text>
 </svg>`
   },
@@ -517,7 +522,7 @@ Object.assign(DIAGRAMS, {
     <text x="350" y="212">• Limiter les re-copies inutiles</text>
     <text x="350" y="234">• QoS + IGMP sur les liens partagés</text>
   </g>
-  <text x="320" y="278" text-anchor="middle" font-size="13" fill="#f59e0b">La bande passante s'additionne par flux actif sur chaque lien — toujours la vérifier dans Network Status</text>
+  <text x="320" y="278" text-anchor="middle" font-size="10.8" fill="#f59e0b">La bande passante s'additionne par flux actif sur chaque lien — toujours la vérifier dans Network Status</text>
 </svg>`
   }
 });

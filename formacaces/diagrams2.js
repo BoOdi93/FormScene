@@ -117,10 +117,11 @@ Object.assign(DIAGRAMS, {
     <text x="520" y="144" text-anchor="middle" fill="#9aa2b5">pour chariot électrique : chargeur</text>
     <rect x="420" y="168" width="200" height="52" rx="8" fill="#181c26" stroke="#2a3040"/>
     <text x="520" y="190" text-anchor="middle" font-weight="bold" fill="#e8eaf0">📋 Anomalie signalée</text>
-    <text x="520" y="208" text-anchor="middle" fill="#9aa2b5">défaut noté avant de quitter la machine</text>
+    <text x="520" y="208" text-anchor="middle" fill="#9aa2b5">défaut noté avant de</text>
+  <text x="520" y="224" text-anchor="middle" fill="#9aa2b5">quitter la machine</text>
     <rect x="420" y="232" width="200" height="52" rx="8" fill="#181c26" stroke="#ef4444"/>
     <text x="520" y="254" text-anchor="middle" font-weight="bold" fill="#ef4444">✘ Stationnement hors passage</text>
-    <text x="520" y="272" text-anchor="middle" fill="#9aa2b5">ni devant issue, extincteur ou tableau</text>
+    <text x="520" y="272" text-anchor="middle" fill="#9aa2b5" font-size="11.6">ni devant issue, extincteur ou tableau</text>
   </g>
   <text x="320" y="300" text-anchor="middle" font-size="11" fill="#e8eaf0">Un chariot garé n'est plus une machine en service : il doit être neutre pour tous</text>
 </svg>`
@@ -148,7 +149,8 @@ Object.assign(DIAGRAMS, {
   <line x1="470" y1="150" x2="470" y2="110" stroke="#e8eaf0" stroke-width="4"/>
   <line x1="470" y1="110" x2="560" y2="95" stroke="#e8eaf0" stroke-width="3"/>
   <text x="515" y="88" text-anchor="middle" font-size="10" fill="#9aa2b5">bras pliable</text>
-  <text x="470" y="132" text-anchor="middle" font-size="10" fill="#e8eaf0">montée sur véhicule : charge utile du camion</text>
+  <text x="478" y="128" font-size="10" fill="#e8eaf0">montée sur véhicule :</text>
+  <text x="478" y="143" font-size="10" fill="#9aa2b5">charge utile du camion</text>
   <rect x="60" y="252" width="520" height="46" rx="8" fill="#181c26" stroke="#2a3040"/>
   <text x="320" y="272" text-anchor="middle" font-size="11" fill="#e8eaf0">Une catégorie R483 ≠ R490 : chaque référentiel a sa formation et son test Cnam</text>
   <text x="320" y="290" text-anchor="middle" font-size="10" fill="#9aa2b5">et la conduite reste autorisée par l'employeur (autorisation de conduite)</text>
@@ -175,9 +177,10 @@ Object.assign(DIAGRAMS, {
     <rect x="440" y="118" width="180" height="56" rx="8" fill="#181c26" stroke="#f59e0b"/>
     <text x="530" y="140" text-anchor="middle" fill="#f59e0b">⚠ Sol : plat, ferme, reconnu</text>
     <text x="530" y="158" text-anchor="middle" fill="#9aa2b5">regard, regard technique, réseaux</text>
-    <rect x="440" y="186" width="180" height="56" rx="8" fill="#181c26" stroke="#ef4444"/>
-    <text x="530" y="208" text-anchor="middle" fill="#ef4444">💨 Vent : limite constructeur</text>
-    <text x="530" y="226" text-anchor="middle" fill="#9aa2b5">au-delà : arrêt et repli de la flèche</text>
+    <rect x="440" y="178" width="180" height="60" rx="8" fill="#181c26" stroke="#ef4444"/>
+    <text x="530" y="200" text-anchor="middle" fill="#ef4444">💨 Vent : limite constructeur</text>
+    <text x="530" y="218" text-anchor="middle" fill="#9aa2b5">au-delà : arrêt et</text>
+  <text x="530" y="234" text-anchor="middle" fill="#9aa2b5">repli de la flèche</text>
   </g>
   <text x="200" y="90" text-anchor="middle" font-size="11" fill="#e8eaf0">Tables de charge : CMU selon rayon et angle — jamais dépassée</text>
 </svg>`
@@ -198,16 +201,20 @@ Object.assign(DIAGRAMS, {
   <g font-size="11">
     <rect x="340" y="60" width="270" height="48" rx="8" fill="#181c26" stroke="#2a3040"/>
     <text x="475" y="80" fill="#e8eaf0">Un chef de manœuvre désigné</text>
-    <text x="475" y="98" fill="#9aa2b5">seul habilité à donner les signaux</text>
+    <text x="475" y="98" fill="#9aa2b5">seul habilité à</text>
+  <text x="475" y="114" fill="#9aa2b5">donner les signaux</text>
     <rect x="340" y="120" width="270" height="48" rx="8" fill="#181c26" stroke="#2a3040"/>
-    <text x="475" y="140" fill="#e8eaf0">Signaux conventionnels clairs</text>
-    <text x="475" y="158" fill="#9aa2b5">mouvement stoppé dès la perte de vue</text>
+    <text x="475" y="140" fill="#e8eaf0" font-size="10.1">Signaux conventionnels clairs</text>
+    <text x="475" y="158" fill="#9aa2b5">mouvement stoppé</text>
+  <text x="475" y="174" fill="#9aa2b5">dès la perte de vue</text>
     <rect x="340" y="180" width="270" height="48" rx="8" fill="#181c26" stroke="#22c55e"/>
-    <text x="475" y="200" fill="#22c55e">Essai à faible hauteur avant de lever</text>
-    <text x="475" y="218" fill="#9aa2b5">équilibre, freins, affaissement vérifiés</text>
+    <text x="475" y="200" fill="#22c55e" font-size="8.2">Essai à faible hauteur avant de lever</text>
+    <text x="475" y="218" fill="#9aa2b5">équilibre, freins,</text>
+  <text x="475" y="234" fill="#9aa2b5">affaissement vérifiés</text>
     <rect x="340" y="240" width="270" height="48" rx="8" fill="#181c26" stroke="#f59e0b"/>
-    <text x="475" y="260" fill="#f59e0b">⚠ Arrêt d'urgence si un doute apparaît</text>
-    <text x="475" y="278" fill="#9aa2b5">on ne reprend que le doute levé</text>
+    <text x="475" y="260" text-anchor="middle" fill="#f59e0b" font-size="8.2">⚠ Arrêt d'urgence si un doute apparaît</text>
+    <text x="475" y="278" fill="#9aa2b5">on ne reprend</text>
+  <text x="475" y="294" fill="#9aa2b5">que le doute levé</text>
   </g>
 </svg>`
   },
@@ -229,13 +236,15 @@ Object.assign(DIAGRAMS, {
   <g font-size="11">
     <rect x="430" y="70" width="190" height="48" rx="8" fill="#181c26" stroke="#f59e0b"/>
     <text x="525" y="90" text-anchor="middle" fill="#f59e0b">Balisage matériel de la zone</text>
-    <text x="525" y="108" text-anchor="middle" fill="#9aa2b5">et interdiction d'accès pendant le levage</text>
+    <text x="525" y="108" text-anchor="middle" fill="#9aa2b5">et interdiction d'accès</text>
+  <text x="525" y="124" text-anchor="middle" fill="#9aa2b5">pendant le levage</text>
     <rect x="430" y="130" width="190" height="48" rx="8" fill="#181c26" stroke="#2a3040"/>
     <text x="525" y="150" text-anchor="middle" fill="#e8eaf0">Passages au-dessus des têtes</text>
     <text x="525" y="168" text-anchor="middle" fill="#9aa2b5">jamais au-dessus d'un poste occupé</text>
     <rect x="430" y="190" width="190" height="48" rx="8" fill="#181c26" stroke="#22c55e"/>
     <text x="525" y="210" text-anchor="middle" fill="#22c55e">✔ Un seul chef de manœuvre</text>
-    <text x="525" y="228" text-anchor="middle" fill="#9aa2b5">et une trajectoire dégagée jusqu'au posé</text>
+    <text x="525" y="228" text-anchor="middle" fill="#9aa2b5">et une trajectoire</text>
+  <text x="525" y="244" text-anchor="middle" fill="#9aa2b5">dégagée jusqu'au posé</text>
   </g>
   <text x="320" y="305" text-anchor="middle" font-size="11" fill="#e8eaf0">Le risque principal du levage : la chute de charge — la zone en interdit l'accès, sans exception</text>
 </svg>`
