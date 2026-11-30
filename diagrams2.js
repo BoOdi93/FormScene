@@ -8,37 +8,47 @@ Object.assign(DIAGRAMS, {
   /* ---------------- Lumière ---------------- */
 
   "lumi-projecteurs": {
-    caption: "Les familles de projecteurs et leur usage",
-    svg: `<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img">
+    caption: "Symboles des plans de feu : chaque famille de projecteurs a son dessin normalisé",
+    svg: `<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img">
   <g text-anchor="middle">
-    <rect x="50" y="90" width="80" height="50" rx="20" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
-    <path d="M130 105 l30 10 l-30 10 z" fill="#f59e0b"/>
-    <text x="90" y="170" font-size="13" font-weight="bold" fill="#e8eaf0">PAR</text>
-    <text x="90" y="190" font-size="12" fill="#9aa2b5">couleur, texture, simple</text>
-    <rect x="200" y="90" width="80" height="50" rx="4" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
-    <circle cx="290" cy="115" r="14" fill="none" stroke="#f59e0b"/>
-    <path d="M304 115 l16 0" stroke="#f59e0b" stroke-width="4"/>
-    <text x="240" y="170" font-size="13" font-weight="bold" fill="#e8eaf0">PC / Fresnel</text>
-    <text x="240" y="190" font-size="12" fill="#9aa2b5">doux, homogène, théâtre</text>
-    <rect x="360" y="90" width="110" height="50" rx="4" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
-    <rect x="445" y="98" width="6" height="12" fill="#e8eaf0"/>
-    <rect x="445" y="120" width="6" height="12" fill="#e8eaf0"/>
-    <path d="M470 105 l24 10 l-24 10 z" fill="#f59e0b"/>
-    <text x="415" y="170" font-size="13" font-weight="bold" fill="#e8eaf0">Découpe (profile)</text>
-    <text x="415" y="190" font-size="12" fill="#9aa2b5">volets, gobos, image nette</text>
-    <rect x="510" y="90" width="80" height="50" rx="6" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
-    <path d="M590 100 l24 15 l-24 15 z" fill="#f59e0b"/>
-    <text x="550" y="170" font-size="13" font-weight="bold" fill="#e8eaf0">Poursuite</text>
-    <text x="550" y="190" font-size="12" fill="#9aa2b5">piloté à</text>
-  <text x="550" y="206" font-size="12" fill="#9aa2b5">la main</text>
+    <rect x="55" y="60" width="52" height="50" rx="4" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+    <polygon points="107,70 152,55 152,105" fill="#f59e0b" opacity="0.45"/>
+    <text x="85" y="140" font-size="13" font-weight="bold" fill="#e8eaf0">PAR</text>
+    <text x="85" y="160" font-size="12" fill="#9aa2b5">faisceau intense, couleur</text>
+    <circle cx="240" cy="85" r="22" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+    <line x1="222" y1="85" x2="258" y2="85" stroke="#8b5cf6" stroke-width="2"/>
+    <polygon points="262,72 308,58 308,112" fill="#f59e0b" opacity="0.45"/>
+    <text x="240" y="140" font-size="13" font-weight="bold" fill="#e8eaf0">PC / Fresnel</text>
+    <text x="240" y="160" font-size="12" fill="#9aa2b5">doux, homogène, théâtre</text>
+    <rect x="360" y="70" width="72" height="30" rx="4" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="424" cy="85" r="7" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+    <polygon points="431,80 486,72 486,98" fill="#f59e0b" opacity="0.45"/>
+    <text x="400" y="140" font-size="13" font-weight="bold" fill="#e8eaf0">Découpe (profile)</text>
+    <text x="400" y="160" font-size="12" fill="#9aa2b5">volets, gobos, image nette</text>
+    <circle cx="555" cy="85" r="20" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+    <line x1="543" y1="85" x2="567" y2="85" stroke="#8b5cf6" stroke-width="2"/>
+    <line x1="555" y1="73" x2="555" y2="97" stroke="#8b5cf6" stroke-width="2"/>
+    <polygon points="575,78 620,62 620,108" fill="#f59e0b" opacity="0.45"/>
+    <text x="555" y="140" font-size="13" font-weight="bold" fill="#e8eaf0">Poursuite</text>
+    <text x="555" y="160" font-size="12" fill="#9aa2b5">piloté à la main</text>
   </g>
-  <rect x="40" y="220" width="560" height="150" rx="8" fill="#181c26" stroke="#2a3040"/>
-  <text x="60" y="246" font-size="12.5" font-weight="bold" fill="#e8eaf0">Température de couleur :</text>
-  <text x="60" y="268" font-size="12" fill="#9aa2b5">• tungstène ≈ 3200 K</text>
-  <text x="60" y="286" font-size="12" fill="#9aa2b5">• lumière du jour ≈ 5600 K</text>
-  <text x="60" y="308" font-size="12" fill="#9aa2b5">• Cyclo : fond de scène</text>
-  <text x="60" y="326" font-size="12" fill="#9aa2b5">• DEC : découpe elliptique</text>
-  <text x="60" y="346" font-size="12" fill="#9aa2b5">• toujours une élingue en hauteur</text>
+  <text x="320" y="244" text-anchor="middle" font-size="11" fill="#9aa2b5">cyclorama (fond de scène)</text>
+  <line x1="50" y1="252" x2="590" y2="252" stroke="#9aa2b5" stroke-width="4"/>
+  <rect x="150" y="270" width="300" height="18" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+  <line x1="225" y1="270" x2="225" y2="288" stroke="#8b5cf6" stroke-width="1.5"/>
+  <line x1="300" y1="270" x2="300" y2="288" stroke="#8b5cf6" stroke-width="1.5"/>
+  <line x1="375" y1="270" x2="375" y2="288" stroke="#8b5cf6" stroke-width="1.5"/>
+  <g stroke="#f59e0b" stroke-width="1.5" opacity="0.6">
+    <line x1="200" y1="270" x2="190" y2="252"/>
+    <line x1="300" y1="270" x2="300" y2="252"/>
+    <line x1="400" y1="270" x2="410" y2="252"/>
+  </g>
+  <text x="465" y="284" font-size="12.5" font-weight="bold" fill="#e8eaf0">Horiziode (rampe au sol)</text>
+  <rect x="40" y="310" width="560" height="96" rx="8" fill="#181c26" stroke="#2a3040"/>
+  <text x="60" y="334" font-size="12.5" font-weight="bold" fill="#e8eaf0">Température de couleur :</text>
+  <text x="60" y="356" font-size="12" fill="#9aa2b5">• tungstène ≈ 3200 K — lumière du jour ≈ 5600 K</text>
+  <text x="60" y="376" font-size="12" fill="#9aa2b5">• Horiziode : éclaire le fond de scène — DEC : découpe elliptique</text>
+  <text x="60" y="396" font-size="12" fill="#9aa2b5">• toujours une élingue en hauteur</text>
 </svg>`
   },
 
@@ -175,7 +185,7 @@ Object.assign(DIAGRAMS, {
     <rect x="40" y="148" width="560" height="30" rx="6" fill="#181c26"/>
     <text x="60" y="168" fill="#e8eaf0">PAR LED haut. gauche</text><text x="240" y="168" fill="#f59e0b">31</text><text x="360" y="168" fill="#8b5cf6">A017</text><text x="480" y="168" fill="#9aa2b5">ambiance</text>
     <rect x="40" y="182" width="560" height="30" rx="6" fill="#1f2432"/>
-    <text x="60" y="202" fill="#e8eaf0">Cyclo</text><text x="240" y="202" fill="#f59e0b">40–42</text><text x="360" y="202" fill="#8b5cf6">A033</text><text x="480" y="202" fill="#9aa2b5">fond de scène</text>
+    <text x="60" y="202" fill="#e8eaf0">Horiziode</text><text x="240" y="202" fill="#f59e0b">40–42</text><text x="360" y="202" fill="#8b5cf6">A033</text><text x="480" y="202" fill="#9aa2b5">fond de scène</text>
     <rect x="40" y="216" width="560" height="30" rx="6" fill="#181c26"/>
     <text x="60" y="236" fill="#e8eaf0">Poursuite</text><text x="240" y="236" fill="#f59e0b">50</text><text x="360" y="236" fill="#8b5cf6">A045</text><text x="480" y="236" fill="#9aa2b5">chase « Go » régisseur</text>
   </g>
