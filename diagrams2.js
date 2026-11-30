@@ -26,14 +26,12 @@ Object.assign(DIAGRAMS, {
     <path d="M470 105 l24 10 l-24 10 z" fill="#f59e0b"/>
     <text x="415" y="170" font-size="13" font-weight="bold" fill="#e8eaf0">Découpe (profile)</text>
     <text x="415" y="190" font-size="12" fill="#9aa2b5">volets, gobos, image nette</text>
-    <rect x="520" y="90" width="70" height="50" rx="6" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+    <rect x="510" y="90" width="80" height="50" rx="6" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
     <path d="M590 100 l24 15 l-24 15 z" fill="#f59e0b"/>
-    <text x="565" y="170" font-size="13" font-weight="bold" fill="#e8eaf0">Suiveur</text>
-    <text x="565" y="190" font-size="12" fill="#9aa2b5">piloté à</text>
-  <text x="565" y="206" font-size="12" fill="#9aa2b5">la main</text>
+    <text x="550" y="170" font-size="13" font-weight="bold" fill="#e8eaf0">Poursuite</text>
+    <text x="550" y="190" font-size="12" fill="#9aa2b5">piloté à</text>
+  <text x="550" y="206" font-size="12" fill="#9aa2b5">la main</text>
   </g>
-  <path d="M100 140 q60 70 180 75" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.7"/>
-  <path d="M415 140 q-30 50 -120 75" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.7"/>
   <rect x="40" y="220" width="560" height="150" rx="8" fill="#181c26" stroke="#2a3040"/>
   <text x="60" y="246" font-size="12.5" font-weight="bold" fill="#e8eaf0">Température de couleur :</text>
   <text x="60" y="268" font-size="12" fill="#9aa2b5">• tungstène ≈ 3200 K</text>
@@ -179,7 +177,7 @@ Object.assign(DIAGRAMS, {
     <rect x="40" y="182" width="560" height="30" rx="6" fill="#1f2432"/>
     <text x="60" y="202" fill="#e8eaf0">Cyclo</text><text x="240" y="202" fill="#f59e0b">40–42</text><text x="360" y="202" fill="#8b5cf6">A033</text><text x="480" y="202" fill="#9aa2b5">fond de scène</text>
     <rect x="40" y="216" width="560" height="30" rx="6" fill="#181c26"/>
-    <text x="60" y="236" fill="#e8eaf0">Suiveur</text><text x="240" y="236" fill="#f59e0b">50</text><text x="360" y="236" fill="#8b5cf6">A045</text><text x="480" y="236" fill="#9aa2b5">chase « Go » régisseur</text>
+    <text x="60" y="236" fill="#e8eaf0">Poursuite</text><text x="240" y="236" fill="#f59e0b">50</text><text x="360" y="236" fill="#8b5cf6">A045</text><text x="480" y="236" fill="#9aa2b5">chase « Go » régisseur</text>
   </g>
   <text x="320" y="285" text-anchor="middle" font-size="11.4" fill="#f59e0b">Le plan de feu est le document de référence de toute l'équipe lumière — tenu à jour, imprimé en régie</text>
   <text x="320" y="306" text-anchor="middle" font-size="12" fill="#9aa2b5">Conduire = enchaîner les cues (états mémorisés) sur le « Go » du régisseur</text>

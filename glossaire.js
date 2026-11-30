@@ -624,6 +624,15 @@ const GLOSSAIRE = [
     ]
   },
   {
+    id: "g-ptp", label: "point à point", scope: ["son"], title: "La liaison point à point", figure: "g-ptp",
+    definition: [
+      "Une liaison <b>point à point</b> relie exactement <b>deux équipements</b> par un câble dédié : ce qui part d'un côté arrive intégralement de l'autre, sans passer par un réseau.",
+      "Conséquences : le débit est <b>garanti</b> (la capacité du lien est réservée — ex. 64 canaux MADI), il n'y a <b>aucune configuration réseau</b> (pas d'IP, pas de switch), et une panne du câble coupe toute la liaison.",
+      "C'est l'inverse d'un <b>réseau</b> (Dante, AES67) : tous les équipements partagent des switches, le débit se répartit selon le trafic, et le routage permet d'envoyer n'importe quelle source vers n'importe quelle destination.",
+      "Sur scène : MADI ou carte son dédiée = point à point ; le réseau IP gagne quand il faut router beaucoup de signaux vers plusieurs destinations (régie son, régie vidéo, enregistrement)."
+    ]
+  },
+  {
     id: "g-compresseur", label: "compression", aliases: ["compresseur"], scope: ["son"], title: "Compresseur / dynamique", figure: "g-compresseur",
     definition: [
       "Le <b>compresseur</b> réduit automatiquement le niveau d'un signal <b>au-dessus d'un seuil</b> : il diminue l'écart entre les passages faibles et forts (la <b>dynamique</b>).",
@@ -1152,10 +1161,10 @@ GLOSSAIRE.push(
     ]
   },
   {
-    id: "a-suiveur", label: "suiveur", scope: [], title: "Le suiveur (suiveur de lumière)", figure: "lumi-projecteurs",
+    id: "a-poursuite", label: "poursuite", aliases: ["followspot"], scope: [], title: "La poursuite (followspot)", figure: "lumi-projecteurs",
     definition: [
-      "Le <b>suiveur</b> est une découpe pilotée manuellement : l'opérateur suit l'interprète avec les joysticks (pan/tilt), règle l'iris (taille du faisceau) et le fondu.",
-      "C'est la seule lumière « vivante » du plateau : tout le reste est programmé. Physiquement, la découpe suiveuse a une optique longue focale pour rester nette depuis la passerelle, et son iris joue le rôle de volets concentriques."
+      "La <b>poursuite</b> (followspot) est une découpe pilotée manuellement : l'opérateur suit l'interprète avec les joysticks (pan/tilt), règle l'iris (taille du faisceau) et le fondu.",
+      "C'est la seule lumière « vivante » du plateau : tout le reste est programmé. Physiquement, la poursuite a une optique longue focale pour rester nette depuis la passerelle, et son iris joue le rôle de volets concentriques."
     ]
   },
   {
@@ -1548,7 +1557,7 @@ const HOTSPOTS = {
     { label: "PC / Fresnel", term: "a-fresnel" },
     { label: "Découpe", term: "a-decoupe" },
     { label: "gobos", term: "a-gobo" },
-    { label: "Suiveur", term: "a-suiveur" },
+    { label: "Poursuite", term: "a-poursuite" },
     { label: "Température de couleur", term: "g-kelvin" },
     { label: "Cyclo", term: "a-cyclo" }
   ],
@@ -1585,7 +1594,7 @@ const HOTSPOTS = {
     { label: "A033", term: "a-adresse-dmx" },
     { label: "plan de feu", term: "a-plan-de-feu" },
     { label: "cues", term: "a-cue" },
-    { label: "Suiveur", term: "a-suiveur" }
+    { label: "Poursuite", term: "a-poursuite" }
   ],
   "lumi-truss": [
     { label: "truss", term: "a-truss" },
@@ -2541,6 +2550,53 @@ Object.assign(DIAGRAMS, {
   <text x="50" y="250" font-size="11.5" fill="#9aa2b5">• Coaxial BNC 75 Ω (~100 m) ou fibre optique (plusieurs km) : 1 câble remplace 64 XLR</text>
   <text x="50" y="270" font-size="11.5" fill="#9aa2b5">• Liaison unidirectionnelle : un MADI par sens (aller scène → régie, retour régie → scène)</text>
   <text x="320" y="304" text-anchor="middle" font-size="12" fill="#38bdf8">Le MADI relie directement le boîtier de scène à la console, sans conversion réseau</text>
+</svg>`
+  }
+
+});
+
+/* ---------------- Sous-fiche : la liaison point à point ---------------- */
+
+Object.assign(DIAGRAMS, {
+
+  "g-ptp": {
+    caption: "Point à point : deux équipements reliés par un câble dédié, sans réseau intermédiaire",
+    svg: `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="40" y="40" width="270" height="160" rx="10" fill="none" stroke="#2a3040"/>
+  <text x="60" y="34" font-size="13" font-weight="bold" fill="#e8eaf0">Point à point (ex. MADI)</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="70" y="90" width="90" height="50" rx="8" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="115" y="120" fill="#e8eaf0">Scène</text>
+    <rect x="190" y="90" width="90" height="50" rx="8" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="235" y="120" fill="#e8eaf0">Régie</text>
+  </g>
+  <g stroke="#38bdf8" stroke-width="2" fill="#38bdf8">
+    <line x1="164" y1="115" x2="182" y2="115"/><polygon points="186,115 178,111 178,119"/>
+    <line x1="186" y1="130" x2="168" y2="130"/><polygon points="164,130 172,126 172,134"/>
+  </g>
+  <text x="175" y="158" text-anchor="middle" font-size="10.5" fill="#9aa2b5">câble dédié</text>
+  <text x="175" y="182" text-anchor="middle" font-size="10.5" fill="#9aa2b5">débit garanti, zéro config</text>
+  <rect x="330" y="40" width="270" height="160" rx="10" fill="none" stroke="#2a3040"/>
+  <text x="350" y="34" font-size="13" font-weight="bold" fill="#e8eaf0">Réseau IP (Dante, AES67)</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="420" y="80" width="90" height="36" rx="8" fill="#1f2432" stroke="#f59e0b"/>
+    <text x="465" y="103" fill="#f59e0b">Switch</text>
+    <rect x="350" y="150" width="80" height="36" rx="8" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="390" y="173" fill="#e8eaf0">Scène</text>
+    <rect x="455" y="150" width="70" height="36" rx="8" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="490" y="173" fill="#e8eaf0">Régie</text>
+    <rect x="540" y="150" width="50" height="36" rx="8" fill="#1f2432" stroke="#38bdf8"/>
+    <text x="565" y="173" fill="#e8eaf0">HP</text>
+  </g>
+  <g stroke="#9aa2b5" stroke-width="1.5" fill="none">
+    <line x1="390" y1="150" x2="430" y2="116"/>
+    <line x1="490" y1="150" x2="465" y2="116"/>
+    <line x1="565" y1="150" x2="505" y2="116"/>
+  </g>
+  <text x="465" y="70" text-anchor="middle" font-size="10.5" fill="#9aa2b5">réseau partagé, routage flexible</text>
+  <text x="320" y="230" text-anchor="middle" font-size="12" fill="#e8eaf0">Point à point : deux équipements, un câble dédié — débit garanti, aucun réglage réseau</text>
+  <text x="320" y="252" text-anchor="middle" font-size="12" fill="#9aa2b5">Réseau IP : tout passe par des switches — souple et routable, mais à concevoir et configurer</text>
+  <text x="320" y="278" text-anchor="middle" font-size="12.5" fill="#38bdf8">Le MADI est point à point ; Dante et AES67 sont des réseaux</text>
 </svg>`
   }
 

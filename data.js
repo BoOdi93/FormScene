@@ -45,7 +45,7 @@ const MODULES = [
         body: [
           "En <b>monophasé</b> : une phase + neutre + terre, 230 V entre phase et neutre. C'est le standard des prises de courant de puissance modérée.",
           "En <b>triphasé</b> : trois phases décalées de 120° + neutre + terre. 400 V entre deux phases, 230 V entre une phase et le neutre.",
-          "L'intérêt du triphasé sur scène : répartir les charges sur les trois phases (équilibrage) et alimenter des machines de forte puissance (automates, suiveurs, tableaux lumière).",
+          "L'intérêt du triphasé sur scène : répartir les charges sur les trois phases (équilibrage) et alimenter des machines de forte puissance (automates, poursuites, tableaux lumière).",
           "Le <b>couleur de phase</b> et l'ordre des phases comptent pour les variateurs et moteurs. Toujours vérifier avec un VAT (vérificateur d'absence de tension) avant intervention.",
           "Les connecteurs de puissance courants : P17, P19 (CEE), Powercon, Schuko. Chaque connecteur a un calibre maximal à respecter."
         ]
@@ -419,7 +419,10 @@ const MODULES = [
           "<b>PCE / PAR</b> : projecteur simple, faisceau fixe, utilisé pour la couleur et la texture. Les PAR LED dominent aujourd'hui.",
           "<b>PC (Plano-Convexe)</b> : faisceau doux et homogène, historique du théâtre.",
           "<b>Découpe (profile / source four)</b> : optique à lentilles permettant de découper le faisceau (volets), projeter des formes (gobos) et obtenir une image nette. Standard du théâtre pour éclairer un comédien sans débordement.",
-          "<b>DEC (Découpe elliptique)</b>, <b>Fresnel</b> (flou doux pour le théâtre), <b>cyclo</b> (éclairage fond de scène), <b>Followspot (suiveur)</b> : faisceau piloté à la main sur un interprète.",
+          "<b>DEC (Découpe elliptique)</b> : la découpe à optique elliptique, taillée pour la longue portée.",
+          "<b>Fresnel</b> : flou doux et homogène, très utilisé au théâtre.",
+          "<b>Cyclo</b> : éclairage du fond de scène (cyclorama).",
+          "<b>Poursuite (followspot)</b> : faisceau piloté à la main sur un interprète.",
           "Température de couleur : tungstène ≈ 3200 K, LED variable 2700–6500 K, lumière du jour ≈ 5600 K. Cohérence entre sources = couleur homogène sur scène."
         ]
       },
