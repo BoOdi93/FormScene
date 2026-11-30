@@ -8,41 +8,45 @@ Object.assign(DIAGRAMS, {
   /* ---------------- Lumière ---------------- */
 
   "lumi-projecteurs": {
-    caption: "Symboles des plans de feu : chaque famille de projecteurs a son dessin normalisé",
+    caption: "Symboles des plans de feu (style plandefeu.fr) : chaque famille a son dessin normalisé",
     svg: `<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img">
   <g text-anchor="middle">
-    <rect x="55" y="60" width="52" height="50" rx="4" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
-    <polygon points="107,70 152,55 152,105" fill="#f59e0b" opacity="0.45"/>
+    <path d="M92 62 Q66 62 66 85 Q66 108 92 108" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+    <line x1="92" y1="62" x2="112" y2="62" stroke="#8b5cf6" stroke-width="2"/>
+    <line x1="92" y1="108" x2="112" y2="108" stroke="#8b5cf6" stroke-width="2"/>
+    <line x1="92" y1="62" x2="92" y2="108" stroke="#8b5cf6" stroke-width="1.5"/>
+    <polygon points="112,64 158,52 158,118" fill="#f59e0b" opacity="0.45"/>
     <text x="85" y="140" font-size="13" font-weight="bold" fill="#e8eaf0">PAR</text>
     <text x="85" y="160" font-size="12" fill="#9aa2b5">faisceau intense, couleur</text>
-    <circle cx="240" cy="85" r="22" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
-    <line x1="222" y1="85" x2="258" y2="85" stroke="#8b5cf6" stroke-width="2"/>
-    <polygon points="262,72 308,58 308,112" fill="#f59e0b" opacity="0.45"/>
+    <rect x="172" y="56" width="36" height="46" rx="2" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+    <line x1="172" y1="90" x2="208" y2="90" stroke="#8b5cf6" stroke-width="1.5"/>
+    <polygon points="208,64 246,54 246,100" fill="#f59e0b" opacity="0.45"/>
+    <rect x="258" y="56" width="36" height="46" rx="2" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+    <path d="M258 90 q4.5 -6 9 0 q4.5 6 9 0 q4.5 -6 9 0 q4.5 6 9 0" fill="none" stroke="#8b5cf6" stroke-width="1.5"/>
+    <polygon points="294,64 330,54 330,100" fill="#f59e0b" opacity="0.45"/>
     <text x="240" y="140" font-size="13" font-weight="bold" fill="#e8eaf0">PC / Fresnel</text>
     <text x="240" y="160" font-size="12" fill="#9aa2b5">doux, homogène, théâtre</text>
-    <rect x="360" y="70" width="72" height="30" rx="4" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
-    <circle cx="424" cy="85" r="7" fill="none" stroke="#8b5cf6" stroke-width="2"/>
-    <polygon points="431,80 486,72 486,98" fill="#f59e0b" opacity="0.45"/>
+    <rect x="368" y="54" width="60" height="30" rx="3" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+    <rect x="388" y="84" width="20" height="18" rx="2" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+    <polygon points="408,88 456,79 456,103" fill="#f59e0b" opacity="0.45"/>
     <text x="400" y="140" font-size="13" font-weight="bold" fill="#e8eaf0">Découpe (profile)</text>
     <text x="400" y="160" font-size="12" fill="#9aa2b5">volets, gobos, image nette</text>
-    <circle cx="555" cy="85" r="20" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
-    <line x1="543" y1="85" x2="567" y2="85" stroke="#8b5cf6" stroke-width="2"/>
-    <line x1="555" y1="73" x2="555" y2="97" stroke="#8b5cf6" stroke-width="2"/>
-    <polygon points="575,78 620,62 620,108" fill="#f59e0b" opacity="0.45"/>
+    <rect x="516" y="66" width="64" height="20" rx="10" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
+    <line x1="548" y1="86" x2="548" y2="110" stroke="#8b5cf6" stroke-width="2"/>
+    <line x1="532" y1="110" x2="564" y2="110" stroke="#8b5cf6" stroke-width="2"/>
+    <polygon points="580,69 628,54 628,120" fill="#f59e0b" opacity="0.45"/>
     <text x="555" y="140" font-size="13" font-weight="bold" fill="#e8eaf0">Poursuite</text>
     <text x="555" y="160" font-size="12" fill="#9aa2b5">piloté à la main</text>
   </g>
   <text x="320" y="244" text-anchor="middle" font-size="11" fill="#9aa2b5">cyclorama (fond de scène)</text>
   <line x1="50" y1="252" x2="590" y2="252" stroke="#9aa2b5" stroke-width="4"/>
+  <polygon points="160,270 230,270 250,252 140,252" fill="#f59e0b" opacity="0.28"/>
+  <polygon points="240,270 310,270 340,252 210,252" fill="#f59e0b" opacity="0.28"/>
+  <polygon points="320,270 390,270 430,252 280,252" fill="#f59e0b" opacity="0.28"/>
   <rect x="150" y="270" width="300" height="18" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
   <line x1="225" y1="270" x2="225" y2="288" stroke="#8b5cf6" stroke-width="1.5"/>
   <line x1="300" y1="270" x2="300" y2="288" stroke="#8b5cf6" stroke-width="1.5"/>
   <line x1="375" y1="270" x2="375" y2="288" stroke="#8b5cf6" stroke-width="1.5"/>
-  <g stroke="#f59e0b" stroke-width="1.5" opacity="0.6">
-    <line x1="200" y1="270" x2="190" y2="252"/>
-    <line x1="300" y1="270" x2="300" y2="252"/>
-    <line x1="400" y1="270" x2="410" y2="252"/>
-  </g>
   <text x="465" y="284" font-size="12.5" font-weight="bold" fill="#e8eaf0">Horiziode (rampe au sol)</text>
   <rect x="40" y="310" width="560" height="96" rx="8" fill="#181c26" stroke="#2a3040"/>
   <text x="60" y="334" font-size="12.5" font-weight="bold" fill="#e8eaf0">Température de couleur :</text>
