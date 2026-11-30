@@ -421,7 +421,7 @@ const MODULES = [
           "<b>Découpe (profile / source four)</b> : optique à lentilles permettant de découper le faisceau (volets), projeter des formes (gobos) et obtenir une image nette. Standard du théâtre pour éclairer un comédien sans débordement.",
           "<b>DEC (Découpe elliptique)</b> : la découpe à optique elliptique, taillée pour la longue portée.",
           "<b>Fresnel</b> : flou doux et homogène, très utilisé au théâtre.",
-          "<b>Cyclo</b> : éclairage du fond de scène (cyclorama).",
+          "<b>Horiziode</b> : éclaire le fond de scène — le « cyclo » (cyclorama) désignant le fond de toile lui-même.",
           "<b>Poursuite (followspot)</b> : faisceau piloté à la main sur un interprète.",
           "Température de couleur : tungstène ≈ 3200 K, LED variable 2700–6500 K, lumière du jour ≈ 5600 K. Cohérence entre sources = couleur homogène sur scène."
         ]
@@ -531,7 +531,7 @@ const MODULES = [
       },
       {
         q: "Quel projecteur permet de découper le faisceau avec des volets et de projeter des gobos ?",
-        choices: ["PAR", "PC", "Découpe (profile)", "Cyclo"],
+        choices: ["PAR", "PC", "Découpe (profile)", "Horiziode"],
         answer: 2,
         expl: "La découpe (profile) a un axe optique à lentilles conjuguées : volets pour découper le faisceau, porte-gobos pour projeter des motifs. Le PAR (faisceau fixe) et le PC (fresnel flou) n'ont pas cet axe."
       },

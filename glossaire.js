@@ -1168,10 +1168,10 @@ GLOSSAIRE.push(
     ]
   },
   {
-    id: "a-cyclo", label: "cyclo", scope: [], title: "Le cyclo", figure: "lumi-projecteurs",
+    id: "a-horiziode", label: "horiziode", aliases: ["horiziodes"], scope: [], title: "L'horiziode", figure: "lumi-projecteurs",
     definition: [
-      "Le <b>cyclo</b> (cyclorama) désigne à la fois le grand fond de toile de la scène et les projecteurs dédiés qui l'uniformisent (rampes au sol ou en lisse, cellules à diffusion large).",
-      "Le défi physique : illuminer une surface de plusieurs mètres carrés avec un éclairement <b>constant</b> — d'où des optiques très diffuses et des cellules rapprochées qui se recouvrent. Un cycle bien éclairé doit être uniforme à l'œil comme au photomètre (±10 %)."
+      "L'<b>horiziode</b> est le projecteur à diffusion très large dédié au fond de scène : réflecteur symétrique ou asymétrique, monté en <b>rampe</b> au sol ou en lisse. Le mot « <b>cyclo</b> » (cyclorama) désigne lui le fond de toile lui-même.",
+      "Le défi physique : illuminer une surface de plusieurs mètres carrés avec un éclairement <b>constant</b> — d'où des optiques très diffuses et des cellules rapprochées qui se recouvrent. Un fond bien éclairé doit être uniforme à l'œil comme au photomètre (±10 %)."
     ]
   }
 );
@@ -1559,7 +1559,7 @@ const HOTSPOTS = {
     { label: "gobos", term: "a-gobo" },
     { label: "Poursuite", term: "a-poursuite" },
     { label: "Température de couleur", term: "g-kelvin" },
-    { label: "Cyclo", term: "a-cyclo" }
+    { label: "Horiziode", term: "a-horiziode" }
   ],
   "lumi-dmx": [
     { label: "univers 512", term: "g-dmx" },
