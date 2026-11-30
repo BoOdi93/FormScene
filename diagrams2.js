@@ -8,7 +8,7 @@ Object.assign(DIAGRAMS, {
   /* ---------------- Lumière ---------------- */
 
   "lumi-projecteurs": {
-    caption: "Symboles des plans de feu (style plandefeu.fr) : projecteurs pointés vers le bas",
+    caption: "Symboles normalisés des plans de feu : projecteurs pointés vers le bas",
     svg: `<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img">
   <g text-anchor="middle">
     <path d="M60 82 Q60 54 85 54 Q110 54 110 82" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
@@ -45,18 +45,11 @@ Object.assign(DIAGRAMS, {
   </g>
   <text x="320" y="244" text-anchor="middle" font-size="11" fill="#9aa2b5">cyclorama (fond de scène)</text>
   <line x1="50" y1="252" x2="590" y2="252" stroke="#9aa2b5" stroke-width="4"/>
-  <g stroke="#8b5cf6" stroke-width="1.5" opacity="0.7">
-    <line x1="170" y1="270" x2="150" y2="252"/>
-    <line x1="220" y1="270" x2="240" y2="252"/>
-    <line x1="250" y1="270" x2="225" y2="252"/>
-    <line x1="300" y1="270" x2="325" y2="252"/>
-    <line x1="330" y1="270" x2="300" y2="252"/>
-    <line x1="380" y1="270" x2="410" y2="252"/>
+  <g stroke="#8b5cf6" stroke-width="2.5">
+    <line x1="210" y1="276" x2="390" y2="276"/>
+    <line x1="215" y1="276" x2="180" y2="254"/>
+    <line x1="385" y1="276" x2="420" y2="254"/>
   </g>
-  <rect x="150" y="270" width="300" height="18" fill="#1f2432" stroke="#8b5cf6" stroke-width="2"/>
-  <line x1="225" y1="270" x2="225" y2="288" stroke="#8b5cf6" stroke-width="1.5"/>
-  <line x1="300" y1="270" x2="300" y2="288" stroke="#8b5cf6" stroke-width="1.5"/>
-  <line x1="375" y1="270" x2="375" y2="288" stroke="#8b5cf6" stroke-width="1.5"/>
   <text x="465" y="284" font-size="12.5" font-weight="bold" fill="#e8eaf0">Horiziode (rampe au sol)</text>
   <rect x="40" y="310" width="560" height="96" rx="8" fill="#181c26" stroke="#2a3040"/>
   <text x="60" y="334" font-size="12.5" font-weight="bold" fill="#e8eaf0">Température de couleur :</text>
