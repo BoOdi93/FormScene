@@ -114,6 +114,15 @@ function renderTerms(text, moduleId) {
   let out = "";
   let i = 0;
   while (i < text.length) {
+    if (text[i] === "<") {
+      // Ne jamais modifier le contenu des balises (attributs src, alt, class…) :
+      // on copie la balise entière telle quelle.
+      const end = text.indexOf(">", i);
+      if (end === -1) { out += text.slice(i); break; }
+      out += text.slice(i, end + 1);
+      i = end + 1;
+      continue;
+    }
     let matched = null;
     for (const t of terms) {
       if (used.some(u => i < u.end && i + t.label.length > u.start)) continue;
@@ -141,6 +150,7 @@ function renderTermModal() {
   if (!t) return "";
   const mod = getModule();
   const accent = mod ? mod.color : "#f59e0b";
+  const fig = renderFigure(t.figure);
   return `
     <div class="term-overlay">
       <div class="term-modal" role="dialog" aria-modal="true" style="--accent:${accent}">
@@ -149,9 +159,7 @@ function renderTermModal() {
           <span class="lesson-counter">Sous-fiche</span>
           <h2>${t.title}</h2>
         </header>
-        <div class="lesson-figure" style="--accent:${accent}">
-          ${renderFigure(t.figure)}
-        </div>
+        ${fig ? `<div class="lesson-figure" style="--accent:${accent}">${fig}</div>` : ""}
         <div class="lesson-body">
           ${t.definition.map(p => `<p>${p}</p>`).join("")}
         </div>
