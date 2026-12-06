@@ -221,6 +221,7 @@ const MODULES = [
         title: "La chaîne du son live",
         figure: "son-chaine",
         body: [
+          "<img class=\"fig-img\" src=\"images/chaine-audio.jpeg\" alt=\"Chaîne audio : micro, préampli, table de mixage, égaliseur, ampli, haut-parleur\"><span class=\"fig-cap\">La chaîne audio élémentaire : sortie micro → préampli → table de mixage → égaliseur → ampli stéréo → haut-parleur.</span>",
           "Le parcours du signal : <b>source → micro/ligne → préamplificateur → console → traitement (EQ, compresseur) → amplification → enceintes</b>.",
           "Deux niveaux de signal coexistent : le niveau <b>micro</b> (très faible, quelques millivolts) et le niveau <b>ligne</b> (professionnel +4 dBu, grand public −10 dBV).",
           "La liaison <b>symétrique</b> (XLR, 3 conducteurs) rejette les parasites par annulation de phase. C'est le standard des longueurs de câble importantes.",
@@ -235,6 +236,7 @@ const MODULES = [
           "<b>Micro dynamique</b> : robuste, tolère de forts niveaux (SM58 sur voix, SM57 sur caisse claire et amplis). Pas d'alimentation nécessaire.",
           "<b>Micro statique (à condensateur)</b> : plus sensible et plus détaillé (chœurs, prise de son, overheads). Nécessite une alimentation <b>phantom 48 V</b>.",
           "Les <b>directivités</b> : cardioïde (voix, isolant), omnidirectionnel (cravate, ambiance), bidirectionnel (interviews). Une directivité mal choisie = larsens et prises de son parasites.",
+          "Les <b>couples stéréo</b> (deux micros pour capter la largeur d'une source) : <b>AB</b> = deux omnis espacés de 40 cm à 1 m (beau sens de l'espace, mais annulation de peigne possible en mono) ; <b>ORTF</b> = deux cardioïdes écartés de 17 cm et ouverts à 110° (le standard français, bon compromis espace/compatibilité mono) ; <b>XY</b> = deux cardioïdes croisés, membranes quasi au même point (image très stable, parfaitement mono-compatible) ; <b>MS</b> = un cardioïde (Middle, au centre) + un bidirectionnel en figure 8 (Side, vers les côtés) : la console fait M + S et M − S pour reconstruire la stéréo, largeur réglable après coup.",
           "Les <b>micros cravate</b> et <b>micros HF</b> (sans fil) sont omniprésents en théâtre : gérer les fréquences pour éviter les intermodulations, pile neuve chaque représentation.",
           "<b>Techniques de placement</b> : proche (voix, isolant), lointain (prise d'ambiance, chœurs). La règle des 3 pour 1 : la distance entre deux micros doit être au moins 3 fois la distance micro-source pour limiter l'annulation de peigne.",
           "Toujours vérifier la <b>polarité</b> (phase) entre micros proches d'une même source : un micro inversé vide le son d'une source captée par deux."
@@ -256,11 +258,13 @@ const MODULES = [
         title: "Diffusion et retours",
         figure: "son-diffusion",
         body: [
+          "<img class=\"fig-img\" src=\"images/synoptique-sono.jpeg\" alt=\"Synoptique d'une sono live : micro, table de mixage, multipaire, amplis, façade et retours\"><span class=\"fig-cap\">Synoptique d'une sono live : micro → table de mixage → multipaire → amplis → façade (façade gauche/droite) et retours.</span>",
           "Le <b>FOH (front of house)</b> désigne la diffusion principale vers le public. Les <b>retours de scène</b> (wedges) permettent aux artistes de s'entendre.",
           "Les <b>enceintes actives</b> intègrent l'amplification ; les <b>passives</b> nécessitent un ampli externe et un câblage de puissance dimensionné (section en mm², impédance totale ≥ charge mini de l'ampli).",
           "La <b>balance retours / façade</b> : trop de retours = larsen et façade polluée. Les systèmes in-ear réduisent le volume sur scène.",
           "Le <b>larsen (feedback)</b> apparaît quand un micro capte sa propre diffusion : corriger par placement, EQ ciblé (couper la fréquence qui accroche) ou réduction de gain.",
-          "Le <b>son d'ambiance / délai</b> : dans les grandes salles, des enceintes décalées nécessitent un retard électronique pour rester synchronisées avec la façade.",
+          "Le <b>delay (retard électronique)</b> : dans les grandes salles, des enceintes décalées (balcon, fond de salle) doivent être retardées pour que leur son arrive en même temps que celui de la façade — sans ce retard, deux fronts d'onde décalés brouillent l'intelligibilité et donnent une sensation d'écho.",
+          "Le <b>line array</b> : en grand concert, la façade est une colonne d'enceintes suspendues et couplées. Cette géométrie produit un <b>front d'onde cylindrique</b> : l'énergie se répartit sur un « rideau » au lieu d'une sphère, la perte avec la distance est donc environ <b>3 dB par doublement de distance</b> au lieu de 6 — le fond de salle est couvert sans suralimenter les premiers rangs.",
           "<b>Impédance</b> : brancher deux enceintes 8 Ω en parallèle donne 4 Ω. Descendre sous la charge minimale de l'ampli le fait surchauffer ou se mettre en protection."
         ]
       },
@@ -319,6 +323,9 @@ const MODULES = [
         body: [
           "Le son est une <b>variation de pression acoustique</b> continue : pour le traiter en informatique (console numérique, Dante, effets), il faut le convertir en nombres. C'est l'<b>échantillonnage</b> : on mesure la valeur du signal à intervalles réguliers, puis on arrondit chaque mesure à un niveau disponible : la <b>quantification</b>. Deux réglages pilotent tout : la fréquence de mesure et la finesse de l'arrondi.",
           "La <b>fréquence d'échantillonnage</b> est le nombre de mesures par seconde, en Hz. Le théorème de <b>Shannon</b> (Nyquist) impose fs > 2 × fmax : à 48 kHz, on couvre jusqu'à 24 kHz, au-delà de l'oreille humaine. Usages : 44,1 kHz (CD), 48 kHz (vidéo, standard Dante), 96 kHz (haute définition).",
+          "<img class=\"fig-img\" src=\"images/quantif-44100-4bits.png\" alt=\"Sinus 1 000 Hz échantillonné à 44 100 Hz, quantifié sur 4 bits\"><span class=\"fig-cap\">Un sinus 1 000 Hz échantillonné à 44 100 Hz et quantifié sur 4 bits : 16 niveaux seulement (0000 → 1111), l'escalier suit grossièrement la courbe.</span>",
+          "<img class=\"fig-img\" src=\"images/quantif-44100-5bits.png\" alt=\"Le même sinus quantifié sur 5 bits\"><span class=\"fig-cap\">Le même signal sur 5 bits : 32 niveaux — l'escalier colle davantage à la courbe. Chaque bit ajouté double la précision (≈ 6 dB de dynamique).</span>",
+          "<img class=\"fig-img\" src=\"images/quantif-48000-4bits.png\" alt=\"Le même sinus à 48 000 Hz sur 4 bits\"><span class=\"fig-cap\">Toujours 4 bits, mais échantillonné à 48 000 Hz : davantage de mesures par période, la forme du signal est mieux suivie dans le temps.</span>",
           "La <b>profondeur en bits</b> fixe le nombre de niveaux de l'arrondi : 16 bits = 65 536 niveaux, 24 bits = 16,7 millions. Chaque bit supplémentaire gagne environ 6 dB de dynamique : 16 bits ≈ 96 dB, 24 bits ≈ 144 dB, ce qui couvre tout l'écart entre souffle de fond et cris dans un micro.",
           "Les <b>limites</b> : si on échantillonne trop lentement, les hautes fréquences disparaissent et reviennent décalées : c'est le <b>repliement de spectre</b> (parasites étranges, inaudibles avant conversion mais bien audibles après) — d'où le filtre anti-repliement en entrée. L'arrondi crée un léger <b>bruit de quantification</b>, masqué par le <b>dither</b>. Au-delà de 0 dBFS, le signal sature (clipping) irrémédiablement. Débit binaire : 48 kHz × 24 bits × 2 canaux ≈ 2,3 Mbits/s en stéréo (1,15 par canal).",
           "Sur scène : Dante transporte le son numérisé sur le réseau. Une seule fréquence d'échantillonnage doit être partagée par tous les appareils connectés (48 kHz le plus souvent). Passer à 96 kHz double le débit par canal et divise d'autant le nombre de canaux transportés par la même liaison.",

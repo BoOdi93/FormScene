@@ -585,6 +585,108 @@ const GLOSSAIRE = [
     ]
   },
   {
+    id: "g-omni", label: "omnidirectionnel", aliases: ["omnidirectionnelle", "omnidirectionnels"], scope: ["son"], title: "Directivité : l'omnidirectionnel",
+    definition: [
+      "<img class=\"fig-img\" src=\"images/micro-omnidirectionnel.png\" alt=\"Diagramme polaire omnidirectionnel\"><span class=\"fig-cap\">Diagramme polaire omnidirectionnel : la sensibilité est identique dans toutes les directions.</span>",
+      "L'<b>omnidirectionnel</b> capte de façon égale tout autour de lui : sa sphère de sensibilité est un cercle parfait sur le diagramme polaire, quelle que soit la fréquence.",
+      "Forces : sonorité naturelle et ouverte (aucune coloration liée à la direction), <b>pas d'effet de proximité</b> (pas de renforcement de graves en s'approchant), pas de manipulation du vent, larsen faible car aucune direction privilégiée.",
+      "Limites : <b>aucune isolation</b> — il capte la salle, les autres sources et les retours autant que la source visée.",
+      "Usages : micros cravate (la source est collée à la capsule), prises d'ambiance et de salle, chœurs, mesure et calibrage, captation d'atmosphère."
+    ]
+  },
+  {
+    id: "g-cardio", label: "cardioïde", aliases: ["cardioïdes"], scope: ["son"], title: "Directivité : le cardioïde",
+    definition: [
+      "<img class=\"fig-img\" src=\"images/micro-cardio.jpeg\" alt=\"Diagramme polaire cardioïde\"><span class=\"fig-cap\">Diagramme polaire cardioïde : sensibilité maximale devant, rejet maximal à l'arrière (180°).</span>",
+      "Le <b>cardioïde</b> (forme de cœur) capte <b>devant</b> et rejette <b>derrière</b> : l'atténuation arrière atteint 20 à 25 dB. L'ouverture utile est d'environ 130° vers l'avant.",
+      "C'est le standard du <b>live</b> : il isole la voix des autres sources, se dirige dos aux retours et limite le larsen.",
+      "À connaître : l'<b>effet de proximité</b> — en s'approchant de la capsule, les graves se renforcent (voix plus chaude mais à compenser à l'EQ). Un bruit soufflé de côté ou de dos n'est pas capter : le test classique, on ne fait pas parler quelqu'un derrière le micro.",
+      "Usages : voix sur scène (SM58), batterie, amplis guitare, prises instrumentales en général."
+    ]
+  },
+  {
+    id: "g-supercardio", label: "supercardioïde", aliases: ["super cardioïde", "hypercardioïde"], scope: ["son"], title: "Directivité : le supercardioïde",
+    definition: [
+      "<img class=\"fig-img\" src=\"images/micro-supercardio.jpeg\" alt=\"Diagramme polaire supercardioïde\"><span class=\"fig-cap\">Diagramme polaire supercardioïde : lobe avant plus étroit, mais petit lobe arrière sensible.</span>",
+      "Le <b>supercardioïde</b> est plus directif que le cardioïde : le lobe avant est plus étroit, ce qui gagne en portée et en isolation face à la source.",
+      "Contrepartie : il possède un <b>petit lobe arrière</b> (environ −12 dB) — on ne le place plus dos à un retour sans précaution. Les zones de rejet se situent à environ ± 126° sur les côtés.",
+      "L'<b>hypercardioïde</b> pousse la logique encore plus loin : lobe avant encore plus resserré, lobe arrière plus présent.",
+      "Usages : micros canon (extérieur, théâtre), toms, sources éloignées, prises nécessitant plus de séparation que ne l'offre un cardioïde."
+    ]
+  },
+  {
+    id: "g-bidirectionnel", label: "bidirectionnel", aliases: ["bidirectionnelle", "figure en 8"], scope: ["son"], title: "Directivité : le bidirectionnel (figure en 8)",
+    definition: [
+      "<img class=\"fig-img\" src=\"images/micro-bidirectionnel.png\" alt=\"Diagramme polaire bidirectionnel en 8\"><span class=\"fig-cap\">Diagramme polaire bidirectionnel : deux lobes identiques (devant/derrière), rejet total sur les côtés (90°).</span>",
+      "Le <b>bidirectionnel</b> (figure en 8) capte <b>devant et derrière</b> avec la même sensibilité, et rejette fortement les <b>côtés</b> (90°) : jusqu'à 20 à 25 dB d'atténuation latérale.",
+      "C'est la directivité des micros <b>à ruban</b> et des condensateurs à double membrane commutables.",
+      "Usages : <b>interviews face-à-face</b> (deux intervenants de part et d'autre du micro), duos au piano, captation de pièce (devant/derrière utiles). Le composant <b>Side</b> des couples <b>MS</b> est toujours un bidirectionnel.",
+      "Attention en live : les lobes avant et arrière se font face — gestion du larsen délicate, il se réserve surtout au studio et à la captation."
+    ]
+  },
+  {
+    id: "g-dynamique", label: "micro dynamique", aliases: ["micros dynamiques"], scope: ["son"], title: "Principe du micro dynamique",
+    definition: [
+      "<img class=\"fig-img\" src=\"images/micro-dynamique.png\" alt=\"Coupe d'un microphone dynamique\"><span class=\"fig-cap\">Coupe d'un micro dynamique : ondes sonores → diaphragme → bobine mobile dans le champ de l'aimant → signal.</span>",
+      "Le <b>micro dynamique</b> fonctionne par <b>induction électromagnétique</b> : la membrane fait vibrer une <b>bobine mobile</b> dans le champ d'un <b>aimant permanent</b>. Le courant induit reproduit l'onde acoustique — le même principe qu'un haut-parleur à l'envers.",
+      "Conséquences : <b>aucune alimentation nécessaire</b>, niveau de sortie déjà confortable, grande robustesse (on peut le faire tomber), il tolère de très forts niveaux (grosse caisse, ampli guitare) sans saturer.",
+      "Limites : la masse mécanique de la bobine rend la membrane moins véloce — le haut du spectre est moins détaillé que sur un condensateur, et la sensibilité est plus faible (préamp un peu plus ouvert).",
+      "Références live : Shure SM58 (voix), SM57 (caisse claire, amplis), Sennheiser e906, micros à ruban (variante à bobine unique)."
+    ]
+  },
+  {
+    id: "g-condensateur", label: "micro à condensateur", aliases: ["micro statique", "statique", "condensateur"], scope: ["son"], title: "Principe du micro à condensateur (statique)",
+    definition: [
+      "<img class=\"fig-img\" src=\"images/micro-condensateur.png\" alt=\"Coupe d'un microphone à condensateur\"><span class=\"fig-cap\">Coupe d'un micro à condensateur : la membrane (plaque avant) face à une plaque fixe — la capacité varie avec le son.</span>",
+      "Dans un <b>micro à condensateur</b> (dit aussi <b>statique</b>), la membrane est l'<b>armature mobile d'un condensateur</b> face à une plaque fixe. Quand le son fait vibrer la membrane, la distance entre les plaques varie : la <b>capacité</b> change, ce qui traduit l'onde en variation de tension.",
+      "Ce principe est si sensible qu'il capte les plus infimes variations : <b>résponse en fréquence étendue et très détaillée</b>, transitoires précis, sensibilité élevée — c'est le choix de la prise de son (chœurs, orchestre, overheads, studio).",
+      "Contraintes : il faut une <b>polarisation</b> — l'alimentation <b>phantom 48 V</b> de la console (ou une pile pour certains modèles) — et une <b>électronique interne</b> (préampli à impédance) qui rend le micro plus fragile : il craint l'humidité, les chocs et les très forts niveaux (prévoir un pad −10/−20 dB).",
+      "Réflexe live : activer le phantom 48 V uniquement sur les tranches qui en ont besoin, et ne jamais l'envoyer sur une entrée non protégée (rubans anciens, boîtiers sensibles)."
+    ]
+  },
+  {
+    id: "g-di", label: "DI", aliases: ["boîte de direct", "DI-box", "DI box"], scope: ["son"], title: "La boîte de direct (DI) en pratique",
+    definition: [
+      "<img class=\"fig-img\" src=\"images/boite-de-direct.jpeg\" alt=\"Boîte de direct BSS AR133 : entrée, pad, link, sortie XLR, ground lift\"><span class=\"fig-cap\">Une DI active (BSS AR133) : entrée jack/XLR, pad 0/−20/−40 dB, sortie link non symétrique, sortie XLR mâle, ground lift, alimentation phantom ou pile.</span>",
+      "La <b>DI (Direct Injection)</b> — boîte de direct — fait le pont entre l'instrument et la console : entrée <b>haute impédance</b> et asymétrique côté instrument, sortie <b>basse impédance</b> et <b>symétrique</b> côté XLR.",
+      "Sur la photo : l'<b>entrée</b> reçoit l'instrument ; le <b>pad</b> (0/−20/−40 dB) atténue les sources trop chaudes ; la sortie <b>link</b> renvoie le signal d'origine vers l'ampli du musicien ; la sortie <b>XLR mâle</b> part vers la console ; le <b>lift</b> (ground lift) coupe la masse pour éliminer les ronflettes de boucle de masse.",
+      "<b>DI passive</b> : simple transformateur, increvable, parfaite pour guitares et sorties ligne. <b>DI active</b> (comme celle-ci) : électronique alimentée (phantom 48 V ou pile 9 V), idéale pour les sources faibles (piézos, instruments passifs).",
+      "Réflexes de scène : régler le pad avant le concert, vérifier le lift en cas de ronflette, et étiqueter le link de chaque musicien pour ne pas inverser les deux sorties au rappel."
+    ]
+  },
+  {
+    id: "g-quantif", label: "quantification", aliases: ["quantifiée", "quantifié", "bruit de quantification"], scope: ["son"], title: "La quantification",
+    definition: [
+      "<img class=\"fig-img\" src=\"images/quantif-44100-4bits.png\" alt=\"Sinus 1 000 Hz, 44 100 Hz, 4 bits\"><span class=\"fig-cap\">Un sinus 1 000 Hz à 44 100 Hz sur 4 bits : 16 niveaux (0000 → 1111), l'escalier suit grossièrement la courbe.</span>",
+      "<img class=\"fig-img\" src=\"images/quantif-44100-5bits.png\" alt=\"Sinus 1 000 Hz, 44 100 Hz, 5 bits\"><span class=\"fig-cap\">Le même signal sur 5 bits : 32 niveaux — l'escalier colle davantage à la courbe.</span>",
+      "<img class=\"fig-img\" src=\"images/quantif-48000-4bits.png\" alt=\"Sinus 1 000 Hz, 48 000 Hz, 4 bits\"><span class=\"fig-cap\">Toujours 4 bits à 48 000 Hz : davantage d'échantillons par période, la forme est mieux suivie dans le temps.</span>",
+      "La <b>quantification</b> est l'arrondi de chaque mesure d'échantillonnage au plus proche des niveaux disponibles. Sur <b>N bits</b>, on dispose de 2<sup>N</sup> niveaux : 4 bits = 16 niveaux, 8 bits = 256, 16 bits = 65 536.",
+      "L'écart entre la valeur réelle et l'arrondi ne disparaît jamais : c'est le <b>bruit de quantification</b>. Chaque bit supplémentaire double le nombre de niveaux et gagne ≈ 6 dB de dynamique : 4 bits ≈ 24 dB, 16 bits ≈ 96 dB, 24 bits ≈ 144 dB.",
+      "À retenir : à fréquence d'échantillonnage égale, plus de bits = escalier plus fin (moins de bruit d'arrondi). À bits égaux, plus de mesures par seconde = mieux suivie dans le temps (aigus fidèles). Les deux réglages sont complémentaires."
+    ]
+  },
+  {
+    id: "g-delay", label: "delay", aliases: ["délai", "delays", "retard électronique"], scope: ["son"], title: "Le delay (retard des enceintes décalées)",
+    definition: [
+      "<img class=\"fig-img\" src=\"images/synoptique-sono-delay.jpeg\" alt=\"Synoptique avec unité de delay entre la console et les amplis\"><span class=\"fig-cap\">Synoptique : la console envoie la façade aux amplis, et une unité de delay alimente les enceintes décalées pour les synchroniser avec la façade.</span>",
+      "Dans les grandes salles, des enceintes complémentaires (balcon, fond de salle, side fills) sont plus proches du public que la façade : leur son arriverait <b>avant</b> celui de la scène et créerait un écho dérangeant.",
+      "Le <b>delay</b> applique un <b>retard électronique</b> à ces enceintes : on règle le retard pour que leur son arrive <b>en même temps</b> que celui de la façade. Règle de calcul : le son parcourt environ <b>34 cm par milliseconde</b> — on mesure la distance entre façade et enceinte décalée, on divise par 0,34, on obtient le retard en ms (ex. 17 m ≈ 50 ms).",
+      "Bien réglé, le public perçoit la source comme venant de la scène (le son le plus fort fait la loi psychoacoustiquement — effet de <b>précédence</b>), et l'intelligibilité gagne partout dans la salle.",
+      "Sur les consoles numériques, le delay est intégré aux sorties auxiliaires/bus ; sur les grosses installations, des <b>processeurs de système</b> gèrent delays, EQ et répartition des zones."
+    ]
+  },
+  {
+    id: "g-linearray", label: "line array", aliases: ["line-arrays", "line arrays"], scope: ["son"], title: "Le line array et le front d'onde cylindrique",
+    figure: "g-linearray",
+    definition: [
+      "Un <b>line array</b> est une colonne d'enceintes identiques suspendues et couplées (éléments de 6 à 12, en J ou en arc pour couvrir du premier rang au fond de la salle).",
+      "La magie vient du <b>couplage</b> : les sources étant quasi confondues et cohérentes, leurs ondes interfèrent <b>constructivement</b> dans l'axe horizontal et forment un <b>front d'onde cylindrique</b> — un « rideau » d'énergie au lieu des sphères successives d'une enceinte classique.",
+      "Conséquence directe : l'énergie se répartit sur la surface d'un cylindre (circumférence ∝ distance) au lieu d'une sphère (surface ∝ distance²). La perte avec la distance tombe à environ <b>3 dB par doublement de distance</b> au lieu de 6 dB : le fond de la salle reste puissant sans suralimenter les premiers rangs.",
+      "La <b>directivité verticale</b> est contrôlée par la géométrie : chaque élément est incliné d'un angle calculé (logiciels de prévision) pour viser sa zone de couverture, et l'interférence entre éléments resserre le lobe vertical — aucune énergie perdue vers le plafond ou le sol.",
+      "En contrepartie : coût, poids, calculs de rigging (charge suspendue) et réglage précis des angles par boîte. C'est le standard des grands concerts et festivals ; en petite salle, des boîtes classiques sur pied suffisent."
+    ]
+  },
+  {
     id: "g-eq", label: "EQ", scope: ["son"], title: "Égalisation (EQ)", figure: "son-eq",
     definition: [
       "L'<b>égalisation (EQ)</b> ajuste le niveau des bandes de fréquences d'un signal : atténuer ou renforcer les graves, médiums, aigus.",
@@ -635,6 +737,7 @@ const GLOSSAIRE = [
   {
     id: "g-compresseur", label: "compression", aliases: ["compresseur"], scope: ["son"], title: "Compresseur / dynamique", figure: "g-compresseur",
     definition: [
+      "<img class=\"fig-img\" src=\"images/compresseur.png\" alt=\"Signal sans compression puis avec compression\"><span class=\"fig-cap\">Sans compression : large plage dynamique. Avec compression : la plage est réduite, le signal devient plus régulier.</span>",
       "Le <b>compresseur</b> réduit automatiquement le niveau d'un signal <b>au-dessus d'un seuil</b> : il diminue l'écart entre les passages faibles et forts (la <b>dynamique</b>).",
       "Paramètres : <b>seuil</b> (déclenchement), <b>ratio</b> (réduction appliquée, ex. 4:1), <b>attack/release</b> (rapidité de réaction), <b>make-up gain</b> (rattraper le niveau perdu).",
       "Utilisations live : maintenir une voix régulière dans le mix, contrôler les pointes d'une caisse claire, protéger un système (limiteur en sortie).",
@@ -2597,6 +2700,50 @@ Object.assign(DIAGRAMS, {
   <text x="320" y="230" text-anchor="middle" font-size="12" fill="#e8eaf0">Point à point : deux équipements, un câble dédié — débit garanti, aucun réglage réseau</text>
   <text x="320" y="252" text-anchor="middle" font-size="12" fill="#9aa2b5">Réseau IP : tout passe par des switches — souple et routable, mais à concevoir et configurer</text>
   <text x="320" y="278" text-anchor="middle" font-size="12.5" fill="#38bdf8">Le MADI est point à point ; Dante et AES67 sont des réseaux</text>
+</svg>`
+  }
+
+});
+
+/* ---------------- Sous-fiche : line array et front d'onde ---------------- */
+
+Object.assign(DIAGRAMS, {
+
+  "g-linearray": {
+    caption: "Enceinte seule : front d'onde sphérique (−6 dB / doublement). Line array : front d'onde cylindrique (≈ −3 dB / doublement)",
+    svg: `<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img">
+  <text x="175" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#e8eaf0">Une enceinte classique</text>
+  <text x="175" y="48" text-anchor="middle" font-size="11" fill="#9aa2b5">front d'onde sphérique</text>
+  <rect x="55" y="118" width="24" height="44" rx="4" fill="#1f2432" stroke="#38bdf8"/>
+  <text x="67" y="145" text-anchor="middle" font-size="9" fill="#38bdf8">HP</text>
+  <g fill="none" stroke="#38bdf8" stroke-width="1.6">
+    <path d="M97.5 101 A 45 45 0 0 1 97.5 179" opacity="0.9"/>
+    <path d="M115 70.7 A 80 80 0 0 1 115 209.3" opacity="0.7"/>
+    <path d="M132.5 40.4 A 115 115 0 0 1 132.5 239.6" opacity="0.5"/>
+  </g>
+  <text x="175" y="268" text-anchor="middle" font-size="11.5" fill="#f59e0b">−6 dB par doublement de distance</text>
+  <text x="175" y="288" text-anchor="middle" font-size="10.5" fill="#9aa2b5">l'énergie se dilue dans toutes les directions</text>
+  <line x1="320" y1="20" x2="320" y2="300" stroke="#2a3040" stroke-width="1.5"/>
+  <text x="475" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#e8eaf0">Line array (colonne couplée)</text>
+  <text x="475" y="48" text-anchor="middle" font-size="11" fill="#9aa2b5">front d'onde cylindrique</text>
+  <g fill="#1f2432" stroke="#38bdf8">
+    <rect x="420" y="52" width="22" height="22" rx="3"/>
+    <rect x="420" y="77" width="22" height="22" rx="3"/>
+    <rect x="420" y="102" width="22" height="22" rx="3"/>
+    <rect x="420" y="127" width="22" height="22" rx="3"/>
+    <rect x="420" y="152" width="22" height="22" rx="3"/>
+    <rect x="420" y="177" width="22" height="22" rx="3"/>
+    <rect x="420" y="202" width="22" height="22" rx="3"/>
+    <rect x="420" y="227" width="22" height="22" rx="3"/>
+  </g>
+  <g stroke="#38bdf8" stroke-width="1.6" fill="none">
+    <line x1="475" y1="68" x2="475" y2="238" opacity="0.9"/>
+    <line x1="515" y1="72" x2="515" y2="234" opacity="0.7"/>
+    <line x1="555" y1="76" x2="555" y2="230" opacity="0.5"/>
+  </g>
+  <text x="475" y="268" text-anchor="middle" font-size="11.5" fill="#22c55e">≈ −3 dB par doublement de distance</text>
+  <text x="475" y="288" text-anchor="middle" font-size="10.5" fill="#9aa2b5">les sources couplées forment un « rideau » d'énergie</text>
+  <text x="320" y="312" text-anchor="middle" font-size="12" fill="#e8eaf0">Le couplage fait porter le son loin, uniformément dans toute la salle</text>
 </svg>`
   }
 
